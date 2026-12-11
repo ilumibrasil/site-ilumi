@@ -1,3 +1,7 @@
+
+def dl_url(u):
+    i = drive_id(u)
+    return f'https://drive.google.com/uc?export=download&id={i}' if i else (u or '')
 # ======================= V3: produtos modernos =======================
 import collections as _col
 COR_TOK = {'BR': 'Branco', 'BRANCO': 'Branco', 'BRANCA': 'Branco', 'PT': 'Preto', 'PRETO': 'Preto', 'PRETA': 'Preto', 'CZ': 'Cinza', 'CINZA': 'Cinza',
@@ -170,7 +174,10 @@ def linha(l):
 def produto(p):
     R = '../../'
     fotos = [u for u in [p['img']] + p['mais'] if u]
-    minis = ''.join(f'<button type="button" data-foto="{E(thumb(u, 1200))}" data-foto-alt="{E(alt_url(u))}" aria-pressed="{str(i == 0).lower()}" aria-label="Foto {i + 1}"><img src="{E(thumb(u, 160))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'"></button>' for i, u in enumerate(fotos)) if len(fotos) > 1 else ''
+    minis = ''.join(f'<button type="button" data-dl="{E(dl_url(u))}" data-foto="{E(thumb(u, 1200))}" data-foto-alt="{E(alt_url(u))}" aria-pressed="{str(i == 0).lower()}" aria-label="Foto {i + 1}"><img src="{E(thumb(u, 160))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'"></button>' for i, u in enumerate(fotos)) if len(fotos) > 1 else ''
+    downs = ''
+    if fotos: downs += f'<a class="dl" id="dl-foto" href="{E(dl_url(fotos[0]))}" target="_blank" rel="noopener" download>' + ico('baixar') + 'Baixar imagem</a>'
+    if p['cert'] and p['cert'].get('url'): downs += f'<a class="dl" href="{E(dl_url(p["cert"]["url"]))}" target="_blank" rel="noopener" download>' + ico('baixar') + 'Baixar certificado INMETRO</a>'
     pri = (f'<img src="{E(thumb(fotos[0], 1200))}" data-alt="{E(alt_url(fotos[0]))}" alt="{E(p["nome"])} – ILUMI Ref. {E(p["c"])}" referrerpolicy="no-referrer" onerror="ie(this)" fetchpriority="high">' if fotos else '<div class="sem-foto">Foto em breve</div>')
     irs = p['irmaos']
     cores = ''
@@ -202,13 +209,14 @@ def produto(p):
     trilha = [('Início', ''), ('Produtos', 'produtos/'), (p['f'], CAT_URL[p['f']])] + ([('Linha ' + p['l'], LIN_URL[p['l']])] if p['l'] else []) + [(p['nome'], p['url'])]
     body = f'''<section class="pp-hero"><div class="wrap">{migalha(trilha, R)}
 <div class="pp-w">
-<div class="pp-galeria"><div class="pp-palco" id="foto-pri">{pri}{f'<img class="selo-pp" src="{R}assets/selo-inmetro.png" alt="Selo de segurança INMETRO">' if p['cert'] else ''}</div>{f'<div class="minis">{minis}</div>' if minis else ''}</div>
+<div class="pp-galeria"><div class="pp-palco" id="foto-pri">{pri}{f'<img class="selo-pp" src="{R}assets/selo-inmetro.png" alt="Selo de segurança INMETRO" width="64" height="46">' if p['cert'] else ''}</div>{f'<div class="minis">{minis}</div>' if minis else ''}</div>
 <div class="pp-info">
 <div class="pp-tags">{f'<a href="{R}{LIN_URL[p["l"]]}" class="pp-tag">Linha {E(p["l"])}</a>' if p['l'] else ''}<a href="{R}{CAT_URL[p['f']]}" class="pp-tag">{E(p['k'] or p['f'])}</a>{'<span class="pp-tag in">' + ico('check') + 'Certificado INMETRO</span>' if p['cert'] else ''}</div>
 <h1>{E(p['nome'])}</h1>
 <div class="pp-ref">Ref. <b>{E(p['c'])}</b><button class="copiar" data-copiar="{E(p['c'])}">Copiar código</button></div>
 {cores}
 <div class="acoes"><a class="btn btn-branco" href="{R}representantes/">Onde comprar</a><a class="btn btn-esc" data-wa="Olá! Quero um orçamento do produto ILUMI Ref. {E(p['c'])} – {E(p['nome'])}" href="{R}contato/">Pedir orçamento</a></div>
+{f'<div class="dls">{downs}</div>' if downs else ''}
 </div></div></div></section>
 {f'<section class="wrap"><div class="dsts">{dest}</div></section>' if dest else ''}
 <section class="wrap pp-sobre"><span class="olho">Sobre o produto</span><p>{E(resumo)}</p>{f'<p class="pp-uso"><b>Onde usar:</b> {E(p["a"])}</p>' if p['a'] else ''}</section>

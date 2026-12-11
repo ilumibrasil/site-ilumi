@@ -86,7 +86,7 @@ if(grade){
 }
 
 /* ===== Produto ===== */
-$$('[data-foto]').forEach(function(b){b.addEventListener('click',function(){var im=$('#foto-pri img');if(im){im.src=b.getAttribute('data-foto');im.setAttribute('data-alt',b.getAttribute('data-foto-alt')||'')}
+$$('[data-foto]').forEach(function(b){b.addEventListener('click',function(){var im=$('#foto-pri img');if(im){im.src=b.getAttribute('data-foto');im.setAttribute('data-alt',b.getAttribute('data-foto-alt')||'')}var d=$('#dl-foto');if(d&&b.getAttribute('data-dl'))d.href=b.getAttribute('data-dl');
   $$('[data-foto]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})})});
 $$('[data-copiar]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copiar');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Código '+t+' copiado')},function(){toast('Código: '+t)})})});
