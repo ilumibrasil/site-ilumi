@@ -34,7 +34,7 @@ function buscar(){var q=norm($('#busca-q').value).trim(),box=$('#busca-res');
   carregarIdx().then(function(L){var t=q.split(/\s+/);
     var r=L.filter(function(p){return t.every(function(x){return p.b.indexOf(x)>=0})});
     r.sort(function(a,b){return (norm(a.c).indexOf(q)===0?0:1)-(norm(b.c).indexOf(q)===0?0:1)});
-    box.innerHTML=r.length?r.slice(0,40).map(function(p){return '<a href="'+ROOT+p.u+'"><span class="th">'+(p.i?'<img src="'+esc(p.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span><span><b>'+esc(p.n)+'</b><small>Ref. '+esc(p.c)+(p.l?' · Linha '+esc(p.l):'')+' · '+esc(p.k||'')+'</small></span></a>'}).join(''):'<div class="busca-vazio">Nenhum produto encontrado para “'+esc(q)+'”.</div>'});
+    box.innerHTML=r.length?r.slice(0,40).map(function(p){return '<a href="'+ROOT+p.u+'"><span class="th">'+(p.i?'<img src="'+esc(/^https?:/.test(p.i)?p.i:ROOT+p.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span><span><b>'+esc(p.n)+'</b><small>Ref. '+esc(p.c)+(p.l?' · Linha '+esc(p.l):'')+' · '+esc(p.k||'')+'</small></span></a>'}).join(''):'<div class="busca-vazio">Nenhum produto encontrado para “'+esc(q)+'”.</div>'});
 }
 if(ov){
   $$('[data-busca]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrirBusca()})});

@@ -52,8 +52,11 @@ def slug(s):
 def drive_id(u):
     m = re.search(r'[?&]id=([\w-]+)', u or '') or re.search(r'/d/([\w-]+)', u or '')
     return m.group(1) if m else ''
+FOTOS_LOCAIS = {f[:-5] for f in os.listdir('/home/claude/gen/assets/fotos') if f.endswith('.webp')}
 def thumb(u, w=600):
-    i = drive_id(u); return f'https://lh3.googleusercontent.com/d/{i}=w{w}' if i else (u or '')
+    i = drive_id(u)
+    if i in FOTOS_LOCAIS: return f'@@R@@assets/fotos/{i}.webp'
+    return f'https://lh3.googleusercontent.com/d/{i}=w{w}' if i else (u or '')
 def alt_url(u):
     i = drive_id(u); return f'https://drive.google.com/uc?export=view&id={i}' if i else ''
 
@@ -249,7 +252,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', extra_head='', r
 </html>'''
     dst = os.path.join(OUT, path, 'index.html') if path.endswith('/') or path == '' else os.path.join(OUT, path)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    open(dst, 'w', encoding='utf-8').write(h)
+    open(dst, 'w', encoding='utf-8').write(re.sub(r'(content="|"image": \["|"image": "|", ")@@R@@', lambda m: m.group(1) + SITE + '/', h).replace('@@R@@', R))
     return url
 
 def img_tag(p, w=500, cls='', eager=False):
@@ -684,6 +687,7 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets')
 for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png', 'selo-inmetro.png'): shutil.copy('/home/claude/gen/assets/' + f, OUT + '/assets/' + f)
 shutil.copytree('/home/claude/gen/assets/linhas', OUT + '/assets/linhas')
+shutil.copytree('/home/claude/gen/assets/fotos', OUT + '/assets/fotos')
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
 window.ILUMI_CONFIG = {
   WHATSAPP: "",          /* número com DDI e DDD, só dígitos. Ex.: "5519999999999". Vazio = botões levam para Contato */
@@ -699,7 +703,7 @@ page('404.html', 'Página não encontrada | ILUMI', 'Página não encontrada.', 
 # 404 fica na raiz: corrigir caminhos relativos para absolutos
 t = open(OUT + '/404.html', encoding='utf-8').read().replace('data-root="./"', 'data-root="/"').replace('href="./', 'href="/').replace('src="./', 'src="/')
 open(OUT + '/404.html', 'w', encoding='utf-8').write(t)
-busca = [{'c': p['c'], 'n': p['nome'], 'u': p['url'], 'i': thumb(p['img'], 120) if p['img'] else '', 'l': p['l'], 'k': p['k'], 'f': p['f']} for p in PRODS]
+busca = [{'c': p['c'], 'n': p['nome'], 'u': p['url'], 'i': thumb(p['img'], 120).replace('@@R@@', '') if p['img'] else '', 'l': p['l'], 'k': p['k'], 'f': p['f']} for p in PRODS]
 json.dump(busca, open(OUT + '/assets/busca.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'<url><loc>{E(u)}</loc><lastmod>{HOJE}</lastmod><priority>{pr}</priority></url>\n' for u, pr in SITEMAP) + '</urlset>\n'
