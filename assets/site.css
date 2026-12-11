@@ -511,3 +511,54 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 .dls{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}
 .dls .dl{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px}
 .dls .dl:hover{border-color:#fff}
+
+/* ===== v6 – revisão: contraste WCAG AA, hierarquia, detalhes ===== */
+:root{--verde-texto:#167A0B}               /* verde para texto sobre branco (5,5:1) */
+/* sobre o verdão #25AE13 o texto é verde-escuro (5,6:1); branco ficaria em 2,9:1 */
+.sec-verde .sec-cab h2,.sec-verde .lnk,.ajuda-verde h2,.topo-verde h1,.pp-info h1,.pp-cab h1,.pc-t h2{color:var(--tinta-verde);text-shadow:none}
+.ajuda-verde .btn-clr{border-color:var(--tinta-verde);color:var(--tinta-verde)}
+.pp-ref .copiar{color:var(--tinta-verde);background:rgba(255,255,255,.4)}
+.dls .dl{color:var(--tinta-verde);border-bottom-color:rgba(4,36,14,.35)}.dls .dl:hover{border-color:var(--tinta-verde)}
+.btn-acc,.zap,.selo-in,.d-acc,.ct-ic,.ficha .ab,.aba[aria-current="page"],.selo-topo b{color:var(--tinta-verde)}
+.d-acc p{color:var(--tinta-verde)}
+.aba[aria-current="page"] .aba-ic{color:var(--verde-texto)}
+.ver,.pp-tag.in,.copiar,.lnk{color:var(--verde-texto)}
+.dst b{color:var(--verde-texto)}
+.pilula:hover{color:var(--tinta-verde)}
+
+/* página de produto: no celular o nome vem antes da foto (cabeçalho → foto → ações) */
+.pp-w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"galeria cab" "galeria info";column-gap:56px;row-gap:20px;align-items:start}
+.pp-galeria{grid-area:galeria;align-self:center}
+.pp-cab{grid-area:cab;align-self:end;display:flex;flex-direction:column;gap:16px}
+.pp-info{grid-area:info;align-self:start}
+.pp-cab h1{font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.02em}
+@media(max-width:860px){.pp-w{grid-template-columns:1fr;grid-template-areas:"cab" "galeria" "info";row-gap:24px}.pp-cab{gap:12px}}
+
+/* destaques: grade equilibrada (2×2 no celular, nunca um item sozinho) */
+.dsts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dsts:has(.dst:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.dsts:has(.dst:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.dsts,.dsts:has(.dst:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.dsts:has(.dst:nth-child(3):last-child) .dst:last-child{grid-column:1/-1}}
+
+/* certificado INMETRO discreto (substitui a faixa grande) */
+.pp-cert2{display:flex;align-items:center;gap:18px;margin-top:40px;padding-top:22px;padding-bottom:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pp-cert2 img{width:58px;height:auto;opacity:.8;flex:none}
+.pp-cert2 div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.pp-cert2 b{font-size:15px}.pp-cert2 span{font-size:14px;color:var(--muted)}
+.pp-cert2 a{font-weight:700;color:var(--verde-texto);text-decoration:none;white-space:nowrap}.pp-cert2 a:hover{text-decoration:underline}
+@media(max-width:600px){.pp-cert2{flex-wrap:wrap}.pp-cert2 a{width:100%;padding-left:76px}}
+
+/* selo e botão do WhatsApp não se cruzam: selo vai para a esquerda no celular */
+@media(max-width:860px){.pp-palco img.selo-pp{right:auto;left:16px}}
+
+/* fileiras roláveis sem barra visível, com esmaecido na borda */
+.chips-g,.abas-cat .wrap>div,.trilho{scrollbar-width:none}
+.chips-g::-webkit-scrollbar,.trilho::-webkit-scrollbar{display:none}
+.chips-g{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+
+/* 3D: imagem da peça até o modelo aparecer; dica no topo para não cobrir a barra do visualizador */
+.palco iframe{transition:opacity .6s ease}
+.palco .palco-capa{z-index:1;transition:opacity .5s ease}
+.palco .palco-capa.sai{opacity:0;pointer-events:none}
+.palco-dica{top:16px;bottom:auto;z-index:2;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
