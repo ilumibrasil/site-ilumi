@@ -315,7 +315,7 @@ def home():
 </div></section>
 
 <section class="sec" style="padding-top:24px"><div class="wrap">
-<div class="sec-cab centro"><div><h2>Linhas de embutir</h2><p>Passe o mouse para conhecer cada linha de tomadas e interruptores.</p></div></div>
+<div class="sec-cab centro"><div><h2>Linhas de tomadas e interruptores</h2><p>Passe o mouse para conhecer cada linha.</p></div></div>
 <div class="paineis">{pn}</div>
 </div></section>
 
