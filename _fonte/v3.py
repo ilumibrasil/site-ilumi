@@ -99,7 +99,7 @@ def lista(ps, R, grupo_fn, rotulo_todos='Todos'):
     cards = ''.join(card(gr[0], R, grupo_fn(gr[0])) for gr in grupos_de(ps))
     n = len(grupos_de(ps))
     return (f'{chips}<div class="ferr2"><div class="busca-in">{ico("busca")}<label for="filtro-cat" class="sr">Filtrar</label><input id="filtro-cat" type="search" placeholder="Filtrar por nome ou código"></div>'
-            f'<span id="cont-cat">{n} {"item" if n == 1 else "itens"}</span></div><div class="grade2" id="grade-cat">{cards}</div>')
+            f'<span id="cont-cat">{n} {"item" if n == 1 else "itens"}</span></div><div class="grade2" id="grade-cat">{cards}</div><div class="mais-w"><button type="button" class="btn btn-esc" id="mais-cat" hidden>Mostrar mais</button></div>')
 
 def produtos_index():
     R = '../'
@@ -210,7 +210,7 @@ def produto(p):
 </div></div></div></section>
 {f'<section class="wrap"><div class="dsts">{dest}</div></section>' if dest else ''}
 <section class="wrap pp-sobre"><span class="olho">Sobre o produto</span><p>{E(resumo)}</p>{f'<p class="pp-uso"><b>Onde usar:</b> {E(p["a"])}</p>' if p['a'] else ''}</section>
-{f'<section class="wrap sec" style="padding-top:8px"><div class="sec-cab centro"><div><h2>Características</h2></div></div><div class="feats">{carh}</div></section>' if carh else ''}
+{f'<section class="sec" style="padding-top:8px"><div class="wrap"><div class="sec-cab centro"><div><h2>Características</h2></div></div><div class="feats">{carh}</div></div></section>' if carh else ''}
 {cert}
 <section class="wrap" style="padding-top:48px"><details class="ficha"><summary><span>Especificações técnicas</span><span class="ab" aria-hidden="true">+</span></summary><table class="tab"><tbody>{tabh}</tbody></table></details></section>
 {f'<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="sec-cab"><div><h2>Combina com</h2></div><a class="lnk" href="{R}{CAT_URL[p["f"]]}">Ver categoria →</a></div><div class="trilho">{relh}</div></div></section>' if relh else ''}'''

@@ -483,3 +483,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 .l3d{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
 .l3d .palco{flex:1 1 420px;max-width:560px}
 .l3d-t{flex:1 1 360px;display:flex;flex-direction:column;gap:14px}.l3d-t p{color:var(--muted);font-size:17px;line-height:1.6}
+.tv-img .sem-foto{display:none}
+.chip-g .sem-foto,.lin-tile .sem-foto,.ct-img .sem-foto{font-size:0;background:transparent}
+.mais-w{display:flex;justify-content:center;margin-top:28px}
+[hidden]{display:none!important}
