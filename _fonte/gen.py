@@ -53,7 +53,7 @@ def drive_id(u):
     m = re.search(r'[?&]id=([\w-]+)', u or '') or re.search(r'/d/([\w-]+)', u or '')
     return m.group(1) if m else ''
 def thumb(u, w=600):
-    i = drive_id(u); return f'https://drive.google.com/thumbnail?id={i}&sz=w{w}' if i else (u or '')
+    i = drive_id(u); return f'https://lh3.googleusercontent.com/d/{i}=w{w}' if i else (u or '')
 def alt_url(u):
     i = drive_id(u); return f'https://drive.google.com/uc?export=view&id={i}' if i else ''
 
