@@ -487,3 +487,19 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 .chip-g .sem-foto,.lin-tile .sem-foto,.ct-img .sem-foto{font-size:0;background:transparent}
 .mais-w{display:flex;justify-content:center;margin-top:28px}
 [hidden]{display:none!important}
+/* banners de linha estilo ambiente */
+.painel .txt small{font-size:15px;color:#fff;opacity:.9}
+.painel .txt h3{font-size:clamp(20px,2vw,26px);letter-spacing:.01em;text-transform:uppercase;margin:6px 0 16px;font-weight:800}
+.painel .txt .btn{background:#fff;color:#0D1F16;min-height:44px;padding:0 26px;border-radius:10px;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.painel .grad{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}
+.painel .fundo{background-position:center 45%}
+.paineis{height:560px}
+.painel{border-radius:18px}
+/* selo INMETRO */
+.selo-img{position:absolute;right:12px;bottom:12px;width:58px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.08);background:#fff}
+.selo-pp{position:absolute;right:22px;bottom:22px;width:96px;height:auto;border-radius:8px;background:#fff;box-shadow:0 8px 20px rgba(4,36,14,.12)}
+.pp-palco{position:relative}
+.pc-ic{width:140px;height:100px;background:#fff;padding:8px;border-radius:18px}
+.pc-ic img{object-fit:contain}
+.topo-verde.com-foto{min-height:420px}.topo-verde.com-foto .tv-w{min-height:420px}
+.topo-verde.com-foto h1,.topo-verde.com-foto p,.topo-verde.com-foto .migalha,.topo-verde.com-foto .migalha a{color:#fff}

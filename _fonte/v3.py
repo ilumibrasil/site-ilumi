@@ -68,10 +68,11 @@ def card(p, R, g=''):
     if len(irs) > 1:
         bols = '<span class="cores">' + ''.join(f'<a href="{R}{x["url"]}" class="bol" style="background:{HEX.get(x["cor"], "#ccc")}" title="{E(x["cor"])} · Ref. {E(x["c"])}" aria-label="{E(nome_base(x))} {E(x["cor"])}"></a>' for x in irs) + f'<small>{len(irs)} cores</small></span>'
     refs = ' '.join(x['c'] for x in irs)
-    cert = '<span class="selo-in">' + ico('check').replace('width="18" height="18"', 'width="12" height="12"') + 'INMETRO</span>' if any(x['cert'] for x in irs) else ''
+    cert = ''
+    selo_img = f'<img class="selo-img" src="{R}assets/selo-inmetro.png" alt="Selo de segurança INMETRO" width="64" height="46" loading="lazy">' if any(x['cert'] for x in irs) else ''
     lin = f'<span class="lin" style="--c:{COR.get(rep["l"], "#25AE13")}">Linha {E(rep["l"])}</span>' if rep['l'] else f'<span class="lin" style="--c:#25AE13">{E(rep["k"])}</span>'
     return (f'<article class="card"{f" data-g={chr(34)}{E(g)}{chr(34)}" if g else ""}><a class="card-link" href="{R}{rep["url"]}"><span class="sr">{E(nome_base(rep))}</span></a>'
-            f'<div class="foto">{img_tag(rep)}</div><div class="card-c"><div class="card-tags">{lin}{cert}</div>'
+            f'<div class="foto">{img_tag(rep)}{selo_img}</div><div class="card-c"><div class="card-tags">{lin}{cert}</div>'
             f'<h3>{E(nome_base(rep))}</h3><span class="ref-s">Ref. {E(rep["c"])}<span class="sr"> {E(refs)}</span></span>{bols}'
             f'<span class="ver">Ver detalhes <b aria-hidden="true">→</b></span></div></article>')
 
@@ -155,8 +156,9 @@ def linha(l):
     palco = (f'<section class="sec" style="padding-bottom:16px"><div class="l3d"><div class="palco" id="palco" data-3d="{E(u3)}"><button class="palco-capa" type="button" aria-label="Abrir modelo 3D">{img_tag(hp, 900) if hp else ""}</button>'
              f'<span class="palco-dica">{ico("gira")}Arraste para girar a peça</span></div><div class="l3d-t"><span class="olho">Veja em 3D</span><h2 class="tit">Gire, aproxime e veja o acabamento da linha {E(l)}.</h2><p>Use o mouse ou o dedo para girar o modelo e conferir cada detalhe antes de especificar.</p></div></div></section>') if u3 else ''
     cats = sorted({p['f'] for p in ps}, key=lambda c: ordC.get(c, 99))
-    body = (f'<section class="topo-verde" style="--lc:{COR.get(l, "#25AE13")}"><div class="wrap tv-w"><div class="tv-t">{migalha([("Início", ""), ("Linhas", "linhas/"), ("Linha " + l, LIN_URL[l])], R)}<h1>Linha {E(l)}</h1><p>{len(ps)} itens: {E(", ".join(t.lower() for t in tipos[:5]))}.</p></div>'
-            f'{f"<div class=tv-img>{img_tag(hp, 700, eager=True)}</div>" if hp else ""}</div></section>' + abas(R, '__')
+    foto_bg = f"background:linear-gradient(90deg,rgba(4,36,14,.88) 0%,rgba(4,36,14,.55) 45%,rgba(4,36,14,.05) 100%),url('{R}{FOTO_LINHA[l]}') center/cover" if l in FOTO_LINHA else ''
+    body = (f'<section class="topo-verde{" com-foto" if foto_bg else ""}" style="--lc:{COR.get(l, "#25AE13")};{foto_bg}"><div class="wrap tv-w"><div class="tv-t">{migalha([("Início", ""), ("Linhas", "linhas/"), ("Linha " + l, LIN_URL[l])], R)}<h1>Linha {E(l)}</h1><p>{len(ps)} itens: {E(", ".join(t.lower() for t in tipos[:5]))}.</p></div>'
+            f'{f"<div class=tv-img>{img_tag(hp, 700, eager=True)}</div>" if hp and not foto_bg else ""}</div></section>' + abas(R, '__')
             + f'<div class="wrap">{palco}<section style="padding-top:20px">{lista(ps, R, lambda p: p["k"])}</section>'
             + f'<div class="intro-seo"><h2>Linha {E(l)} ILUMI</h2><p>A linha {E(l)} reúne {len(ps)} itens ILUMI em {E(", ".join(c.lower() for c in cats))}. Cada peça tem página com código, EAN, medidas e certificado quando aplicável.</p></div></div>')
     ld = [crumbs([('Início', ''), ('Linhas', 'linhas/'), ('Linha ' + l, LIN_URL[l])]),
@@ -190,7 +192,7 @@ def produto(p):
     if p['cert']:
         c = p['cert']
         dl = ''.join(f'<div><dt>{a}</dt><dd>{E(b)}</dd></div>' for a, b in [('Certificado', c.get('num')), ('Emissão', c.get('emi')), ('Validade', c.get('val'))] if b)
-        cert = (f'<section class="pp-cert"><div class="wrap pc-w"><div class="pc-ic" data-selo>{ico("escudo").replace("width=\"18\" height=\"18\"", "width=\"44\" height=\"44\"")}</div>'
+        cert = (f'<section class="pp-cert"><div class="wrap pc-w"><div class="pc-ic"><img src="{R}assets/selo-inmetro.png" alt="Selo de segurança INMETRO"></div>'
                 f'<div class="pc-t"><span class="olho" style="color:#04240E">Certificado INMETRO</span><h2>Produto com certificação de conformidade.</h2>'
                 f'<p>{E(c.get("norma", ""))}</p><dl>{dl}</dl></div><a class="btn" style="background:#04240E;color:#fff" href="{E(c["url"])}" target="_blank" rel="noopener">Ver certificado</a></div></section>')
     rel = [x for x in PRODS if x['irmaos'] is not irs and x['k'] == p['k'] and (x['l'] == p['l'] if p['l'] else x['f'] == p['f'])]
@@ -200,7 +202,7 @@ def produto(p):
     trilha = [('Início', ''), ('Produtos', 'produtos/'), (p['f'], CAT_URL[p['f']])] + ([('Linha ' + p['l'], LIN_URL[p['l']])] if p['l'] else []) + [(p['nome'], p['url'])]
     body = f'''<section class="pp-hero"><div class="wrap">{migalha(trilha, R)}
 <div class="pp-w">
-<div class="pp-galeria"><div class="pp-palco" id="foto-pri">{pri}</div>{f'<div class="minis">{minis}</div>' if minis else ''}</div>
+<div class="pp-galeria"><div class="pp-palco" id="foto-pri">{pri}{f'<img class="selo-pp" src="{R}assets/selo-inmetro.png" alt="Selo de segurança INMETRO">' if p['cert'] else ''}</div>{f'<div class="minis">{minis}</div>' if minis else ''}</div>
 <div class="pp-info">
 <div class="pp-tags">{f'<a href="{R}{LIN_URL[p["l"]]}" class="pp-tag">Linha {E(p["l"])}</a>' if p['l'] else ''}<a href="{R}{CAT_URL[p['f']]}" class="pp-tag">{E(p['k'] or p['f'])}</a>{'<span class="pp-tag in">' + ico('check') + 'Certificado INMETRO</span>' if p['cert'] else ''}</div>
 <h1>{E(p['nome'])}</h1>

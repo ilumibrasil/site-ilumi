@@ -13,7 +13,12 @@ ORDEM_CATEGORIAS = ['Interruptores e Tomadas', 'Plugues e Adaptadores', 'Extens�
 ORDEM_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Vivaz Preta', 'Stylus', 'Safira', 'Sobrepor', 'PPA']
 MAIS_VENDIDOS = ['2634', '12300', '34014', '1416', '26331', '14011', '26330', '34002']
 # Fotos ambientadas das linhas (URL). Sem foto = fundo verde com o produto.
-FOTO_LINHA = {}
+FOTO_LINHA = {'I9': 'assets/linhas/linha-i9.jpg', 'Slim': 'assets/linhas/linha-slim.jpg', 'Lev': 'assets/linhas/linha-lev.jpg',
+              'Vivaz': 'assets/linhas/linha-vivaz.jpg', 'Stylus': 'assets/linhas/linha-stylus.jpg', 'Safira': 'assets/linhas/linha-safira.jpg',
+              'Sobrepor': 'assets/linhas/linha-sobrepor.jpg'}
+FRASE_LINHA = {'I9': 'Linhas retas, visual minimalista', 'Slim': 'Leveza em cada detalhe', 'Lev': 'Acabamento que se destaca',
+               'Vivaz': 'Cantos suaves para todo ambiente', 'Stylus': 'Praticidade em monobloco', 'Safira': 'Clássica e versátil',
+               'Sobrepor': 'Instale sem quebrar a parede'}
 FOTO_FABRICA = 'https://www.ilumi.com.br/wp-content/uploads/2024/03/imagem-scaled.jpg'
 CATALOGO_PDF = 'https://www.ilumi.com.br/wp-content/uploads/2026/09/CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf'
 LOGO = 'https://www.ilumi.com.br/wp-content/uploads/2023/04/logo-ilumi-branco.png'
@@ -282,17 +287,7 @@ def home():
     lin3d = [l for l in LINHAS if l in L3D and l != 'Vivaz Preta']
     botoes3d = ''.join(f'<button type="button" data-3d-linha="{E(L3D[l])}" data-href="{R}{LIN_URL[l]}" aria-pressed="{str(i == 0).lower()}">{E(l)}</button>' for i, l in enumerate(lin3d))
     pil = ''.join(f'<a class="pilula" href="{R}{CAT_URL[c]}">{icone(c)}<span>{E(c)}<small>{len(por_cat(c))} produtos</small></span></a>' for c in CATS)
-    lin_emb = [l for l in LINHAS if any(p['f'] == 'Interruptores e Tomadas' for p in por_lin(l))]
-    pn = ''
-    for i, l in enumerate(lin_emb):
-        ps = por_lin(l); hp = foto_de(ps, lambda p: p['k'] == 'Conjunto')
-        cor = COR.get(l, '#1A7043')
-        fundo = f"background-image:url('{E(FOTO_LINHA[l])}')" if l in FOTO_LINHA else f"background:radial-gradient(120% 90% at 70% 35%,{cor} 0%,#0F4A2B 70%)"
-        prodimg = '' if l in FOTO_LINHA or not hp else f'<img class="prod" src="{E(thumb(hp["img"], 700))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
-        tipos = sorted({p['k'] for p in ps}, key=lambda k: -sum(1 for p in ps if p['k'] == k))[:3]
-        pn += (f'<a class="painel{" ativo" if i == 0 else ""}" href="{R}{LIN_URL[l]}"><span class="fundo" style="{fundo}"></span>{prodimg}<span class="grad"></span>'
-               f'<span class="nome-v" aria-hidden="true">{E(l)}</span><span class="txt"><small>Linha {E(l)}</small><h3>{len(ps)} itens: {E(", ".join(t.lower() for t in tipos))}</h3>'
-               f'<span class="btn">Ver linha {E(l)}</span></span></a>')
+    pn = paineis(R, [l for l in LINHAS if l in FOTO_LINHA])
     mv = ''.join(card(BYC[c], R) for c in MAIS_VENDIDOS if c in BYC)
     blog = ''.join(f'<a class="post" href="{u}"><div class="im"><img src="{E(im)}" alt="" loading="lazy"></div><div class="c"><h3>{E(t)}</h3><p>{E(x)}</p></div></a>' for t, u, im, x in BLOG)
     nreps = len(REPS_OK); nufs = len({r["u"] for r in REPS_OK})
@@ -444,15 +439,23 @@ def categoria(c):
     add(page(CAT_URL[c], f'{c} | {len(ps)} produtos ILUMI', meta_desc(f'{c} ILUMI: {CAT_TXT.get(c, "")} {len(ps)} produtos com ficha técnica e certificado, direto do fabricante.'),
              body, 'produtos', ld, og_img=thumb(bp['img'], 1200) if bp else ''), '0.8')
 
+def paineis(R, lista):
+    pn = ''
+    for i, l in enumerate(lista):
+        ps = por_lin(l); hp = foto_de(ps, lambda p: p['k'] == 'Conjunto'); cor = COR.get(l, '#1A7043')
+        if l in FOTO_LINHA:
+            fundo = f"background-image:url('{R}{FOTO_LINHA[l]}')"; prodimg = ''
+        else:
+            fundo = f"background:radial-gradient(120% 90% at 70% 35%,{cor} 0%,#0F4A2B 70%)"
+            prodimg = f'<img class="prod" src="{E(thumb(hp["img"], 700))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if hp else ''
+        frase = FRASE_LINHA.get(l, f'{len(ps)} itens')
+        pn += (f'<a class="painel{" ativo" if i == 0 else ""}" href="{R}{LIN_URL[l]}" aria-label="Linha {E(l)}: {E(frase)}"><span class="fundo" style="{fundo}"></span>{prodimg}<span class="grad"></span>'
+               f'<span class="nome-v" aria-hidden="true">{E(l)}</span><span class="txt"><small>Linha {E(l)}</small><h3>{E(frase)}</h3><span class="btn">Ver mais</span></span></a>')
+    return pn
+
 def linhas_index():
     R = '../'
-    pn = ''
-    for i, l in enumerate(LINHAS):
-        ps = por_lin(l); hp = foto_de(ps, lambda p: p['k'] == 'Conjunto'); cor = COR.get(l, '#1A7043')
-        fundo = f"background-image:url('{E(FOTO_LINHA[l])}')" if l in FOTO_LINHA else f"background:radial-gradient(120% 90% at 70% 35%,{cor} 0%,#0F4A2B 70%)"
-        prodimg = '' if l in FOTO_LINHA or not hp else f'<img class="prod" src="{E(thumb(hp["img"], 700))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
-        pn += (f'<a class="painel{" ativo" if i == 0 else ""}" href="{R}{LIN_URL[l]}"><span class="fundo" style="{fundo}"></span>{prodimg}<span class="grad"></span>'
-               f'<span class="nome-v" aria-hidden="true">{E(l)}</span><span class="txt"><small>Linha {E(l)}</small><h3>{len(ps)} itens</h3><span class="btn">Ver linha {E(l)}</span></span></a>')
+    pn = paineis(R, [l for l in LINHAS if l in FOTO_LINHA] + [l for l in LINHAS if l not in FOTO_LINHA])
     body = f'''<div class="wrap">{migalha([('Início', ''), ('Linhas', 'linhas/')], R)}
 <div class="pag-cab"><h1>Linhas ILUMI</h1><p>Tomadas, interruptores, placas e módulos organizados por linha de acabamento. Passe o mouse para conhecer cada uma.</p></div>
 <div class="paineis" style="margin-top:28px">{pn}</div></div>'''
@@ -679,7 +682,8 @@ exec(open('/home/claude/gen/v3.py', encoding='utf-8').read())
 # ======================= GERAR =======================
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets')
-for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png'): shutil.copy('/home/claude/gen/assets/' + f, OUT + '/assets/' + f)
+for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png', 'selo-inmetro.png'): shutil.copy('/home/claude/gen/assets/' + f, OUT + '/assets/' + f)
+shutil.copytree('/home/claude/gen/assets/linhas', OUT + '/assets/linhas')
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
 window.ILUMI_CONFIG = {
   WHATSAPP: "",          /* número com DDI e DDD, só dígitos. Ex.: "5519999999999". Vazio = botões levam para Contato */
