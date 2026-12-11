@@ -22,7 +22,7 @@ $$('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));if(CFG.
 var mb=$('#menu-btn');if(mb)mb.addEventListener('click',function(){var m=$('#menu'),a=m.classList.toggle('aberto');mb.setAttribute('aria-expanded',String(a))});
 
 /* Selo INMETRO oficial (se configurado) */
-if(CFG.SELO_INMETRO){$$('.inmetro').forEach(function(s){s.classList.add('img');s.innerHTML='<img src="'+esc(CFG.SELO_INMETRO)+'" alt="Certificado INMETRO">'})}
+if(CFG.SELO_INMETRO){$$('[data-selo]').forEach(function(s){s.innerHTML='<img src="'+esc(CFG.SELO_INMETRO)+'" alt="Selo INMETRO">'});$$('.inmetro').forEach(function(s){s.classList.add('img');s.innerHTML='<img src="'+esc(CFG.SELO_INMETRO)+'" alt="Certificado INMETRO">'})}
 
 /* ===== Busca ===== */
 var IDX=null,ov=$('#busca-ov');
@@ -73,7 +73,7 @@ if(grade){
   var cards=$$('.card',grade),grupoAtual='',cont=$('#cont-cat'),txt=$('#filtro-cat');
   function filtrar(){var q=norm(txt?txt.value:'').trim(),n=0;
     cards.forEach(function(c){var ok=(!grupoAtual||c.getAttribute('data-g')===grupoAtual)&&(!q||norm(c.textContent).indexOf(q)>=0);c.hidden=!ok;if(ok)n++});
-    if(cont)cont.textContent=n+(n===1?' produto':' produtos')}
+    if(cont)cont.textContent=n+(n===1?' item':' itens')}
   $$('[data-grupo]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var g=b.getAttribute('data-grupo');grupoAtual=grupoAtual===g?'':g;
     $$('[data-grupo]').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-grupo')===grupoAtual))});filtrar();
     if(grupoAtual)history.replaceState(null,'','#'+encodeURIComponent(g));else history.replaceState(null,'',location.pathname);

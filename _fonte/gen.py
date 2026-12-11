@@ -201,7 +201,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', extra_head='', r
 <meta name="theme-color" content="#073112">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://drive.google.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{R}assets/site.css">
 <script>function ie(e){{var a=e.getAttribute('data-alt');if(a){{e.removeAttribute('data-alt');e.src=a;return}}var d=document.createElement('div');d.className='sem-foto';d.textContent='Foto em breve';e.replaceWith(d)}}</script>
 {extra_head}
@@ -214,7 +214,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', extra_head='', r
 <nav aria-label="Acesso rápido"><a href="{RASTREIO}" target="_blank" rel="noopener">{ico('caminhao')}<b>Rastrear pedido</b></a><a href="{R}esg/">{ico('folha')}ESG</a><a href="{R}blog/">{ico('livro')}Blog</a><a href="{AREA_REP}" target="_blank" rel="noopener">{ico('pessoa')}Área do representante</a></nav>
 </div></div>
 <header class="topo"><div class="wrap">
-<a class="logo" href="{R}" aria-label="ILUMI, página inicial"><span class="logo-txt">ilumi</span></a>
+<a class="logo" href="{R}" aria-label="ILUMI, página inicial"><img src="{R}assets/logo-ilumi.png" alt="ILUMI" width="132" height="32"></a>
 <nav class="menu" id="menu" aria-label="Principal">{nav}</nav>
 <div class="topo-acoes">
 <button class="btn btn-ico" data-busca aria-label="Buscar produtos (atalho /)">{ico('busca')}</button>
@@ -226,7 +226,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', extra_head='', r
 </main>
 <footer class="rodape"><div class="wrap">
 <div class="rod-top">
-<div class="marca"><span class="logo-txt" style="color:#fff">ilumi</span><p>Fabricante de material elétrico desde 1998. Tomadas, interruptores, extensões, plugues e adaptadores com gestão da qualidade ISO 9001, produzidos em Leme/SP.</p><div class="redes">{redes}</div></div>
+<div class="marca"><img src="{R}assets/logo-ilumi-branco.png" alt="ILUMI" width="140" height="34" style="height:34px;width:auto"><p>Fabricante de material elétrico desde 1998. Tomadas, interruptores, extensões, plugues e adaptadores com gestão da qualidade ISO 9001, produzidos em Leme/SP.</p><div class="redes">{redes}</div></div>
 <div><b>Produtos</b>{rodcats}<a href="{R}linhas/">Linhas de acabamento</a></div>
 <div><b>Para você</b><a href="{R}representantes/">Encontrar representante</a><a href="{RASTREIO}" target="_blank" rel="noopener">Rastrear pedido</a><a href="{R}ferramentas/">Calculadora de amperagem</a><a href="{CATALOGO_PDF}" target="_blank" rel="noopener">Catálogo 2026 (PDF)</a><a href="{AREA_REP}" target="_blank" rel="noopener">Área do representante</a></div>
 <div><b>A ILUMI</b><a href="{R}sobre/">Sobre nós</a><a href="{R}esg/">ESG e projetos sociais</a><a href="{R}blog/">Blog</a><a href="https://www.ilumi.com.br/canal-de-etica/" target="_blank" rel="noopener">Canal de ética</a><a href="https://www.ilumi.com.br/trabalhe-conosco/" target="_blank" rel="noopener">Trabalhe conosco</a></div>
@@ -324,12 +324,12 @@ def home():
 <div class="paineis">{pn}</div>
 </div></section>
 
-<section class="sec" style="padding-top:24px"><div class="wrap">
-<div class="sec-cab"><div><h2>Mais vendidos</h2></div><a class="lnk" href="{R}produtos/">Ver catálogo completo →</a></div>
-<div class="grade">{mv}</div>
+<section class="sec sec-verde"><div class="wrap">
+<div class="sec-cab"><div><h2>Mais vendidos</h2><p>Os produtos ILUMI que mais saem nas lojas de todo o Brasil.</p></div><a class="lnk" href="{R}produtos/">Ver catálogo completo →</a></div>
+<div class="grade2">{mv}</div>
 </div></section>
 
-<section class="ajuda"><div class="wrap">
+<section class="ajuda ajuda-verde"><div class="wrap">
 <div><h2>Precisa de ajuda?</h2><p>Fale com a nossa equipe ou baixe o catálogo completo de produtos.</p></div>
 <div><a class="btn btn-esc" href="{R}contato/">Fale conosco</a><a class="btn btn-clr" href="{CATALOGO_PDF}" target="_blank" rel="noopener">{ico('baixar')}Baixar catálogo</a></div>
 </div></section>
@@ -675,10 +675,11 @@ def ferramentas():
     add(page('ferramentas/', 'Calculadora de amperagem: tomada de 10 A ou 20 A? | ILUMI', 'Calcule a corrente do seu aparelho e descubra se ele precisa de tomada e plugue de 10 A ou 20 A. Ferramenta gratuita da ILUMI.',
              body, '', [crumbs([('Início', ''), ('Ferramentas', 'ferramentas/')])]), '0.5')
 
+exec(open('/home/claude/gen/v3.py', encoding='utf-8').read())
 # ======================= GERAR =======================
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets')
-for f in ('site.css', 'site.js'): shutil.copy('/home/claude/gen/assets/' + f, OUT + '/assets/' + f)
+for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png'): shutil.copy('/home/claude/gen/assets/' + f, OUT + '/assets/' + f)
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
 window.ILUMI_CONFIG = {
   WHATSAPP: "",          /* número com DDI e DDD, só dígitos. Ex.: "5519999999999". Vazio = botões levam para Contato */
