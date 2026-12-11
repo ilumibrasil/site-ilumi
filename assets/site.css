@@ -504,10 +504,10 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 .topo-verde.com-foto{min-height:420px}.topo-verde.com-foto .tv-w{min-height:420px}
 .topo-verde.com-foto h1,.topo-verde.com-foto p,.topo-verde.com-foto .migalha,.topo-verde.com-foto .migalha a{color:#fff}
 
-/* selo INMETRO discreto (canto) – v4 */
-.card .foto img.selo-img{position:absolute;top:12px;right:12px;bottom:auto;left:auto;width:34px;height:auto;padding:0;border-radius:3px;box-shadow:none;opacity:.92;transform:none!important;object-fit:contain}
-.pp-palco img.selo-pp{position:absolute;top:18px;right:18px;bottom:auto;width:56px;height:auto;border-radius:4px;box-shadow:none;opacity:.95}
-@media(max-width:640px){.card .foto img.selo-img{width:28px;top:8px;right:8px}.pp-palco img.selo-pp{width:44px}}
+/* selo INMETRO discreto (canto inferior, sem caixa) – v5 */
+.card .foto img.selo-img{position:absolute;right:10px;bottom:10px;top:auto;left:auto;width:30px;height:auto;padding:0;background:none;border-radius:0;box-shadow:none;opacity:.7;transform:none!important;object-fit:contain}
+.pp-palco img.selo-pp{position:absolute;right:20px;bottom:18px;top:auto;width:54px;height:auto;background:none;border-radius:0;box-shadow:none;opacity:.75}
+@media(max-width:640px){.card .foto img.selo-img{width:26px;right:8px;bottom:8px}.pp-palco img.selo-pp{width:44px;right:14px;bottom:12px}}
 .dls{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}
 .dls .dl{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px}
 .dls .dl:hover{border-color:#fff}
