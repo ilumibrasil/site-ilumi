@@ -9,14 +9,15 @@ BW, BH = 1440, 832
 
 # ambiente, recorte (x0, y0, largura) na foto de 2400 px, peças [(arquivo, cx, cy)] em fração do banner,
 # altura da peça (fração do banner), sombra (dx, dy) e força da luz local
-ESPELHA = {'i9', 'stylus', 'lev'}
+ESPELHA = set()
+# paredes internas lisas, fotografadas de frente, sem objetos
 JOBS = {
- 'i9':     ('nogueira2.jpg', (600, 40, 1800), [('I9/CONJUNTOS MONTADOS/94200-94201-94280.png', .705, .47)], .38, (8, 14), .6),
- 'slim':   ('concreto.jpg', (400, 363, 1800), [('SLIM/CONJUNTOS MONTADOS/80200-80201-80280.png', .693, .335)], .34, (10, 14), .35),
- 'lev':    ('ripado.jpg', (600, 0, 1800), [('LEV/CONJUNTOS MONTADOS BR/87200-87121.png', .71, .45), ('LEV/CONJUNTOS MONTADOS PT/872004.png', .87, .45)], .36, (8, 14), .6),
- 'vivaz':  ('prateleira.jpg', (900, 520, 1500), [('VIVAZ/CONJUNTOS MONTADOS/78123-78124.png', .665, .47), ('/home/claude/banners/prod/vivaz-preta-781234.png', .845, .47)], .42, (12, 16), .72),
- 'stylus': ('banco.jpg', (600, 200, 1800), [('STYLUS/CONJUNTOS MONTADO/20200-20280-20201-20281.png', .72, .40)], .40, (-10, 14), .8),
- 'safira': ('verde.jpg', (120, 440, 1500), [('SAFIRA/CONJUNTOS MONTADOS/22200-22280-22201.png', .66, .44)], .42, (12, 16), .4),
+ 'i9':     ('nogueira.jpg', (300, 90, 1340), [('I9/CONJUNTOS MONTADOS/94200-94201-94280.png', .70, .52)], .42, (6, 16), .55),
+ 'slim':   ('arandela.jpg', (300, 100, 2000), [('SLIM/CONJUNTOS MONTADOS/80200-80201-80280.png', .78, .52)], .42, (10, 14), .45),
+ 'lev':    ('marmore.jpg', (200, 200, 2000), [('LEV/CONJUNTOS MONTADOS BR/87200-87121.png', .66, .50), ('LEV/CONJUNTOS MONTADOS PT/872004.png', .84, .50)], .40, (8, 14), .35),
+ 'vivaz':  ('reboco.jpg', (200, 200, 2000), [('VIVAZ/CONJUNTOS MONTADOS/78123-78124.png', .66, .50), ('/home/claude/banners/prod/vivaz-preta-781234.png', .84, .50)], .42, (10, 14), .55),
+ 'stylus': ('cimento.jpg', (200, 200, 2000), [('STYLUS/CONJUNTOS MONTADO/20200-20280-20201-20281.png', .74, .50)], .42, (10, 14), .35),
+ 'safira': ('janela.jpg', (0, 0, 2400), [('SAFIRA/CONJUNTOS MONTADOS/22200-22280-22201.png', .74, .52)], .42, (14, 12), .6),
 }
 
 def carrega(f):
@@ -32,10 +33,6 @@ def compor(nome, job):
     if nome in ESPELHA: src = cv2.flip(src, 1)
     ch = int(round(cw * BH / BW))
     bg = cv2.resize(src[cy0:cy0 + ch, cx0:cx0 + cw], (BW, BH), interpolation=cv2.INTER_CUBIC if cw < BW else cv2.INTER_AREA)
-    if nome == 'slim':  # apaga a tomada preta que existe na foto original
-        g = cv2.cvtColor(bg, cv2.COLOR_BGR2GRAY); m = np.zeros_like(g)
-        m[340:445, 960:1040] = (g[340:445, 960:1040] < 60).astype(np.uint8) * 255
-        m = cv2.dilate(m, np.ones((11, 11), np.uint8)); bg = cv2.inpaint(bg, m, 9, cv2.INPAINT_TELEA)
     bg = bg.astype(np.float32) / 255
     out = bg.copy()
     luzmap = cv2.GaussianBlur(bg, (0, 0), 60)
