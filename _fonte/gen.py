@@ -53,6 +53,7 @@ MAIS = d.get('imgMais', {})
 CERT = {c['c']: c for c in d['certificados']}
 COR = d['linhas']
 L3D = {k: v.split()[0] for k, v in d['linha3d'].items()}
+L3D['I9'] = 'assets/3d/i9-monobloco-3t.glb'  # 3D nativo no site (model-viewer); as demais linhas ainda usam o visualizador externo
 
 def slug(s):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower()
@@ -546,6 +547,7 @@ os.makedirs(OUT + '/assets')
 for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png', 'selo-inmetro.png'): shutil.copy(os.path.join(BASE, 'assets', f), OUT + '/assets/' + f)
 shutil.copytree(os.path.join(BASE, 'assets', 'linhas'), OUT + '/assets/linhas')
 shutil.copytree(os.path.join(BASE, 'assets', 'fotos'), OUT + '/assets/fotos')
+shutil.copytree(os.path.join(BASE, 'assets', '3d'), OUT + '/assets/3d')
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
 window.ILUMI_CONFIG = {
   WHATSAPP: "",          /* número com DDI e DDD, só dígitos. Ex.: "5519999999999". Vazio = botões levam para Contato */

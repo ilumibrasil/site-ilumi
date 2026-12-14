@@ -562,3 +562,6 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 .palco .palco-capa.sai{opacity:0;pointer-events:none}
 .palco-dica{top:16px;bottom:auto;z-index:2;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* 3D nativo (model-viewer) */
+.palco model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;transition:opacity .6s ease;outline:none}

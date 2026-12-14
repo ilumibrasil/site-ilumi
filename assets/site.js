@@ -54,7 +54,16 @@ $$('form[data-busca-form]').forEach(function(f){f.addEventListener('submit',func
 var palco=$('#palco');
 if(palco){
   var fr=null;
-  function carregar3d(url){if(!fr){fr=document.createElement('iframe');fr.title='Modelo 3D interativo da tomada ILUMI';fr.setAttribute('allow','fullscreen; xr-spatial-tracking');fr.setAttribute('loading','lazy');palco.insertBefore(fr,palco.firstChild)}fr.style.opacity='0';fr.onload=function(){setTimeout(function(){fr.style.opacity='1';var c=$('.palco-capa',palco);if(c)c.classList.add('sai')},900)};fr.src=url}
+  var mv=null,mvPronto=null;
+  function carregarMV(){if(!mvPronto){mvPronto=new Promise(function(ok,err){var s=document.createElement('script');s.type='module';s.src=ROOT+'assets/3d/model-viewer.min.js';s.onload=ok;s.onerror=err;document.head.appendChild(s)}).then(function(){return customElements.whenDefined('model-viewer')}).then(function(){customElements.get('model-viewer').meshoptDecoderLocation=ROOT+'assets/3d/meshopt_decoder.js'})}return mvPronto}
+  function carregarGLB(url){if(fr){fr.remove();fr=null}
+    carregarMV().then(function(){if(!mv){mv=document.createElement('model-viewer');
+      var A={'camera-controls':'','touch-action':'pan-y','auto-rotate':'','auto-rotate-delay':'2500','rotation-per-second':'16deg','interaction-prompt':'none','tone-mapping':'neutral','exposure':'0.9','environment-image':'neutral','shadow-intensity':'0.8','shadow-softness':'1','orientation':'90deg 0deg 0deg','camera-orbit':'-28deg 78deg auto','min-camera-orbit':'auto 25deg auto','max-camera-orbit':'auto 155deg auto','min-field-of-view':'12deg','alt':'Modelo 3D interativo da tomada ILUMI'};
+      for(var k in A)mv.setAttribute(k,A[k]);mv.style.opacity='0';
+      mv.addEventListener('load',function(){mv.style.opacity='1';var c=$('.palco-capa',palco);if(c)c.classList.add('sai')});
+      palco.insertBefore(mv,palco.firstChild)}
+      mv.src=/^https?:/.test(url)?url:ROOT+url})}
+  function carregar3d(url){if(/\.glb(\?|$)/i.test(url))return carregarGLB(url);if(mv){mv.remove();mv=null}if(!fr){fr=document.createElement('iframe');fr.title='Modelo 3D interativo da tomada ILUMI';fr.setAttribute('allow','fullscreen; xr-spatial-tracking');fr.setAttribute('loading','lazy');palco.insertBefore(fr,palco.firstChild)}fr.style.opacity='0';fr.onload=function(){setTimeout(function(){fr.style.opacity='1';var c=$('.palco-capa',palco);if(c)c.classList.add('sai')},900)};fr.src=url}
   var capa=$('.palco-capa',palco);if(capa)capa.addEventListener('click',function(){carregar3d(palco.getAttribute('data-3d'))});
   var auto=function(){carregar3d(palco.getAttribute('data-3d'))};
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();(window.requestIdleCallback?requestIdleCallback(auto,{timeout:1500}):setTimeout(auto,600))}});io.observe(palco)}else auto();
