@@ -915,6 +915,12 @@ body.com-cmp .zap{bottom:96px}
 .dd-outras{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0 0;font-size:14px}
 .dd-outras .olho{margin:0 6px 0 0}.dd-outras a{color:var(--ink2);text-decoration:none;font-weight:600}.dd-outras a:hover{color:var(--vm)}
 
+.xp-mod{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;background:rgba(40,40,44,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:4px;border-radius:999px}
+.xp-mod button{border:0;background:transparent;color:#d2d2d7;font:600 13.5px/1 inherit;font-family:inherit;padding:8px 14px;border-radius:999px;cursor:pointer}
+.xp-mod button[aria-pressed="true"]{background:#f5f5f7;color:#1d1d1f}
+.xp-cor{display:flex;gap:2px;margin-left:4px;padding-left:6px;border-left:1px solid rgba(255,255,255,.18)}.xp-cor[hidden]{display:none}
+#xp-mv[data-sem~="sup"] .h-sup,#xp-mv[data-sem~="par"] .h-par{display:none!important}
+
 /* ===== Escolha a linha + sistema monobloco ===== */
 .xp-linhas{padding:8px 0 0}
 .xp-mono .olho{margin-bottom:8px}

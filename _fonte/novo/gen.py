@@ -64,9 +64,9 @@ MAIS = d.get('imgMais', {})
 CERT = {c['c']: c for c in d['certificados']}
 COR = d['linhas']
 L3D = {k: v.split()[0] for k, v in d['linha3d'].items()}
-L3D['I9'] = 'assets/3d/i9-monobloco-3t.glb'
-L3D['Slim'] = 'assets/3d/slim-monobloco-3t.glb'
-L3D['Lev'] = 'Branco=assets/3d/lev-branca-monobloco-3t.glb|Preto=assets/3d/lev-preta-monobloco-3t.glb'   # cores: Nome=arquivo|Nome=arquivo  # 3D nativo no site (model-viewer); as demais linhas ainda usam o visualizador externo
+L3D['I9'] = 'assets/3d/i9-monobloco-estados.glb'
+L3D['Slim'] = 'assets/3d/slim-monobloco-estados.glb'
+L3D['Lev'] = 'Branco=assets/3d/lev-branca-monobloco-estados.glb|Preto=assets/3d/lev-preta-monobloco-estados.glb'   # cores: Nome=arquivo|Nome=arquivo. Todos no mesmo padrão da I9: em pé, frente em +Z, centralizados (apple3d/montar_glb.py)  # 3D nativo no site (model-viewer); as demais linhas ainda usam o visualizador externo
 
 def slug(s):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower()
