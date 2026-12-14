@@ -67,7 +67,7 @@ XP_CSS = '''
 .xp-box{position:relative;height:min(72vh,680px);min-height:460px;border-radius:32px;overflow:hidden;background:#0B5A2A}
 .xp-lf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .xp-lf.on{opacity:1;transform:none}
-.xp-box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 70%);pointer-events:none}
+.xp-box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,46,21,.75) 0%,rgba(5,46,21,.28) 45%,rgba(5,46,21,0) 70%);pointer-events:none}
 .xp-lt{position:absolute;left:48px;bottom:48px;z-index:2;max-width:430px;color:#fff;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .xp-lt.on{opacity:1;transform:none;pointer-events:auto}
 .xp-lt h3{color:#fff;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1;margin:0 0 14px}
