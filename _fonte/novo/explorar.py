@@ -5,16 +5,17 @@ import collections as _cx
 
 XP_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira']
 XP_MONO = [
-    ('intro', 'O sistema monobloco', '<b>O sistema monobloco.</b> Role para conhecer cada detalhe do conjunto I9 de 3 tomadas.', 'geral', ''),
-    ('unica', 'Peça única', '<b>Peça única.</b> As tomadas formam uma só peça, o monobloco, já encaixada no suporte.', 'frente', 'h-mono'),
+    ('intro', 'O sistema monobloco', '<b>O sistema monobloco.</b> Role para conhecer cada detalhe do conjunto I9 de 3 tomadas.', 'giro', ''),
+    ('unica', 'Peça única', '<b>Peça única.</b> As tomadas formam uma só peça, o monobloco, já encaixada no suporte.', 'isolar', 'h-mono'),
+    ('dentro', 'Por dentro', '<b>Por dentro.</b> Com a capa translúcida dá para ver os contatos e os barramentos metálicos que levam a energia a cada uma das tomadas.', 'dentro', 'h-barr'),
     ('montado', 'Já vem montado', '<b>Já vem montado.</b> Placa e mecanismo chegam montados, prontos para instalar. Ideal para obras novas e reformas que pedem instalação rápida, sem montagem de peças.', 'explodir', 'h-exp'),
-    ('terra', 'Contato terra', '<b>Contato terra.</b> Tomadas com contato terra, no padrão brasileiro de plugues (NBR 14136), para equipamentos classe I.', 'tomada', 'h-terra'),
-    ('amp', '10 A ou 20 A', '<b>10 A ou 20 A.</b> A tomada de 10 A recebe plugues de pinos de 4,0 mm, da maioria dos eletrodomésticos. A de 20 A recebe pinos de 4,8 mm, de aparelhos de maior potência.', 'tomada', 'h-amp'),
+    ('terra', 'Contato terra', '<b>Contato terra.</b> Tomadas com contato terra, no padrão brasileiro de plugues (NBR 14136), para equipamentos classe I.', 'terra', 'h-terra'),
+    ('amp', '10 A ou 20 A', '<b>10 A ou 20 A.</b> A tomada de 10 A recebe plugues de pinos de 4,0 mm, da maioria dos eletrodomésticos. A de 20 A recebe pinos de 4,8 mm, de aparelhos de maior potência.', 'pinos', 'h-amp'),
     ('bornes', 'Bornes com plaquetas', '<b>Bornes com plaquetas.</b> Na parte de trás, os bornes com plaquetas recebem os fios do circuito.', 'tras', 'h-bornes'),
-    ('inmetro', 'Certificado INMETRO', '<b>Certificado INMETRO.</b> O conjunto I9 de 3 tomadas tem certificação de conformidade INMETRO (TÜV 22.1142).<img class="xp-selo" src="{R}assets/selo-inmetro.png" alt="Selo INMETRO">', 'geral', ''),
+    ('inmetro', 'Certificado INMETRO', '<b>Certificado INMETRO.</b> O conjunto I9 de 3 tomadas tem certificação de conformidade INMETRO (TÜV 22.1142).<img class="xp-selo" src="{R}assets/selo-inmetro.png" alt="Selo INMETRO">', 'volta', ''),
 ]
-XP_HS = [('h-mono', '0m 0m 0.02m', '0m 0m 1m', 'Monobloco'), ('h-terra', '0m 0.0035m 0.02m', '0m 0m 1m', 'Contato terra'),
-         ('h-amp', '0.006m -0.0005m 0.02m', '0m 0m 1m', 'Pinos de 4,0 mm (10 A)'), ('h-bornes', '0m 0m -0.0165m', '0m 0m -1m', 'Bornes com plaquetas'),
+XP_HS = [('h-barr', '0m 0.011m 0.002m', '0m 0m 1m', 'Contatos e barramentos'), ('h-mono', '0m 0m 0.02m', '0m 0m 1m', 'Monobloco'), ('h-terra', '0m 0.0035m 0.02m', '0m 0m 1m', 'Contato terra'),
+         ('h-amp', '0.006m 0.0211m 0.02m', '0m 0m 1m', 'Pinos de 4,0 mm (10 A)'), ('h-bornes', '0m 0m -0.066m', '0m 0m -1m', 'Bornes com plaquetas'),
          ('h-exp', '0m 0.05m 0.067m', '0m 0m 1m', 'Placa'), ('h-exp', '0m -0.055m 0.035m', '0m 0m 1m', 'Suporte'),
          ('h-exp', '0.018m 0m 0m', '1m 0m 0m', 'Monobloco'), ('h-exp', '0m 0.045m -0.02m', '0m 0m -1m', 'Parafusos de fixação')]
 
@@ -51,7 +52,7 @@ def explorar(R):
 <div class="xp-cab"><p class="olho">Sistema monobloco</p><h2>Por dentro da I9</h2></div>
 <div class="xp-nav"><div class="xp-setas"><button type="button" class="xp-seta" data-xp="-1" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="xp-seta" data-xp="1" aria-label="Avançar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="xp-lw"><ul class="xp-lista">{passos}</ul></div></div>
-<div class="xp-palco"><model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-explodido.glb" alt="Conjunto ILUMI I9 de 3 tomadas, sistema monobloco, em 3D" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.65" environment-image="neutral" shadow-intensity="0.6" shadow-softness="1" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="explodir">{hs}</model-viewer>
+<div class="xp-palco"><model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-estados.glb" alt="Conjunto ILUMI I9 de 3 tomadas, sistema monobloco, em 3D" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.65" environment-image="neutral" shadow-intensity="0.6" shadow-softness="1" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="estados">{hs}</model-viewer>
 <div class="xp-prog" aria-hidden="true">{"<i></i>" * n}</div><span class="xp-dica">Role para avançar ↓</span></div>
 </div><script type="application/json" id="xp-dados">{dados}</script></section>
 <script type="module" src="{R}assets/explorar.js"></script>'''
@@ -127,14 +128,25 @@ const sec=document.getElementById('monobloco');
 if(sec){
   const mv=document.getElementById('xp-mv'),its=[...sec.querySelectorAll('.xp-it')],lista=sec.querySelector('.xp-lista'),bar=[...sec.querySelectorAll('.xp-prog i')];
   const D=JSON.parse(document.getElementById('xp-dados').textContent);
-  const V={geral:['-28deg 78deg 0.34m',[0,0,0],0],frente:['0deg 90deg 0.2m',[0,0,.01],0],explodir:['62deg 76deg 0.42m',[0,0,.02],1],tomada:['6deg 88deg 0.1m',[0,0,.019],0],tras:['200deg 80deg 0.28m',[0,0,-.01],0]};
-  let atual=-1,tExp=0,anim=null,C={x:0,y:0,z:0},pronto=false;
+  /* cada passo: órbita da câmera, alvo (relativo ao centro), estado da animação e movimento extra */
+  const V={giro:['-28deg 78deg 0.36m',[0,0,0],0,'auto'],isolar:['58deg 74deg 0.52m',[0,0,.045],3],dentro:['72deg 80deg 0.21m',[0,0,-.004],3,'xray'],explodir:['68deg 78deg 0.44m',[0,0,.02],1],
+    terra:['18deg 84deg 0.16m',[0,0,.019],0],pinos:['-24deg 96deg 0.14m',[0,.0216,.019],0],tras:['215deg 68deg 0.3m',[0,0,-.03],5],volta:['-28deg 78deg 0.36m',[0,0,0],0,'spin']};
+  let capa=null,alfa=1,tx=null,atual=-1,tA=0,anim=null,C={x:0,y:0,z:0},pronto=false,giro=null;
   const s=document.createElement('script');s.type='module';s.src=ROOT+'assets/3d/model-viewer.min.js';document.head.appendChild(s);
   customElements.whenDefined('model-viewer').then(()=>{customElements.get('model-viewer').meshoptDecoderLocation=ROOT+'assets/3d/meshopt_decoder.js'});
-  mv.addEventListener('load',()=>{try{mv.model.materials.forEach(m=>{if(/white/i.test(m.name)){m.pbrMetallicRoughness.setBaseColorFactor([0.74,0.75,0.74,1]);m.pbrMetallicRoughness.setRoughnessFactor(0.55)}})}catch(e){}C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
-  function explode(alvo){cancelAnimationFrame(anim);const t0=tExp,ini=performance.now(),dur=1000;
-    const passo=n=>{let k=Math.min(1,(n-ini)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;tExp=t0+(alvo-t0)*k;try{mv.pause();mv.currentTime=Math.min(tExp,.999)}catch(e){}if(k<1)anim=requestAnimationFrame(passo)};anim=requestAnimationFrame(passo)}
-  function vista(nome){const v=V[nome]||V.geral;mv.cameraTarget=(C.x+v[1][0])+'m '+(C.y+v[1][1])+'m '+(C.z+v[1][2])+'m';mv.cameraOrbit=v[0];explode(v[2])}
+  mv.addEventListener('load',()=>{try{mv.model.materials.forEach(m=>{if(/white/i.test(m.name)){m.pbrMetallicRoughness.setBaseColorFactor([0.74,0.75,0.74,1]);m.pbrMetallicRoughness.setRoughnessFactor(0.55)}})}catch(e){}capa=mv.model.materials.find(m=>m.name==='monobloco-capa');if(capa){capa.pbrMetallicRoughness.setBaseColorFactor([.74,.75,.74,1]);capa.pbrMetallicRoughness.setRoughnessFactor(.55)}C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
+  const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,seta=t=>{try{mv.pause();mv.currentTime=Math.min(t,5.999)}catch(e){}};
+  function tween(a,b,dur){return new Promise(ok=>{if(a===b)return ok();const ini=performance.now();const passo=n=>{const k=Math.min(1,(n-ini)/dur);tA=a+(b-a)*ease(k);seta(tA);if(k<1)anim=requestAnimationFrame(passo);else ok()};anim=requestAnimationFrame(passo)})}
+  /* vai ao estado pedido passando pela peça montada: 0/2/4/6 = montado, 1 = explodido, 3 = isolado, 5 = puxado para trás */
+  let fila=Promise.resolve(),ver=0;
+  function estado(alvo){const v=++ver;cancelAnimationFrame(anim);fila=(async()=>{const mont=Math.round(tA/2)*2;
+    if(Math.abs(tA-mont)>.001){await tween(tA,mont,650);if(v!==ver)return}
+    if(alvo===0)return;const base=alvo-1;tA=base;seta(base);await tween(base,alvo,1100)})()}
+  function xray(on){if(!capa)return;cancelAnimationFrame(tx);const a0=alfa,a1=on?.16:1,ini=performance.now();if(on)capa.setAlphaMode('BLEND');
+    const f=n=>{const k=Math.min(1,(n-ini)/900);alfa=a0+(a1-a0)*ease(k);try{capa.pbrMetallicRoughness.setBaseColorFactor([.74,.75,.74,alfa])}catch(e){}if(k<1)tx=requestAnimationFrame(f);else if(!on)capa.setAlphaMode('OPAQUE')};tx=requestAnimationFrame(f)}
+  function vista(nome){const v=V[nome]||V.giro;cancelAnimationFrame(giro);mv.autoRotate=v[3]==='auto';xray(v[3]==='xray');
+    mv.cameraTarget=(C.x+v[1][0])+'m '+(C.y+v[1][1])+'m '+(C.z+v[1][2])+'m';mv.cameraOrbit=v[0];estado(v[2]);
+    if(v[3]==='spin'){const ini=performance.now(),o=v[0].split(' ');const g=n=>{const k=Math.min(1,(n-ini)/2600);mv.cameraOrbit=(-28+360*ease(k))+'deg '+o[1]+' '+o[2];if(k<1)giro=requestAnimationFrame(g)};giro=requestAnimationFrame(g)}}
   function mostra(i,forca){if(i===atual&&!forca)return;atual=i;
     its.forEach((x,j)=>{x.classList.toggle('on',j===i);x.querySelector('.xp-pil').setAttribute('aria-expanded',String(j===i))});
     bar.forEach((b,j)=>b.classList.toggle('on',j===i));

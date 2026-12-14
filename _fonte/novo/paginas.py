@@ -17,7 +17,7 @@ TRABALHE = 'https://www.ilumi.com.br/trabalhe-conosco/'
 # Marcos com fonte oficial (página Quem somos e posts do blog da ILUMI)
 HISTORIA = [
     ('1998', 'O começo numa garagem', 'A ILUMI nasce em uma garagem no bairro Morro Doce, em São Paulo.', None),
-    ('2003', 'Fábrica em Leme/SP', 'A operação muda para Leme, no interior paulista, onde a fábrica está até hoje.', FOTO_FABRICA),
+    ('2003', 'Fábrica em Leme/SP', 'A operação muda para Leme, no interior paulista, onde a fábrica está até hoje.', 'assets/fabrica/fabrica-ilumi-leme-panorama.jpg'),
     ('2023', '25 anos', 'A ILUMI completa 25 anos como empresa 100% nacional de material elétrico.', None),
     ('2024', '2º Encontro de Clientes', 'Clientes de todo o país reunidos no 2º Encontro de Clientes ILUMI.', 'https://www.ilumi.com.br/wp-content/uploads/2024/01/Capa-blog-2o-encontro-de-clientes-.jpg'),
     ('2025', 'Patrocínio ao tênis', 'A ILUMI é patrocinadora oficial do torneio ITF W35 2025.', 'https://www.ilumi.com.br/wp-content/uploads/2025/04/1.png'),
@@ -284,7 +284,7 @@ def home():
 <div class="inst-t rv"><p class="olho">A ILUMI</p><h2>Indústria brasileira, desde 1998.</h2>
 <p>A ILUMI nasceu em uma garagem no bairro Morro Doce, em São Paulo. Em 2003 a fábrica foi para Leme, no interior paulista, onde está até hoje. Somos uma empresa 100% nacional, focada em inovação, qualidade e soluções em material elétrico.</p>
 <a class="btn btn-sec" href="{R}sobre/">Nossa história</a></div>
-<div class="inst-f rv"><img src="{E(FOTO_FABRICA)}" alt="Fábrica da ILUMI em Leme, São Paulo" loading="lazy" decoding="async"></div>
+<div class="inst-f rv"><img src="{R}{FOTO_FABRICA}" alt="Vista aérea da fábrica da ILUMI em Leme, São Paulo" loading="lazy" decoding="async"></div>
 <dl class="nums rv"><div><dt>Fundação</dt><dd>1998</dd></div><div><dt>Produtos ativos</dt><dd>{TOT}</dd></div><div><dt>Com certificado INMETRO</dt><dd>{ncert}</dd></div><div><dt>Representantes</dt><dd>{nreps}<small> em {nufs} estados</small></dd></div><div><dt>Gestão da qualidade</dt><dd>ISO 9001</dd></div></dl>
 </div></section>
 
@@ -545,14 +545,16 @@ def sobre():
     for i, (ano, t, x, img) in enumerate(HISTORIA):
         x = x.format(tot=TOT)
         tl += (f'<li class="tl-i{" on" if i == 0 else ""}" data-i="{i}"><button type="button" class="tl-ano" aria-expanded="{str(i == 0).lower()}" aria-controls="tl-p{i}">{ano}</button>'
-               f'<div class="tl-p" id="tl-p{i}"><h3>{E(t)}</h3><p>{E(x)}</p>{f"<img src={chr(34)}{E(img)}{chr(34)} alt={chr(34)}{E(t)}{chr(34)} loading=lazy decoding=async>" if img else ""}</div></li>')
+               f'<div class="tl-p" id="tl-p{i}"><h3>{E(t)}</h3><p>{E(x)}</p>{f"<img src={chr(34)}{E(img if img.startswith(chr(104)) else R + img)}{chr(34)} alt={chr(34)}{E(t)}{chr(34)} loading=lazy decoding=async>" if img else ""}</div></li>')
     nreps = len(REPS_OK); nufs = len({r["u"] for r in REPS_OK}); ncert = sum(1 for p in PRODS if p['cert'])
     body = f'''{topo(R, [('Início', ''), ('Sobre a ILUMI', 'sobre/')], 'Sobre a ILUMI', 'De uma garagem em São Paulo para casas de todo o Brasil.', 'Somos uma empresa 100% nacional, focada em inovação, qualidade e soluções em material elétrico.')}
 <section class="sec"><div class="wrap inst">
 <div class="inst-t rv"><p class="olho">Quem somos</p><h2>Indústria brasileira, desde 1998.</h2><p>A ILUMI nasceu em 1998, em uma garagem no bairro Morro Doce, em São Paulo. Em 2003 a fábrica foi para Leme, no interior paulista. Somos uma empresa 100% nacional, focada em inovação, alta qualidade e soluções em material elétrico.</p></div>
-<div class="inst-f rv"><img src="{E(FOTO_FABRICA)}" alt="Fábrica da ILUMI em Leme/SP" loading="lazy" decoding="async"></div>
+<div class="inst-f rv"><img src="{R}{FOTO_FABRICA}" alt="Vista aérea da fábrica da ILUMI em Leme/SP" loading="lazy" decoding="async"></div>
 <dl class="nums rv"><div><dt>Fundação</dt><dd>1998</dd></div><div><dt>Fábrica em Leme/SP</dt><dd>2003</dd></div><div><dt>Produtos ativos</dt><dd>{TOT}</dd></div><div><dt>Com certificado INMETRO</dt><dd>{ncert}</dd></div><div><dt>Representantes</dt><dd>{nreps}<small> em {nufs} estados</small></dd></div></dl>
 </div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Fábrica</p><h2>Nossa fábrica em Leme/SP</h2></div></div>
+<div class="galeria">{''.join(f'<figure class="rv"><img src="{R}{f}" alt="Fábrica da ILUMI em Leme/SP vista do alto" loading="lazy" decoding="async"></figure>' for f in FOTOS_FABRICA)}</div></div></section>
 <section class="sec sec-cinza"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Linha do tempo</p><h2>Nossa história</h2></div></div>
 <ol class="tl" id="tl">{tl}</ol></div></section>
 <section class="sec"><div class="wrap"><div class="mvv">
@@ -563,13 +565,15 @@ def sobre():
 <section class="faixa-verde"><div class="wrap faixa-w"><div><h2>Qualidade certificada ISO 9001</h2><p>Política da qualidade: satisfação dos clientes pela qualidade dos produtos, desenvolvimento de colaboradores e processos e compromisso com clientes, fornecedores e obrigações legais.</p></div><div class="faixa-acoes"><a class="btn btn-esc" href="{ISO_URL}" target="_blank" rel="noopener">Ver certificado ISO 9001</a></div></div></section>'''
     add(page('sobre/', 'Sobre a ILUMI | Fabricante de material elétrico desde 1998',
              'Conheça a ILUMI: fabricante 100% nacional de material elétrico, fundada em 1998 e com fábrica em Leme/SP desde 2003. História, propósito, valores e ISO 9001.',
-             body, 'sobre', [ORG, crumbs([('Início', ''), ('Sobre a ILUMI', 'sobre/')])], og_img=FOTO_FABRICA), '0.6')
+             body, 'sobre', [ORG, crumbs([('Início', ''), ('Sobre a ILUMI', 'sobre/')])], og_img=SITE + '/' + FOTO_FABRICA), '0.6')
 
 def esg():
     R = '../'
     pj = ''.join(f'<div class="proj rv"><p class="olho">{E(b)}</p><b>{E(a)}</b><p>{E(c)}</p></div>' for a, b, c in PROJETOS)
     body = f'''{topo(R, [('Início', ''), ('ESG', 'esg/')], 'ESG', 'ESG na ILUMI', 'Projetos que apoiamos por meio de leis de incentivo e fundos municipais, e os canais que garantem transparência.')}
 <section class="sec"><div class="wrap"><div class="sec-cab"><div><p class="olho">Social</p><h2>Projetos apoiados</h2></div></div><div class="projs">{pj}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap inst"><div class="inst-t"><p class="olho">Social</p><h2>Relatório de transparência e igualdade salarial</h2><p>Os dados de remuneração entre mulheres e homens e as ações da ILUMI para aumentar a diversidade estão publicados no relatório de transparência.</p><a class="btn btn-sec" href="https://www.ilumi.com.br/relatorio-de-transparencia/" target="_blank" rel="noopener">Ver relatório</a></div>
+<div class="inst-f inst-doc"><img src="{E(IMG_RELATORIO)}" alt="Trecho do relatório de transparência e igualdade salarial da ILUMI" loading="lazy" decoding="async"></div></div></section>
 <section class="sec sec-cinza"><div class="wrap"><div class="tiles">
 <a class="tile" href="https://www.ilumi.com.br/canal-de-etica/" target="_blank" rel="noopener"><span class="tile-ic">{ico('escudo')}</span><b>Canal de ética</b><small>Governança</small></a>
 <a class="tile" href="https://www.ilumi.com.br/relatorio-de-transparencia/" target="_blank" rel="noopener"><span class="tile-ic">{ico2('doc', 24)}</span><b>Relatório de transparência e igualdade salarial</b><small>Social</small></a>

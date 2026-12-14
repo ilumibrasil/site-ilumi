@@ -26,7 +26,9 @@ FOTO_LINHA = {'I9': 'assets/linhas/linha-i9.jpg', 'Slim': 'assets/linhas/linha-s
 FRASE_LINHA = {'I9': 'Linhas retas, visual minimalista', 'Slim': 'Leveza em cada detalhe', 'Lev': 'Acabamento que se destaca',
                'Vivaz': 'Cantos suaves para todo ambiente', 'Stylus': 'Praticidade em monobloco', 'Safira': 'Clássica e versátil',
                'Sobrepor': 'Instale sem quebrar a parede'}
-FOTO_FABRICA = 'https://www.ilumi.com.br/wp-content/uploads/2024/03/imagem-scaled.jpg'
+FOTO_FABRICA = 'assets/fabrica/fabrica-ilumi-leme-fachada.jpg'   # foto aérea (drone) da fábrica em Leme/SP
+FOTOS_FABRICA = ['assets/fabrica/fabrica-ilumi-leme-panorama.jpg', 'assets/fabrica/fabrica-ilumi-leme-patio.jpg', 'assets/fabrica/fabrica-ilumi-leme-vista-aerea.jpg']
+IMG_RELATORIO = 'https://www.ilumi.com.br/wp-content/uploads/2024/03/imagem-scaled.jpg'  # gráfico do relatório de transparência e igualdade salarial
 CATALOGO_PDF = 'https://www.ilumi.com.br/wp-content/uploads/2026/09/CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf'
 LOGO = 'https://www.ilumi.com.br/wp-content/uploads/2023/04/logo-ilumi-branco.png'
 RASTREIO = 'https://ilumi.acompanharentrega.com.br/'
@@ -316,6 +318,7 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets')
 for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png', 'selo-inmetro.png', 'favicon.png'): shutil.copy(os.path.join(BASE, 'assets', f), OUT + '/assets/' + f)
 shutil.copytree(os.path.join(BASE, 'assets', 'linhas'), OUT + '/assets/linhas')
+shutil.copytree(os.path.join(BASE, 'assets', 'fabrica'), OUT + '/assets/fabrica')
 shutil.copytree(os.path.join(BASE, 'assets', 'fotos'), OUT + '/assets/fotos')
 shutil.copytree(os.path.join(BASE, 'assets', '3d'), OUT + '/assets/3d')
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
