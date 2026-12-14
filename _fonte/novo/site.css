@@ -908,3 +908,9 @@ body.com-cmp .zap{bottom:96px}
 .ck-ops{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}.ck-ops .op{display:inline-flex;gap:6px;align-items:center}
 .ck-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.ck-b .btn{padding:10px 16px;font-size:14px}
 @media (max-width:720px){.ck{flex-direction:column;align-items:stretch}.ck-b{justify-content:stretch}.ck-b .btn{flex:1}}
+.palco-cores{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:flex;gap:4px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:4px;border-radius:999px;box-shadow:0 6px 20px -8px rgba(0,0,0,.25)}
+.palco-cores button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;padding:8px 14px;border-radius:999px;font:600 14px inherit;font-family:inherit;color:var(--ink2);cursor:pointer}
+.palco-cores button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.palco-cores i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.dd-outras{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0 0;font-size:14px}
+.dd-outras .olho{margin:0 6px 0 0}.dd-outras a{color:var(--ink2);text-decoration:none;font-weight:600}.dd-outras a:hover{color:var(--vm)}

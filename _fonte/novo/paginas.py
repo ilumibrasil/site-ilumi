@@ -165,7 +165,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
     nav = f'''<ul class="nav-l">
 <li class="has-dd"><a class="nav-a" href="{R}produtos/"{cur('produtos') or cur('linhas')}>Produtos</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-p"><span class="sr">Abrir submenu Produtos</span>{ico2('chev', 16)}</button>
 <div class="dd" id="dd-p"><div class="wrap dd-in"><div class="dd-cats">{dd_cats}</div>
-<div class="dd-side"><p class="olho">Atalhos</p><a href="{R}produtos/">Todos os produtos</a><a href="{R}{CMP_URL}">Comparar produtos</a><a href="{R}{DOC_URL}">Central de documentos</a><a href="{CATALOGO_PDF}" target="_blank" rel="noopener">Catálogo 2026 (PDF)</a></div><div class="dd-lins"><p class="olho" style="grid-column:1/-1;margin:8px 0 0">Linhas de tomadas e interruptores</p>{dd_lins}</div></div></div></li>
+<div class="dd-side"><p class="olho">Atalhos</p><a href="{R}produtos/">Todos os produtos</a><a href="{R}{CMP_URL}">Comparar produtos</a><a href="{R}{DOC_URL}">Central de documentos</a><a href="{CATALOGO_PDF}" target="_blank" rel="noopener">Catálogo 2026 (PDF)</a></div><div class="dd-lins"><p class="olho" style="grid-column:1/-1;margin:8px 0 0">Linhas de tomadas e interruptores</p>{dd_lins}<p class="dd-outras" style="grid-column:1/-1"><span class="olho">Outras linhas</span>{''.join(f'<a href="{R}{LIN_URL[x]}">{E(x)}</a>' for x in LINHAS if x not in LINHAS_TI)}</p></div></div></div></li>
 <li><a class="nav-a" href="{R}sobre/"{cur('sobre')}>Sobre a ILUMI</a></li>
 <li><a class="nav-a" href="{R}representantes/"{cur('representantes')}>Representantes</a></li>
 <li class="has-dd"><a class="nav-a" href="{R}blog/"{cur('blog')}>Conteúdos</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-c"><span class="sr">Abrir submenu Conteúdos</span>{ico2('chev', 16)}</button>
@@ -388,14 +388,14 @@ def linhas_index():
     R = '../'
     com = [l for l in LINHAS_TI if l in FOTO_LINHA]
     outras = ''
-    for l in LINHAS_TI:
+    for l in LINHAS_TI + [x for x in LINHAS if x not in LINHAS_TI]:
         if l in FOTO_LINHA: continue
         hp = foto_de(por_lin(l), lambda p: p['k'] == 'Conjunto')
         txt, _ = frase_linha(l)
         outras += f'<a class="ccard ccard-p" href="{R}{LIN_URL[l]}"><span class="ccard-img">{img_tag(hp, 400)}</span><span class="ccard-t"><b>Linha {E(l)}</b><small>{E(txt)}</small></span></a>'
-    body = (topo(R, [('Início', ''), ('Linhas', 'linhas/')], 'Linhas', 'Linhas ILUMI', 'Tomadas, interruptores, placas e módulos organizados por linha de acabamento.')
+    body = (topo(R, [('Início', ''), ('Linhas', 'linhas/')], 'Linhas', 'Linhas ILUMI', 'Tomadas e interruptores por linha de acabamento, e as linhas Flex, Pinos e Adaptadores, Caixas e Quadros, Canaletas, Iluminação e Eletrônica.')
             + f'<div class="wrap"><section class="sec" style="padding-top:8px"><div class="paineis paineis-g">{paineis(R, com)}</div></section>'
-            + (f'<section class="sec" style="padding-top:0"><div class="sec-cab"><div><h2>Outras linhas</h2></div></div><div class="ccards ccards-p">{outras}</div></section>' if outras else '') + '</div>')
+            + (f'<section class="sec" style="padding-top:0"><div class="sec-cab"><div><p class="olho">Linhas de produto</p><h2>Outras linhas ILUMI</h2></div></div><div class="ccards ccards-p">{outras}</div></section>' if outras else '') + '</div>')
     add(page('linhas/', 'Linhas de tomadas e interruptores | ILUMI', meta_desc('Conheça as linhas de tomadas e interruptores ILUMI: ' + ', '.join(LINHAS_TI) + '. Placas, módulos e conjuntos com ficha técnica.'),
              body, 'linhas', [crumbs([('Início', ''), ('Linhas', 'linhas/')])]), '0.7')
 
@@ -426,7 +426,7 @@ def linha(l):
         fp = foto_de(pk)
         comp += f'<a class="comp rv" href="#catalogo" data-filtro="k={E(k)}"><span class="comp-img">{img_tag(fp, 400)}</span><b>{E(k)}</b><small>{len(grupos_de(pk))} modelos</small></a>'
     palco = (f'<section class="sec"><div class="wrap s3d"><div class="s3d-t"><p class="olho">Em 3D</p><h2>Gire e aproxime a linha {E(l)}.</h2><p>Use o mouse ou o dedo para conferir o acabamento de perto.</p></div>'
-             f'<div class="palco" id="palco" data-3d="{E(u3)}"><button class="palco-capa" type="button" aria-label="Abrir modelo 3D">{img_tag(hp, 900) if hp else ""}</button>'
+             f'<div class="palco" id="palco" data-3d="{E(u3.split('|')[0].split('=')[-1] if u3 else '')}">' + (('<div class="palco-cores" role="group" aria-label="Cor do modelo 3D">' + ''.join(f'<button type="button" data-3d="{E(c.split("=")[1])}" aria-pressed="{str(i == 0).lower()}"><i style="background:{HEX.get(c.split("=")[0], "#ccc")}"></i>{E(c.split("=")[0])}</button>' for i, c in enumerate(u3.split('|'))) + '</div>') if u3 and '|' in u3 else '') + f'<button class="palco-capa" type="button" aria-label="Abrir modelo 3D">{img_tag(hp, 900) if hp else ""}</button>'
              f'<span class="palco-dica" aria-hidden="true">{ico("gira")}Arraste para girar</span></div></div></section>') if u3 else ''
     body = f'''<section class="lh" style="--lc:{cor}">{heroi}<div class="lh-veu"></div>
 <div class="wrap lh-c">{migalha(trilha_l, R)}

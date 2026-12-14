@@ -15,9 +15,12 @@ FORA_DO_SITE = ['CONECTOR DE ALAVANCA']   # produtos ativos que não aparecem no
 # Ordem igual à do catálogo impresso: ajuste aqui e gere de novo.
 ORDEM_CATEGORIAS = ['Interruptores e Tomadas', 'Plugues e Adaptadores', 'Extensões e Filtros', 'Iluminação e Soquetes',
                     'Quadros e Caixas', 'Canaletas e Conexões', 'Acessórios de Instalação', 'Sensores e Relés']
-ORDEM_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira', 'Sobrepor', 'PPA']
-UNE_LINHA = {'Vivaz Preta': 'Vivaz'}       # linhas unificadas (a cor vira variação dentro da linha)
-LINHAS_FORA_TI = {'PPA'}                  # linhas que não são de tomadas e interruptores (PPA = pinos e plugues)
+ORDEM_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira', 'Sobrepor', 'Flex', 'Pinos e Adaptadores', 'Caixas e Quadros', 'Canaletas', 'Iluminação', 'Eletrônica']
+UNE_LINHA = {'Vivaz Preta': 'Vivaz', 'PPA': 'Pinos e Adaptadores'}       # linhas unificadas (a cor vira variação dentro da linha)
+LINHAS_FORA_TI = {'Flex', 'Pinos e Adaptadores', 'Caixas e Quadros', 'Canaletas', 'Iluminação', 'Eletrônica'}
+# produtos sem linha no Banco entram na linha de produto da sua categoria (como era no site antigo)
+LINHA_POR_CAT = {'Extensões e Filtros': 'Flex', 'Plugues e Adaptadores': 'Pinos e Adaptadores', 'Quadros e Caixas': 'Caixas e Quadros',
+                 'Canaletas e Conexões': 'Canaletas', 'Iluminação e Soquetes': 'Iluminação', 'Sensores e Relés': 'Eletrônica'}                  # linhas que não são de tomadas e interruptores (PPA = pinos e plugues)
 MAIS_VENDIDOS = ['2634', '12300', '34014', '1416', '26331', '14011', '26330', '34002']
 # Fotos ambientadas das linhas (URL). Sem foto = fundo verde com o produto.
 FOTO_LINHA = {'I9': 'assets/linhas/linha-i9.jpg', 'Slim': 'assets/linhas/linha-slim.jpg', 'Lev': 'assets/linhas/linha-lev.jpg',
@@ -59,7 +62,9 @@ MAIS = d.get('imgMais', {})
 CERT = {c['c']: c for c in d['certificados']}
 COR = d['linhas']
 L3D = {k: v.split()[0] for k, v in d['linha3d'].items()}
-L3D['I9'] = 'assets/3d/i9-monobloco-3t.glb'  # 3D nativo no site (model-viewer); as demais linhas ainda usam o visualizador externo
+L3D['I9'] = 'assets/3d/i9-monobloco-3t.glb'
+L3D['Slim'] = 'assets/3d/slim-monobloco-3t.glb'
+L3D['Lev'] = 'Branco=assets/3d/lev-branca-monobloco-3t.glb|Preto=assets/3d/lev-preta-monobloco-3t.glb'   # cores: Nome=arquivo|Nome=arquivo  # 3D nativo no site (model-viewer); as demais linhas ainda usam o visualizador externo
 
 def slug(s):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower()
@@ -123,6 +128,7 @@ for idx, p in enumerate(d['produtos']):
     o = dict(c=p['c'], raw=p['n'], l=UNE_LINHA.get(p.get('linha', ''), p.get('linha', '')), f=p.get('familia', ''), k=p.get('categoria', ''), d=(p.get('desc') or '').strip(),
              ca=[x.strip(' •-\t') for x in (p.get('carac') or '').split('\n') if x.strip(' •-\t')], a=(p.get('aplic') or '').strip(),
              u=p.get('unidade', ''), ncm=p.get('ncm', ''), idx=idx)
+    if not o['l']: o['l'] = LINHA_POR_CAT.get(o['f'], '')
     o['nome'] = nome(p)
     o['slug'] = slug(o['nome'] + ' ' + o['c'])[:90]
     o['url'] = f"produto/{o['slug']}/"

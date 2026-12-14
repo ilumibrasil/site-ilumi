@@ -298,3 +298,8 @@ if(ck){var v=le();window.ILUMI_COOKIES=v;if(!v)ck.hidden=false;
   ck.querySelector('[data-ck-pref]').onclick=function(){var o=ck.querySelector('.ck-ops');o.hidden=!o.hidden;ck.querySelector('[data-ck-neg]').textContent=o.hidden?'Só necessários':'Salvar escolhas'};
   document.addEventListener('click',function(e){if(e.target.closest('[data-cookies-abrir]')){var v=le()||{};ck.querySelector('[data-ck=estatistica]').checked=!!v.estatistica;ck.querySelector('[data-ck=marketing]').checked=!!v.marketing;ck.querySelector('.ck-ops').hidden=false;ck.querySelector('[data-ck-neg]').textContent='Salvar escolhas';ck.hidden=false}})}
 })();
+/* 3D da linha: troca de cor (ex.: Lev branca e preta) */
+(function(){var pc=document.querySelector('.palco-cores'),palco=document.getElementById('palco');if(!pc||!palco)return;
+pc.addEventListener('click',function(e){var b=e.target.closest('button[data-3d]');if(!b)return;[].forEach.call(pc.children,function(x){x.setAttribute('aria-pressed',x===b)});
+  var u=b.getAttribute('data-3d');palco.setAttribute('data-3d',u);var mv=palco.querySelector('model-viewer');var root=document.documentElement.getAttribute('data-root')||'./';
+  if(mv){mv.setAttribute('exposure',/preta|preto/i.test(u)?'1':'0.65');mv.src=root+u}else{var cp=palco.querySelector('.palco-capa');if(cp)cp.click()}})})();

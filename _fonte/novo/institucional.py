@@ -65,6 +65,10 @@ def _cat(nome):
 def _lin(nome):
     l = next((l for l in LINHAS if slug(l) == nome), None)
     return LIN_URL[l] if l else 'linhas/'
+def _cat(nome, _c=_cat):   # categoria que virou linha de produto: manda para a página da linha
+    c = next((c for c in CATS if slug(c) == nome), None)
+    l = LINHA_POR_CAT.get(c) if c else None
+    return LIN_URL[l] if l and l in LIN_URL else _c(nome)
 MAPA_PROD = {'linha-lev': _lin('lev'), 'linha-safira': _lin('safira'), 'linha-stylus': _lin('stylus'), 'linha-slim': _lin('slim'), 'vivaz': _lin('vivaz'),
              'linha-vivaz': _lin('vivaz'), 'linha-sobrepor': _lin('sobrepor'), 'i9-inove': _lin('i9'), 'i9': _lin('i9'), 'monobloco': 'linhas/#monobloco',
              'linha-pratika': _cat('interruptores-e-tomadas'), 'tomadas-e-interruptores': _cat('interruptores-e-tomadas'), 'black': _cat('interruptores-e-tomadas'),
