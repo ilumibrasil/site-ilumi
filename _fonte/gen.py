@@ -10,7 +10,8 @@ from reps import REPS
 TEL = '(19) 3572-2299'                     # telefone exibido
 TEL_LINK = 'tel:+551935722299'
 TEL_LD = '+55-19-3572-2299'
-SITE = 'https://www.ilumi.com.br'          # domínio final (canonical, sitemap)
+SITE = 'https://www.ilumi.com.br'
+FORA_DO_SITE = ['CONECTOR DE ALAVANCA']   # produtos ativos que não aparecem no site (trecho do nome)          # domínio final (canonical, sitemap)
 # Ordem igual à do catálogo impresso: ajuste aqui e gere de novo.
 ORDEM_CATEGORIAS = ['Interruptores e Tomadas', 'Plugues e Adaptadores', 'Extensões e Filtros', 'Iluminação e Soquetes',
                     'Quadros e Caixas', 'Canaletas e Conexões', 'Acessórios de Instalação', 'Sensores e Relés']
@@ -112,6 +113,7 @@ ordC = {c: i for i, c in enumerate(ORDEM_CATEGORIAS)}
 PRODS = []
 for idx, p in enumerate(d['produtos']):
     if p.get('situacao') != 'Ativo': continue
+    if any(t in p['n'].upper() for t in FORA_DO_SITE): continue
     sp = {i: v for i, v in p.get('sp', [])}
     o = dict(c=p['c'], raw=p['n'], l=p.get('linha', ''), f=p.get('familia', ''), k=p.get('categoria', ''), d=(p.get('desc') or '').strip(),
              ca=[x.strip(' •-\t') for x in (p.get('carac') or '').split('\n') if x.strip(' •-\t')], a=(p.get('aplic') or '').strip(),
