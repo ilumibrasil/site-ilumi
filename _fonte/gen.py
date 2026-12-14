@@ -322,7 +322,7 @@ def home():
 </div></section>
 
 <section class="sec" style="padding-top:24px"><div class="wrap">
-<div class="sec-cab centro"><div><h2>Linhas de tomadas e interruptores</h2><p>Passe o mouse para conhecer cada linha.</p></div></div>
+<div class="sec-cab centro"><div><h2>Linhas de tomadas e interruptores</h2><p>Passe o mouse para conhecer cada linha ou <a href="{R}linhas/#monobloco">veja o sistema monobloco por dentro, em 3D</a>.</p></div></div>
 <div class="paineis">{pn}</div>
 </div></section>
 
@@ -403,7 +403,9 @@ def linhas_index():
     R = '../'
     pn = paineis(R, [l for l in LINHAS if l in FOTO_LINHA] + [l for l in LINHAS if l not in FOTO_LINHA])
     body = f'''<div class="wrap">{migalha([('Início', ''), ('Linhas', 'linhas/')], R)}
-<div class="pag-cab"><h1>Linhas ILUMI</h1><p>Tomadas, interruptores, placas e módulos organizados por linha de acabamento. Passe o mouse para conhecer cada uma.</p></div>
+<div class="pag-cab"><h1>Escolha a linha. Depois, veja o sistema monobloco por dentro.</h1><p>Tomadas, interruptores, placas e módulos organizados por linha de acabamento.</p></div></div>
+{explorar(R)}
+<div class="wrap" style="padding-top:88px"><div class="pag-cab"><h2>Todas as linhas</h2><p>Passe o mouse para conhecer cada uma.</p></div>
 <div class="paineis" style="margin-top:28px">{pn}</div></div>'''
     add(page('linhas/', 'Linhas de tomadas e interruptores | ILUMI', meta_desc('Conheça as linhas de tomadas e interruptores ILUMI: ' + ', '.join(LINHAS) + '. Placas, módulos e conjuntos com ficha técnica.'),
              body, 'linhas', [crumbs([('Início', ''), ('Linhas', 'linhas/')])]), '0.7')
@@ -541,6 +543,7 @@ def ferramentas():
              body, '', [crumbs([('Início', ''), ('Ferramentas', 'ferramentas/')])]), '0.5')
 
 exec(open(os.path.join(BASE, 'v3.py'), encoding='utf-8').read())
+exec(open(os.path.join(BASE, 'explorar.py'), encoding='utf-8').read())
 # ======================= GERAR =======================
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets')
@@ -548,6 +551,8 @@ for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png', 'sel
 shutil.copytree(os.path.join(BASE, 'assets', 'linhas'), OUT + '/assets/linhas')
 shutil.copytree(os.path.join(BASE, 'assets', 'fotos'), OUT + '/assets/fotos')
 shutil.copytree(os.path.join(BASE, 'assets', '3d'), OUT + '/assets/3d')
+open(OUT + '/assets/site.css', 'a', encoding='utf-8').write(XP_CSS)
+open(OUT + '/assets/explorar.js', 'w', encoding='utf-8').write(XP_JS)
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
 window.ILUMI_CONFIG = {
   WHATSAPP: "",          /* número com DDI e DDD, só dígitos. Ex.: "5519999999999". Vazio = botões levam para Contato */
