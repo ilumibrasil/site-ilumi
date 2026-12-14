@@ -135,6 +135,7 @@ def titulo(t):
 RENOMEIA = {'24320-2': 'tomada-baixa-media-e-alta', '2-encontro-de-clientes-ilumi-2': 'patrocinadora-oficial-itf-w35-2025', 'acao-de-natal-ilumi-2019-2': 'acao-de-natal-ilumi-2019',
             'feicon-batimap-2017': 'feicon-batimat-2017', 'tof-of-mind-2018-2019': 'top-of-mind-2018-2019', 'melhor-produto-do-ano-2': 'melhor-produto-do-ano-2020',
             'melhor-produto-do-ano': 'melhor-produto-do-ano-2019'}
+TITULO_FIXO = {'melhor-produto-do-ano-2019': 'Melhor produto do ano 2019', 'melhor-produto-do-ano-2020': 'Melhor produto do ano 2020'}
 NAO_POST = {'como-calcular-a-amperagem', 'calculadora-de-tomadas-e-interruptores'}   # eram as páginas das calculadoras
 def tema(cats, slg):
     c = set(cats)
@@ -157,7 +158,7 @@ for p in d['posts']:
         m = re.search(r'src="@@R@@([^"]+)"', corpo); capa = m.group(1) if m else None
     t = texto(corpo)
     resumo = (html.unescape(p.get('desc') or '') or t)[:180].rsplit(' ', 1)[0].strip(' ,.–-') + '…' if len(t) > 40 else ''
-    posts.append({'antigo': velho, 'slug': RENOMEIA.get(velho, velho), 'titulo': titulo(p['titulo']), 'data': (p['data'] or '')[:10],
+    posts.append({'antigo': velho, 'slug': RENOMEIA.get(velho, velho), 'titulo': TITULO_FIXO.get(RENOMEIA.get(velho, velho), titulo(p['titulo'])), 'data': (p['data'] or '')[:10],
                   'tema': tema(p['cats'], velho), 'capa': capa, 'resumo': resumo, 'html': corpo, 'palavras': len(t.split())})
 posts.sort(key=lambda x: x['data'], reverse=True)
 

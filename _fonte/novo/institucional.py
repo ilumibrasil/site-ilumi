@@ -235,7 +235,7 @@ def pessoa():
 def form(id_, destino, assunto, campos, botao, R):
     return (f'<form class="form" id="{id_}" method="post" enctype="multipart/form-data" data-form="{destino}" action="#">'
             f'<input type="hidden" name="_subject" value="{E(assunto)}"><input type="hidden" name="_template" value="table">'
-            f'<input type="hidden" name="_next" value="{SITE}/obrigado/"><input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off">'
+            f'<input type="hidden" name="_next" value="{SITE}/obrigado/"><input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:0;width:1px;height:1px;opacity:0;pointer-events:none">'
             f'<div class="form-g">{campos}</div>'
             f'<label class="aceite"><input type="checkbox" required>Li e aceito a <a href="{R}politica-de-privacidade/" target="_blank">Política de privacidade</a>. Meus dados serão usados só para responder a esta solicitação.</label>'
             f'<button class="btn btn-pri">{botao}</button><p class="form-msg" role="status"></p></form>')
@@ -314,6 +314,8 @@ def esg():
              body, 'esg', [crumbs([('Início', ''), ('ESG', 'esg/')])]), '0.6')
 
 PREMIOS = [p for p in POSTS if p['tema'] == 'Prêmios']
+# home: os 4 posts de dicas mais recentes, já no blog novo
+BLOG = [(p['titulo'], BASE_URL + post_url(p), BASE_URL + p['capa'] if p.get('capa') else '', p['resumo']) for p in [x for x in POSTS if x['tema'] == 'Dicas'][:4]]
 
 def secao_premios(R):
     cards = ''.join(post_card(R, p) for p in PREMIOS[:8])

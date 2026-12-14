@@ -4,8 +4,8 @@
 # (nome oficial, descrição, características, aplicação, ficha e certificados) ou de páginas oficiais da ILUMI.
 
 DESTAQUES = ['2634', '12300', '34014', '1416', '26331', '14011', '26330', '34002']  # escolha editorial (vitrine da home)
-MAIS_VENDIDOS = []   # preencha com códigos do comercial para mostrar a aba "Mais vendidos"
-LANCAMENTOS = []     # preencha com códigos de lançamentos para mostrar a aba "Lançamentos"
+MAIS_VENDIDOS = ['12270', '1442', '17982', '34002', '1439', '14031', '1791', '1792', '14070']   # os mesmos da home do site antigo; o Comercial pode trocar
+LANCAMENTOS = ['169998', '1791', '34002', '1699980', '2633', '16815', '34017']   # os mesmos da home do site antigo (2 códigos antigos saíram do catálogo)
 CALC_URL = 'ferramentas/'
 CALC_TOM_URL = 'ferramentas/tomadas-e-interruptores/'
 DOC_URL = 'documentos/'

@@ -35,7 +35,7 @@ FOTO_FABRICA = 'assets/fabrica/fabrica-ilumi-leme-fachada.jpg'   # foto aérea (
 FOTOS_FABRICA = ['assets/fabrica/fabrica-ilumi-leme-fachada.jpg', 'assets/fabrica/fabrica-ilumi-leme-patio.jpg', 'assets/fabrica/fabrica-ilumi-leme-vista-aerea.jpg']   # uma foto de cada ângulo
 IMG_RELATORIO = 'https://www.ilumi.com.br/wp-content/uploads/2024/03/imagem-scaled.jpg'  # gráfico do relatório de transparência e igualdade salarial
 CATALOGO_PDF = 'https://www.ilumi.com.br/wp-content/uploads/2026/09/CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf'
-LOGO = 'https://www.ilumi.com.br/wp-content/uploads/2023/04/logo-ilumi-branco.png'
+LOGO = SITE + '/assets/logo-ilumi.png'
 RASTREIO = 'https://ilumi.acompanharentrega.com.br/'
 AREA_REP = 'https://representantes.ilumi.com.br/'
 BLOG = [
@@ -343,6 +343,9 @@ shutil.copytree(os.path.join(BASE, 'assets', 'vendor'), OUT + '/assets/vendor')
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
 window.ILUMI_CONFIG = {
   WHATSAPP: "",          /* número com DDI e DDD, só dígitos. Ex.: "5519999999999". Vazio = botões levam para Contato */
+  /* Rastreamento (os mesmos do site antigo). Só carregam depois que o visitante aceita os cookies. Vazio = desligado */
+  GOOGLE_TAG: "GT-NGWVPZR",   /* Google Analytics / Google tag (vinha do Site Kit no WordPress) */
+  RD_STATION: "https://d335luupugsy2.cloudfront.net/js/loader-scripts/3b3d8475-7f25-4c03-ab4a-d48f61f36113-loader.js",  /* RD Station Marketing */
   NEWSLETTER_ACTION: "", /* URL do formulário da ferramenta de e-mail (RD Station, Mailchimp...). AINDA NÃO CONFIGURADO: vazio = o site avisa que as inscrições abrem em breve */
   /* E-mails que recebem os formulários do Fale conosco (serviço FormSubmit: no primeiro envio chega um e-mail de ativação para confirmar).
      Vazio = o formulário avisa que o envio está em configuração e mostra o telefone. */

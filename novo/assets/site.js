@@ -306,3 +306,11 @@ if(ck){var v=le();window.ILUMI_COOKIES=v;if(!v)ck.hidden=false;
 pc.addEventListener('click',function(e){var b=e.target.closest('button[data-3d]');if(!b)return;[].forEach.call(pc.children,function(x){x.setAttribute('aria-pressed',x===b)});
   var u=b.getAttribute('data-3d');palco.setAttribute('data-3d',u);var mv=palco.querySelector('model-viewer');var root=document.documentElement.getAttribute('data-root')||'./';
   if(mv){mv.setAttribute('exposure',/preta|preto/i.test(u)?'1':'0.65');mv.src=root+u}else{var cp=palco.querySelector('.palco-capa');if(cp)cp.click()}})})();
+/* rastreamento: Google tag (estatística) e RD Station (marketing), só com consentimento */
+(function(){var C=window.ILUMI_CONFIG||{},feito={};
+function carrega(v){v=v||{};
+  if(v.estatistica&&C.GOOGLE_TAG&&!feito.g){feito.g=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+C.GOOGLE_TAG;document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',C.GOOGLE_TAG)}
+  if(v.marketing&&C.RD_STATION&&!feito.r){feito.r=1;var r=document.createElement('script');r.async=true;r.src=C.RD_STATION;document.head.appendChild(r)}}
+try{carrega(JSON.parse(localStorage.getItem('ilumi-cookies')))}catch(e){}
+document.addEventListener('ilumi:cookies',function(e){carrega(e.detail)})})();
