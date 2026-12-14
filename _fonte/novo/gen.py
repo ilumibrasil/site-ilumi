@@ -14,7 +14,9 @@ SITE = 'https://www.ilumi.com.br'          # domínio final (canonical, sitemap)
 # Ordem igual à do catálogo impresso: ajuste aqui e gere de novo.
 ORDEM_CATEGORIAS = ['Interruptores e Tomadas', 'Plugues e Adaptadores', 'Extensões e Filtros', 'Iluminação e Soquetes',
                     'Quadros e Caixas', 'Canaletas e Conexões', 'Acessórios de Instalação', 'Sensores e Relés']
-ORDEM_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Vivaz Preta', 'Stylus', 'Safira', 'Sobrepor', 'PPA']
+ORDEM_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira', 'Sobrepor', 'PPA']
+UNE_LINHA = {'Vivaz Preta': 'Vivaz'}       # linhas unificadas (a cor vira variação dentro da linha)
+LINHAS_FORA_TI = {'PPA'}                  # linhas que não são de tomadas e interruptores (PPA = pinos e plugues)
 MAIS_VENDIDOS = ['2634', '12300', '34014', '1416', '26331', '14011', '26330', '34002']
 # Fotos ambientadas das linhas (URL). Sem foto = fundo verde com o produto.
 FOTO_LINHA = {'I9': 'assets/linhas/linha-i9.jpg', 'Slim': 'assets/linhas/linha-slim.jpg', 'Lev': 'assets/linhas/linha-lev.jpg',
@@ -114,7 +116,7 @@ PRODS = []
 for idx, p in enumerate(d['produtos']):
     if p.get('situacao') != 'Ativo': continue
     sp = {i: v for i, v in p.get('sp', [])}
-    o = dict(c=p['c'], raw=p['n'], l=p.get('linha', ''), f=p.get('familia', ''), k=p.get('categoria', ''), d=(p.get('desc') or '').strip(),
+    o = dict(c=p['c'], raw=p['n'], l=UNE_LINHA.get(p.get('linha', ''), p.get('linha', '')), f=p.get('familia', ''), k=p.get('categoria', ''), d=(p.get('desc') or '').strip(),
              ca=[x.strip(' •-\t') for x in (p.get('carac') or '').split('\n') if x.strip(' •-\t')], a=(p.get('aplic') or '').strip(),
              u=p.get('unidade', ''), ncm=p.get('ncm', ''), idx=idx)
     o['nome'] = nome(p)
@@ -170,6 +172,7 @@ CATS = sorted({p['f'] for p in PRODS}, key=lambda c: ordC.get(c, 99))
 LINHAS = [l for l in ORDEM_LINHAS if any(p['l'] == l for p in PRODS)] + sorted({p['l'] for p in PRODS if p['l'] and p['l'] not in ORDEM_LINHAS})
 CAT_URL = {c: f'produtos/{slug(c)}/' for c in CATS}
 LIN_URL = {l: f'linhas/{slug(l)}/' for l in LINHAS}
+LINHAS_TI = [l for l in LINHAS if l not in LINHAS_FORA_TI]
 def por_cat(c): return [p for p in PRODS if p['f'] == c]
 def por_lin(l): return [p for p in PRODS if p['l'] == l]
 def foto_de(lista, pref=None):
@@ -330,6 +333,10 @@ page('404.html', 'Página não encontrada | ILUMI', 'Página não encontrada.', 
 t = open(OUT + '/404.html', encoding='utf-8').read().replace('data-root="./"', f'data-root="{BASE_URL}"').replace('href="./', f'href="{BASE_URL}').replace('src="./', f'src="{BASE_URL}').replace('href="/produtos/"', f'href="{BASE_URL}produtos/"')
 open(OUT + '/404.html', 'w', encoding='utf-8').write(t)
 gerar_dados()
+# endereços antigos de linhas unificadas continuam funcionando (redireciona para a linha nova)
+for _velha, _nova in UNE_LINHA.items():
+    _d = os.path.join(OUT, 'linhas', slug(_velha)); os.makedirs(_d, exist_ok=True)
+    open(os.path.join(_d, 'index.html'), 'w', encoding='utf-8').write(f'<!doctype html><meta charset="utf-8"><title>Linha {_nova} | ILUMI</title><link rel="canonical" href="{SITE}/{LIN_URL[_nova]}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=../{slug(_nova)}/"><a href="../{slug(_nova)}/">Linha {_nova}</a>')
 open(OUT + '/assets/site.css', 'a', encoding='utf-8').write(XP_CSS)
 open(OUT + '/assets/explorar.js', 'w', encoding='utf-8').write(XP_JS)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(

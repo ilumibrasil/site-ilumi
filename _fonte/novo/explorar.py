@@ -32,7 +32,6 @@ def _xp_fatos(l):
     mono = sum('MONOBLOCO' in p['raw'].upper() for p in ps)
     txt = f'{len(ps)} itens: {j(tipos)}, em {j(cs)}.'
     if mono: txt += f' {mono} conjuntos no sistema monobloco.'
-    if l == 'Vivaz': txt += ' Inclui a versão Vivaz Preta.'
     return txt
 
 def explorar(R):

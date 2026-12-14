@@ -146,7 +146,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
     cur = lambda k: ATUAL if k == atual else ''
     dd_cats = ''.join(f'<a class="dd-cat" href="{R}{CAT_URL[c]}"><span class="dd-ic">{icone(c)}</span><span><b>{E(c)}</b><small>{len(grupos_de(por_cat(c)))} modelos</small></span></a>' for c in CATS)
     dd_lins = ''
-    for l in LINHAS:
+    for l in LINHAS_TI:
         if l in FOTO_LINHA:
             th = f'<img src="{R}{FOTO_LINHA[l]}" alt="" loading="lazy" decoding="async">'
         else:
@@ -360,7 +360,7 @@ def categoria(c):
     faq_html = ''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     lin_links = ''
     if c == 'Interruptores e Tomadas':
-        lin_links = '<p>Linhas: ' + ', '.join(f'<a href="{R}{LIN_URL[l]}">{E(l)}</a>' for l in LINHAS if any(p["l"] == l for p in ps)) + '.</p>'
+        lin_links = '<p>Linhas: ' + ', '.join(f'<a href="{R}{LIN_URL[l]}">{E(l)}</a>' for l in LINHAS_TI if any(p["l"] == l for p in ps)) + '.</p>'
     ng = len(grupos_de(ps))
     body = (topo(R, [('Início', ''), ('Produtos', 'produtos/'), (c, CAT_URL[c])], 'Categoria', E(c),
                  f'{E(CAT_TXT.get(c, ""))} {ng} modelos ({len(ps)} códigos, contando as cores).', bp)
@@ -376,9 +376,9 @@ def categoria(c):
 # ======================= LINHAS =======================
 def linhas_index():
     R = '../'
-    com = [l for l in LINHAS if l in FOTO_LINHA]
+    com = [l for l in LINHAS_TI if l in FOTO_LINHA]
     outras = ''
-    for l in LINHAS:
+    for l in LINHAS_TI:
         if l in FOTO_LINHA: continue
         hp = foto_de(por_lin(l), lambda p: p['k'] == 'Conjunto')
         txt, _ = frase_linha(l)
@@ -386,7 +386,7 @@ def linhas_index():
     body = (topo(R, [('Início', ''), ('Linhas', 'linhas/')], 'Linhas', 'Linhas ILUMI', 'Tomadas, interruptores, placas e módulos organizados por linha de acabamento.')
             + f'<div class="wrap"><section class="sec" style="padding-top:8px"><div class="paineis paineis-g">{paineis(R, com)}</div></section>'
             + (f'<section class="sec" style="padding-top:0"><div class="sec-cab"><div><h2>Outras linhas</h2></div></div><div class="ccards ccards-p">{outras}</div></section>' if outras else '') + '</div>')
-    add(page('linhas/', 'Linhas de tomadas e interruptores | ILUMI', meta_desc('Conheça as linhas de tomadas e interruptores ILUMI: ' + ', '.join(LINHAS) + '. Placas, módulos e conjuntos com ficha técnica.'),
+    add(page('linhas/', 'Linhas de tomadas e interruptores | ILUMI', meta_desc('Conheça as linhas de tomadas e interruptores ILUMI: ' + ', '.join(LINHAS_TI) + '. Placas, módulos e conjuntos com ficha técnica.'),
              body, 'linhas', [crumbs([('Início', ''), ('Linhas', 'linhas/')])]), '0.7')
 
 def linha(l):
@@ -396,7 +396,10 @@ def linha(l):
     hp = foto_de(ps, lambda p: p['k'] == 'Conjunto')
     u3 = L3D.get(l)
     txt, cores = frase_linha(l)
-    i = LINHAS.index(l); ant, prox = LINHAS[i - 1], LINHAS[(i + 1) % len(LINHAS)]
+    LT = LINHAS_TI if l in LINHAS_TI else [l]
+    cat_l = _col.Counter(p['f'] for p in ps).most_common(1)[0][0]
+    trilha_l = [('Início', ''), ('Linhas', 'linhas/'), ('Linha ' + l, LIN_URL[l])] if l in LINHAS_TI else [('Início', ''), ('Produtos', 'produtos/'), (cat_l, CAT_URL[cat_l]), ('Linha ' + l, LIN_URL[l])]
+    i = LT.index(l); ant, prox = LT[i - 1], LT[(i + 1) % len(LT)]
     cor = COR.get(l, '#25AE13')
     if l in FOTO_LINHA:
         heroi = f'<div class="lh-foto"><img src="{R}{FOTO_LINHA[l]}" alt="Linha {E(l)} ILUMI aplicada na parede" fetchpriority="high" decoding="async"></div>'
@@ -416,19 +419,19 @@ def linha(l):
              f'<div class="palco" id="palco" data-3d="{E(u3)}"><button class="palco-capa" type="button" aria-label="Abrir modelo 3D">{img_tag(hp, 900) if hp else ""}</button>'
              f'<span class="palco-dica" aria-hidden="true">{ico("gira")}Arraste para girar</span></div></div></section>') if u3 else ''
     body = f'''<section class="lh" style="--lc:{cor}">{heroi}<div class="lh-veu"></div>
-<div class="wrap lh-c">{migalha([("Início", ""), ("Linhas", "linhas/"), ("Linha " + l, LIN_URL[l])], R)}
+<div class="wrap lh-c">{migalha(trilha_l, R)}
 <p class="olho">Linha</p><h1 class="lh-nome">{E(l)}</h1><p class="lead">{E(txt)}. {len(gs)} modelos{(" em " + (", ".join(cores[:-1]) + " e " + cores[-1] if len(cores) > 1 else cores[0])).lower() if cores else ""}.</p>
 <div class="hero-cta"><a class="btn btn-pri" href="#catalogo">Ver produtos da linha</a>{f'<a class="btn btn-vidro" href="#palco">Ver em 3D</a>' if u3 else ''}</div></div></section>
-<nav class="lin-nav" aria-label="Outras linhas"><div class="wrap lin-nav-w"><a class="ln-ant" href="{R}{LIN_URL[ant]}">{ico2('prev', 18)}<span><small>Anterior</small>Linha {E(ant)}</span></a>
-<div class="ln-todas">{"".join(f'<a href="{R}{LIN_URL[x]}"{ATUAL if x == l else ""}>{E(x)}</a>' for x in LINHAS)}</div>
-<a class="ln-prox" href="{R}{LIN_URL[prox]}"><span><small>Próxima</small>Linha {E(prox)}</span>{ico2('next', 18)}</a></div></nav>
+{"" if l not in LINHAS_TI else f"""<nav class="lin-nav" aria-label="Outras linhas"><div class="wrap lin-nav-w"><a class="ln-ant" href="{R}{LIN_URL[ant]}">{ico2('prev', 18)}<span><small>Anterior</small>Linha {E(ant)}</span></a>
+<div class="ln-todas">{"".join(f'<a href="{R}{LIN_URL[x]}"{ATUAL if x == l else ""}>{E(x)}</a>' for x in LT)}</div>
+<a class="ln-prox" href="{R}{LIN_URL[prox]}"><span><small>Próxima</small>Linha {E(prox)}</span>{ico2('next', 18)}</a></div></nav>"""}
 <section class="sec"><div class="wrap">
 <div class="sec-cab rv"><div><p class="olho">Composição</p><h2>O que compõe a linha {E(l)}</h2></div>{f'<div class="sws">{sw}</div>' if sw else ''}</div>
 <div class="comps">{comp}</div></div></section>
 {palco}
 <div class="wrap">{catalogo(R, "lin:" + l, ps, "Linha " + l)}
 <div class="intro-seo"><h2>Linha {E(l)} ILUMI</h2><p>A linha {E(l)} reúne {len(ps)} itens ILUMI. Cada peça tem página com código, EAN, medidas e certificado quando aplicável.</p></div></div>'''
-    ld = [crumbs([('Início', ''), ('Linhas', 'linhas/'), ('Linha ' + l, LIN_URL[l])]),
+    ld = [crumbs(trilha_l),
           {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Linha {l} ILUMI", "url": SITE + '/' + LIN_URL[l],
            "mainEntity": {"@type": "ItemList", "numberOfItems": len(ps), "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + '/' + p['url']} for i, p in enumerate(ps[:100])]}}]
     og = (SITE + '/' + FOTO_LINHA[l]) if l in FOTO_LINHA else (thumb(hp['img'], 1200) if hp else '')
