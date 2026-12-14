@@ -323,7 +323,7 @@ def cookies_banner():
 
 def redirecionamentos():
     """Endereços do site antigo que mudaram: página leve que leva ao endereço novo (o GitHub Pages não faz 301)."""
-    n = 0
+    n = 0; linhas = []
     olds = set()
     for k, lista in ANT['sitemaps'].items():
         for u in lista: olds.add(u)
@@ -333,7 +333,8 @@ def redirecionamentos():
         p = re.match(r'https?://(?:www\.)?ilumi\.com\.br/?(.*)$', u).group(1).strip('/')
         if not p or p.strip('/') == novo.split('#')[0].strip('/'): continue
         dst = os.path.join(OUT, p, 'index.html')
-        if os.path.exists(dst): continue
+        if os.path.exists(dst) and 'location.replace' not in open(dst, encoding='utf-8').read(400): continue
+        linhas.append(f'/{p}/ /{novo} 301')
         R = '../' * (p.count('/') + 1)
         alvo = R + novo
         os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -341,4 +342,6 @@ def redirecionamentos():
             f'<link rel="canonical" href="{SITE}/{novo}"><meta http-equiv="refresh" content="0; url={alvo}"><script>location.replace("{alvo}"+location.hash)</script>'
             f'<p>Esta página mudou de endereço: <a href="{alvo}">continuar</a>.</p></html>')
         n += 1
+    # mesmo mapa no formato _redirects (Cloudflare Pages / Netlify): 301 de verdade no servidor quando o site sair do GitHub Pages
+    open(os.path.join(OUT, '_redirects'), 'w', encoding='utf-8').write('# Endereços do site antigo (WordPress) -> site novo. 301 permanente.\n' + '\n'.join(sorted(set(linhas))) + '\n')
     return n
