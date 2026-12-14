@@ -263,3 +263,38 @@ var rv=$$('.rv');if(rv.length){if(reduz||!('IntersectionObserver' in window))rv.
   t.addEventListener('click',function(ev){if(moveu){ev.preventDefault();moveu=false}},true);
   var cur=t.querySelector('[aria-current]');if(cur)t.scrollLeft=cur.offsetLeft-t.clientWidth/2+cur.offsetWidth/2;
   at()})})();
+/* ===== conteúdo migrado: filtros, formulários, galerias e cookies ===== */
+(function(){
+var CFG=window.ILUMI_CONFIG||{};
+function filtro(barra,lista,vazio){var b=document.getElementById(barra),l=document.getElementById(lista);if(!b||!l)return;
+  function aplica(t){[].forEach.call(b.querySelectorAll('[data-tema]'),function(x){if(x.getAttribute('data-tema')===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+    var n=0;[].forEach.call(l.children,function(c){var ok=!t||c.getAttribute('data-tema')===t;c.hidden=!ok;if(ok)n++});
+    var d=document.querySelector('.blog-dest');if(d)d.hidden=!!t;var v=document.querySelector(vazio);if(v)v.hidden=n>0}
+  b.addEventListener('click',function(e){var x=e.target.closest('[data-tema]');if(!x)return;var t=x.getAttribute('data-tema');aplica(t);history.replaceState(null,'',t?'#'+t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-'):location.pathname)});
+  var h=decodeURIComponent(location.hash.slice(1));if(h){[].some.call(b.querySelectorAll('[data-tema]'),function(x){var t=x.getAttribute('data-tema');if(t&&t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-')===h){aplica(t);return true}})}}
+filtro('blog-temas','blog-lista','.blog-vazio');filtro('pdv-temas','pdv-lista');
+/* abas do Fale conosco (#sac e #trabalhe abrem direto) */
+var tabs=[].slice.call(document.querySelectorAll('.seg-b'));
+function abre(b){tabs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach(function(b){b.addEventListener('click',function(){abre(b);history.replaceState(null,'','#'+b.id.slice(2))})});
+var hh={'#sac':'t-sac','#rh':'t-rh','#trabalhe':'t-rh','#com':'t-com','#orcamento':'t-com'}[location.hash];if(hh&&document.getElementById(hh))abre(document.getElementById(hh));
+/* formulários: enviados pelo FormSubmit para o e-mail configurado em config.js */
+[].forEach.call(document.querySelectorAll('form[data-form]'),function(f){var em={comercial:CFG.FORM_COMERCIAL,sac:CFG.FORM_SAC,rh:CFG.FORM_RH}[f.getAttribute('data-form')];
+  f.addEventListener('submit',function(e){var m=f.querySelector('.form-msg');
+    var grande=[].some.call(f.querySelectorAll('input[type=file]'),function(i){return [].some.call(i.files||[],function(x){return x.size>10*1024*1024})});
+    if(grande){e.preventDefault();m.className='form-msg erro';m.textContent='Cada arquivo pode ter no máximo 10 MB.';return}
+    if(!em){e.preventDefault();m.className='form-msg erro';m.textContent='O envio por formulário está em configuração. Enquanto isso, ligue para '+(CFG.TEL||'(19) 3572-2299')+'.';return}
+    f.action='https://formsubmit.co/'+em;m.className='form-msg';m.textContent='Enviando…'})});
+/* newsletter: ainda sem ferramenta de e-mail ligada */
+[].forEach.call(document.querySelectorAll('form[data-news]'),function(f){f.addEventListener('submit',function(e){if(CFG.NEWSLETTER_ACTION)return;e.preventDefault();e.stopImmediatePropagation();var m=f.querySelector('.form-msg');if(m)m.textContent='As inscrições na newsletter abrem em breve.'},true)});
+/* fotos das galerias dos posts em tela cheia */
+document.addEventListener('click',function(e){var i=e.target.closest('.post-gal img');if(!i)return;var o=document.createElement('div');o.className='foto-ov';o.innerHTML='<img alt="">';o.firstChild.src=i.currentSrc||i.src;o.addEventListener('click',function(){o.remove()});document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'){o.remove();document.removeEventListener('keydown',k)}});document.body.appendChild(o)});
+/* cookies */
+var ck=document.getElementById('ck'),CH='ilumi-cookies';function le(){try{return JSON.parse(localStorage.getItem(CH))}catch(e){return null}}
+function grava(v){try{localStorage.setItem(CH,JSON.stringify(v))}catch(e){}window.ILUMI_COOKIES=v;ck.hidden=true;document.dispatchEvent(new CustomEvent('ilumi:cookies',{detail:v}))}
+if(ck){var v=le();window.ILUMI_COOKIES=v;if(!v)ck.hidden=false;
+  ck.querySelector('[data-ck-ok]').onclick=function(){grava({estatistica:true,marketing:true,data:Date.now()})};
+  ck.querySelector('[data-ck-neg]').onclick=function(){var o=ck.querySelector('.ck-ops');if(!o.hidden){grava({estatistica:!!ck.querySelector('[data-ck=estatistica]').checked,marketing:!!ck.querySelector('[data-ck=marketing]').checked,data:Date.now()});return}grava({estatistica:false,marketing:false,data:Date.now()})};
+  ck.querySelector('[data-ck-pref]').onclick=function(){var o=ck.querySelector('.ck-ops');o.hidden=!o.hidden;ck.querySelector('[data-ck-neg]').textContent=o.hidden?'Só necessários':'Salvar escolhas'};
+  document.addEventListener('click',function(e){if(e.target.closest('[data-cookies-abrir]')){var v=le()||{};ck.querySelector('[data-ck=estatistica]').checked=!!v.estatistica;ck.querySelector('[data-ck=marketing]').checked=!!v.marketing;ck.querySelector('.ck-ops').hidden=false;ck.querySelector('[data-ck-neg]').textContent='Salvar escolhas';ck.hidden=false}})}
+})();

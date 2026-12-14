@@ -313,6 +313,7 @@ PROJETOS = [('Escola de Atletismo & Parkour', 'Lei de Incentivo PIE · Leme/SP',
 
 exec(open(os.path.join(BASE, 'explorar.py'), encoding='utf-8').read())
 exec(open(os.path.join(BASE, 'paginas.py'), encoding='utf-8').read())
+exec(open(os.path.join(BASE, 'institucional.py'), encoding='utf-8').read())
 # ======================= GERAR =======================
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets')
@@ -321,16 +322,24 @@ shutil.copytree(os.path.join(BASE, 'assets', 'linhas'), OUT + '/assets/linhas')
 shutil.copytree(os.path.join(BASE, 'assets', 'fabrica'), OUT + '/assets/fabrica')
 shutil.copytree(os.path.join(BASE, 'assets', 'historia'), OUT + '/assets/historia')
 shutil.copytree(os.path.join(BASE, 'assets', 'fotos'), OUT + '/assets/fotos')
+shutil.copytree(os.path.join(BASE, 'assets', 'blog'), OUT + '/assets/blog')
+for _wp, _f in ARQ_WP.items():   # PDFs do WordPress no mesmo endereço de antes, para os links antigos continuarem funcionando
+    os.makedirs(os.path.dirname(os.path.join(OUT, _wp)), exist_ok=True); shutil.copy(os.path.join(BASE, 'assets', 'arquivos', _f), os.path.join(OUT, _wp))
 shutil.copytree(os.path.join(BASE, 'assets', '3d'), OUT + '/assets/3d')
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
 window.ILUMI_CONFIG = {
   WHATSAPP: "",          /* número com DDI e DDD, só dígitos. Ex.: "5519999999999". Vazio = botões levam para Contato */
-  NEWSLETTER_ACTION: "", /* URL do formulário da ferramenta de e-mail (RD Station, Mailchimp...). Vazio = só confirma na tela */
+  NEWSLETTER_ACTION: "", /* URL do formulário da ferramenta de e-mail (RD Station, Mailchimp...). AINDA NÃO CONFIGURADO: vazio = o site avisa que as inscrições abrem em breve */
+  /* E-mails que recebem os formulários do Fale conosco (serviço FormSubmit: no primeiro envio chega um e-mail de ativação para confirmar).
+     Vazio = o formulário avisa que o envio está em configuração e mostra o telefone. */
+  FORM_COMERCIAL: "",
+  FORM_SAC: "",
+  FORM_RH: "",
   TEL: "@TEL@",
   TEL_LINK: "@TEL_LINK@"
 };
 '''.replace('@TEL_LINK@', TEL_LINK).replace('@TEL@', TEL))
-home(); produtos_index(); linhas_index(); representantes(); sobre(); esg(); blog(); contato(); ferramentas(); calc_tomadas(); documentos(); comparar()
+home(); produtos_index(); linhas_index(); representantes(); sobre(); esg(); blog(); contato(); ferramentas(); calc_tomadas(); documentos(); comparar(); institucionais()
 for c in CATS: categoria(c)
 for l in LINHAS: linha(l)
 for p in PRODS: produto(p)
@@ -349,5 +358,6 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
     f'<url><loc>{E(u)}</loc><lastmod>{HOJE}</lastmod><priority>{pr}</priority></url>\n' for u, pr in SITEMAP) + '</urlset>\n'
 open(OUT + '/sitemap.xml', 'w', encoding='utf-8').write(sm)
 open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+print('redirecionamentos do site antigo:', redirecionamentos())
 print(len(SITEMAP), 'páginas;', TOT, 'produtos;', sum(1 for p in PRODS if p['cert']), 'com INMETRO;', len(REPS_OK), 'reps',
       {c: sum(1 for r in REPS_OK if r['c'] == c) for c in ('varejo', 'alimentar', 'engenharia')})

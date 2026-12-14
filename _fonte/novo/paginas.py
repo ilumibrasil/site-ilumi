@@ -10,7 +10,7 @@ CALC_URL = 'ferramentas/'
 CALC_TOM_URL = 'ferramentas/tomadas-e-interruptores/'
 DOC_URL = 'documentos/'
 CMP_URL = 'comparar/'
-PDV_URL = 'https://www.ilumi.com.br/linha-materiais-pdv/'
+PDV_URL = 'materiais-pdv/'
 ISO_URL = 'https://www.ilumi.com.br/producao-da-ilumi-iso/'
 EBOOK_URL = 'https://www.ilumi.com.br/wp-content/uploads/2023/03/ilumi_ebook_construtoras.pdf.pdf'
 TRABALHE = 'https://www.ilumi.com.br/trabalhe-conosco/'
@@ -28,7 +28,7 @@ HISTORIA = [
     ('2022', 'Great Place to Work', 'A ILUMI é certificada pelo GPTW como uma ótima empresa para trabalhar.', 'assets/historia/2022.jpg'),
     ('2023', 'ISO 9001', 'Desde dezembro de 2023, a qualidade dos processos da ILUMI é atestada pela certificação ISO 9001:2015. No mesmo ano a empresa completa 25 anos.', 'assets/historia/2023.jpg'),
     ('2024', 'Linha I9', 'Lançamento da linha I9, com o sistema monobloco. No mesmo ano, o 2º Encontro de Clientes reúne clientes de todo o país.', 'assets/historia/2024.jpg'),
-    ('2025', 'Patrocínio ao tênis', 'A ILUMI é patrocinadora oficial do torneio ITF W35 2025.', 'https://www.ilumi.com.br/wp-content/uploads/2025/04/1.png'),
+    ('2025', 'Patrocínio ao tênis', 'A ILUMI é patrocinadora oficial do torneio ITF W35 2025.', 'assets/blog/itf-w35-2025.jpg'),
     ('2026', 'Catálogo 2026', 'O catálogo reúne {tot} produtos ativos, com ficha técnica e certificação INMETRO quando aplicável.', None),
 ]
 
@@ -217,8 +217,8 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
 <div class="rod-marca"><img src="{R}assets/logo-ilumi-branco.png" alt="ILUMI" width="120" height="29" loading="lazy"><p>Fabricante brasileira de material elétrico desde 1998, com fábrica em Leme/SP e gestão da qualidade ISO 9001.</p><div class="redes">{redes}</div></div>
 <div><b>Produtos</b>{rodcats}<a href="{R}linhas/">Linhas</a><a href="{R}{CMP_URL}">Comparar produtos</a></div>
 <div><b>Serviços</b><a href="{R}representantes/">Encontrar representante</a><a href="{RASTREIO}" target="_blank" rel="noopener">Rastrear pedido</a><a href="{AREA_REP}" target="_blank" rel="noopener">Área do representante</a><a href="{R}{DOC_URL}">Central de documentos</a><a href="{R}{CALC_URL}">Calculadora de amperagem</a><a href="{R}{CALC_TOM_URL}">Calculadora de tomadas</a></div>
-<div><b>A ILUMI</b><a href="{R}sobre/">Sobre a ILUMI</a><a href="{R}esg/">ESG</a><a href="{R}blog/">Blog</a><a href="https://www.ilumi.com.br/canal-de-etica/" target="_blank" rel="noopener">Canal de ética</a><a href="{TRABALHE}" target="_blank" rel="noopener">Trabalhe conosco</a></div>
-<div><b>Atendimento</b><a href="{TEL_LINK}">{TEL}</a><a href="{R}contato/">Fale conosco</a><a href="https://www.ilumi.com.br/politica-de-privacidade-2/" target="_blank" rel="noopener">Política de privacidade</a><a href="https://www.ilumi.com.br/relatorio-de-transparencia/" target="_blank" rel="noopener">Relatório de transparência</a></div>
+<div><b>A ILUMI</b><a href="{R}sobre/">Sobre a ILUMI</a><a href="{R}esg/">ESG</a><a href="{R}blog/">Blog</a><a href="{R}qualidade/">Qualidade ISO 9001</a><a href="{R}canal-de-etica/">Canal de ética</a><a href="{R}trabalhe-conosco/">Trabalhe conosco</a><a href="{R}materiais-pdv/">Materiais de PDV</a></div>
+<div><b>Atendimento</b><a href="{TEL_LINK}">{TEL}</a><a href="{R}contato/">Fale conosco</a><a href="{R}politica-de-privacidade/">Política de privacidade</a><a href="{R}politica-de-cookies/">Política de cookies</a><a href="{R}relatorio-de-transparencia/">Relatório de transparência</a><button type="button" class="lnk-rod" data-cookies-abrir>Gerenciar cookies</button></div>
 </div>
 <div class="rod-base"><span>ILUMI Indústria e Comércio Ltda. · CNPJ 04.081.167/0001-85 · Rua Fábio Franzo, 230 – Distrito Industrial Paulo Kinock – Leme/SP – CEP 13612-390</span><span>© {datetime.date.today().year} ILUMI</span></div>
 </div></footer>
@@ -227,6 +227,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
 <div class="busca-res" id="busca-res" role="listbox" aria-label="Resultados"></div></div></div>
 <div class="cmp-bar" id="cmp-bar" hidden><div class="wrap cmp-w"><div class="cmp-itens" id="cmp-itens"></div><div class="cmp-acoes"><button type="button" class="lnk-btn" id="cmp-limpar">Limpar</button><a class="btn btn-pri" id="cmp-ir" href="{R}{CMP_URL}">Comparar</a></div></div></div>
 <a class="zap" data-wa="Olá! Vim pelo site da ILUMI." href="{R}contato/" aria-label="Falar com a ILUMI">{ico('zap', 30)}</a>
+{cookies_banner().replace("@@R@@", R) if "cookies_banner" in globals() else ""}
 <script src="{R}assets/config.js"></script>
 <script src="{R}assets/site.js" defer></script>
 </body>
@@ -333,7 +334,7 @@ def news_form():
     return '''<div class="news rv" id="fique-por-dentro"><p class="olho">Newsletter</p><h3>Fique por dentro</h3><p>Receba lançamentos, catálogos e novidades por e-mail.</p>
 <form data-news><label class="campo"><span>Nome</span><input name="nome" autocomplete="name" required></label>
 <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
-<label class="aceite"><input type="checkbox" required>Aceito a <a href="https://www.ilumi.com.br/politica-de-privacidade-2/" target="_blank" rel="noopener">Política de Privacidade</a>.</label>
+<label class="aceite"><input type="checkbox" required>Aceito a <a href="@@R@@politica-de-privacidade/" target="_blank">Política de Privacidade</a>.</label>
 <button class="btn btn-pri">Inscrever</button><p class="form-msg" role="status"></p></form></div>'''
 
 def paineis(R, lista):
@@ -564,13 +565,14 @@ def sobre():
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Fábrica</p><h2>Nossa fábrica em Leme/SP</h2></div></div>
 <div class="galeria">{''.join(f'<figure class="rv"><img src="{R}{f}" alt="Fábrica da ILUMI em Leme/SP vista do alto" loading="lazy" decoding="async"></figure>' for f in FOTOS_FABRICA)}</div></div></section>
-<section class="sec sec-cinza"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Linha do tempo</p><h2>Nossa história</h2></div></div>
+<section class="sec sec-cinza" id="historia"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Linha do tempo</p><h2>Nossa história</h2></div></div>
 <ol class="tl" id="tl" style="--n:{len(HISTORIA)}">{tl}</ol></div></section>
 <section class="sec"><div class="wrap"><div class="mvv">
 <div class="mvv-i rv"><p class="olho">Propósito</p><h3>Estar presente nas casas com produtos e soluções que facilitem a vida das pessoas.</h3></div>
 <div class="mvv-i rv"><p class="olho">Visão</p><h3>Ser referência no atendimento aos clientes e no desenvolvimento de produtos e soluções que facilitem a vida das pessoas.</h3></div>
 <div class="mvv-i rv"><p class="olho">Missão</p><h3>Estar presente em todos os lares brasileiros.</h3></div></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Cultura</p><h2>Nossos valores</h2></div></div><div class="vals">{''.join(f'<div class="val rv"><b>{a}</b><p>{b}</p></div>' for a, b in val)}</div></div></section>
+{secao_premios(R) if "secao_premios" in globals() else ""}
 <section class="faixa-verde"><div class="wrap faixa-w"><div><h2>Qualidade certificada ISO 9001</h2><p>Política da qualidade: satisfação dos clientes pela qualidade dos produtos, desenvolvimento de colaboradores e processos e compromisso com clientes, fornecedores e obrigações legais.</p></div><div class="faixa-acoes"><a class="btn btn-esc" href="{ISO_URL}" target="_blank" rel="noopener">Ver certificado ISO 9001</a></div></div></section>'''
     add(page('sobre/', 'Sobre a ILUMI | Fabricante de material elétrico desde 1998',
              'Conheça a ILUMI: fabricante 100% nacional de material elétrico, fundada em 1998 e com fábrica em Leme/SP desde 2003. História, propósito, valores e ISO 9001.',
@@ -669,7 +671,7 @@ def documentos():
 <div class="docs">{mats or ''}<a class="doc" href="{CATALOGO_PDF}" target="_blank" rel="noopener"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>Catálogo de produtos 2026 (versão web)</b><small>PDF compactado</small></span>{ico("baixar")}</a>
 <a class="doc" href="{ISO_URL}" target="_blank" rel="noopener"><span class="doc-ic">{ico("escudo")}</span><span><b>Certificado ISO 9001</b><small>Sistema de gestão da qualidade</small></span>{ico2("seta", 18)}</a>
 <a class="doc" href="{EBOOK_URL}" target="_blank" rel="noopener"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>E-book para construtoras</b><small>PDF</small></span>{ico("baixar")}</a>
-<a class="doc" href="{PDV_URL}" target="_blank" rel="noopener"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>Materiais de PDV</b><small>Para lojas e revendas</small></span>{ico2("seta", 18)}</a></div></div></section>
+<a class="doc" href="{R}{PDV_URL}"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>Materiais de PDV</b><small>Para lojas e revendas</small></span>{ico2("seta", 18)}</a></div></div></section>
 <section class="sec sec-cinza"><div class="wrap"><div class="sec-cab"><div><p class="olho">INMETRO</p><h2>Certificados por produto</h2></div>
 <div class="campo-busca">{ico('busca')}<label for="dc-q" class="sr">Buscar certificado por código ou nome</label><input id="dc-q" type="search" placeholder="Código, nome ou nº do certificado"></div></div>
 <div class="dcs" id="dcs">{linhas_c}</div><p class="cat-vazio" id="dc-vazio" hidden>Nenhum certificado encontrado.</p></div></section>'''
