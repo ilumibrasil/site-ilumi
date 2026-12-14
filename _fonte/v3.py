@@ -79,7 +79,7 @@ def card(p, R, g=''):
 
 def abas(R, atual):
     t = f'<a href="{R}produtos/" class="aba"{" aria-current=page" if atual == "" else ""}><span class="aba-ic">' \
-        f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>Todos</a>'
+        f'{ico("grade", 22)}</span>Todos</a>'
     t += ''.join(f'<a href="{R}{CAT_URL[c]}" class="aba"{" aria-current=page" if c == atual else ""}><span class="aba-ic">{icone(c)}</span>{E(c)}</a>' for c in CATS)
     return f'<nav class="abas-cat" aria-label="Categorias de produtos"><div class="wrap"><div class="abas-trilho">{t}</div></div></nav>'
 

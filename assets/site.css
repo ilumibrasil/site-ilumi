@@ -566,6 +566,16 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 /* 3D nativo (model-viewer) */
 .palco model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;transition:opacity .6s ease;outline:none}
 
+/* ===== Ícones refinados (Lucide / Simple Icons) ===== */
+svg{flex:none}
+.zap{background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;box-shadow:0 10px 28px -8px rgba(18,140,70,.55),0 2px 6px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.zap:hover{transform:scale(1.06);box-shadow:0 14px 34px -8px rgba(18,140,70,.6),0 2px 6px rgba(0,0,0,.12)}
+.zap svg{width:30px;height:30px}
+.rod-top .redes{gap:10px}
+.redes a{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;transition:background .2s,border-color .2s}
+.redes a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.redes a.txt{width:auto;padding:0 14px;border-radius:999px}
+
 /* ===== Escolha a linha + sistema monobloco ===== */
 .xp-linhas{padding:8px 0 0}
 .xp-seg{display:inline-flex;gap:4px;padding:5px;background:#F0F1F3;border-radius:999px;margin-bottom:22px;overflow-x:auto;max-width:100%;scrollbar-width:none}

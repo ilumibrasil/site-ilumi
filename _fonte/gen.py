@@ -160,17 +160,17 @@ CAT_TXT = {
     'Acessórios de Instalação': 'Abraçadeiras, conectores, protetores de tomada e acessórios para o eletricista.',
     'Sensores e Relés': 'Sensores de presença, relés fotoelétricos e automação simples de iluminação.',
 }
-ICONES = {
-    'Interruptores e Tomadas': '<rect x="10" y="4" width="28" height="40" rx="4"/><rect x="16" y="11" width="16" height="10" rx="2"/><circle cx="24" cy="32" r="5"/><circle cx="22" cy="32" r=".8" fill="currentColor"/><circle cx="26" cy="32" r=".8" fill="currentColor"/>',
-    'Plugues e Adaptadores': '<path d="M18 6v10M30 6v10"/><path d="M13 16h22v8a11 11 0 0 1-22 0z"/><path d="M24 35v9"/>',
-    'Extensões e Filtros': '<rect x="6" y="18" width="36" height="12" rx="4"/><circle cx="15" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/><circle cx="33" cy="24" r="2.5"/><path d="M42 24c4 0 4 10-4 12"/>',
-    'Iluminação e Soquetes': '<path d="M17 30a11 11 0 1 1 14 0v5H17z"/><path d="M18 39h12M20 43h8"/>',
-    'Quadros e Caixas': '<rect x="8" y="6" width="32" height="36" rx="3"/><path d="M14 14h20M14 22h20"/><rect x="15" y="28" width="5" height="8"/><rect x="22" y="28" width="5" height="8"/><rect x="29" y="28" width="5" height="8"/>',
-    'Canaletas e Conexões': '<path d="M4 18h40v14H4z"/><path d="M4 22h40M24 18v14"/>',
-    'Acessórios de Instalação': '<path d="M30 8a8 8 0 0 0-9 11L8 32l8 8 13-13a8 8 0 0 0 11-9l-5 5-5-1-1-5z"/>',
-    'Sensores e Relés': '<circle cx="24" cy="30" r="5"/><path d="M15 21a13 13 0 0 1 18 0M10 15a20 20 0 0 1 28 0"/>',
-}
-def icone(c): return f'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES.get(c, ICONES["Acessórios de Instalação"])}</svg>'
+# Ícones: traço da Lucide (ISC) e marcas da Simple Icons (CC0), guardados em icones.json
+ICN = json.load(open(os.path.join(BASE, 'icones.json'), encoding='utf-8'))
+def ico(n, s=18):
+    if n in ('zap', 'whatsapp'):
+        return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{ICN["marca"]["whatsapp"]}"/></svg>'
+    return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICN["ui"][n]}</svg>'
+def marca(n, s=18):
+    return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{ICN["marca"][n]}"/></svg>'
+def icone(c):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICN["cat"].get(c, ICN["cat"]["Acessórios de Instalação"])}</svg>'
+
 
 def meta_desc(s, n=155):
     s = re.sub(r'\s+', ' ', s).strip()
@@ -180,16 +180,6 @@ def meta_desc(s, n=155):
 
 
 # ---------- layout ----------
-def ico(n):
-    I = {'busca': '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', 'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
-         'caminhao': '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/>',
-         'folha': '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>', 'livro': '<path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-3 3"/>',
-         'fone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-         'pessoa': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', 'zap': '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.9A8 8 0 1 1 21 12z"/>',
-         'baixar': '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', 'escudo': '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
-         'gira': '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>', 'x': '<path d="M6 6l12 12M18 6L6 18"/>',
-         'check': '<path d="M5 12l5 5 9-10"/>'}
-    return f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
 NAV = [('produtos/', 'Produtos', 'produtos'), ('linhas/', 'Linhas', 'linhas'), ('representantes/', 'Representantes', 'representantes'),
        ('sobre/', 'Sobre nós', 'sobre'), ('esg/', 'ESG', 'esg'), ('blog/', 'Blog', 'blog'), ('contato/', 'Contato', 'contato')]
@@ -202,7 +192,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
     ld = ld or []
     nav = ''.join(f'<a href="{R}{u}"{ATUAL if k == atual else ""}>{t}</a>' for u, t, k in NAV)
     rodcats = ''.join(f'<a href="{R}{CAT_URL[c]}">{E(c)}</a>' for c in CATS[:6])
-    redes = ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{n}</a>' for n, u in SOCIAL)
+    redes = ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="ILUMI no {n}"{"" if n.lower() in ICN["marca"] else ' class="txt"'}>{marca(n.lower(), 18) if n.lower() in ICN["marca"] else E(n)}</a>' for n, u in SOCIAL)
     h = f'''<!doctype html>
 <html lang="pt-BR" data-root="{R}">
 <head>
@@ -254,7 +244,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
 <div class="busca-ov" id="busca-ov" role="dialog" aria-modal="true" aria-label="Buscar produtos"><div class="busca-box">
 <div class="busca-campo">{ico('busca')}<label for="busca-q" class="sr">Buscar produto por nome ou código</label><input id="busca-q" type="search" placeholder="Nome ou código do produto (ex.: 12300)" autocomplete="off"><button class="btn btn-ico" id="busca-fechar" aria-label="Fechar busca">{ico('x')}</button></div>
 <div class="busca-res" id="busca-res"></div></div></div>
-<a class="zap" data-wa="Olá! Vim pelo site da ILUMI." href="{R}contato/" aria-label="Falar com a ILUMI">{ico('zap').replace('width="18" height="18"', 'width="28" height="28"')}</a>
+<a class="zap" data-wa="Olá! Vim pelo site da ILUMI." href="{R}contato/" aria-label="Falar com a ILUMI">{ico('zap', 30)}</a>
 <script src="{R}assets/config.js"></script>
 <script src="{R}assets/site.js" defer></script>
 </body>
