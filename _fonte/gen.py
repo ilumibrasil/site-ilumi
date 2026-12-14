@@ -181,7 +181,7 @@ def meta_desc(s, n=155):
 
 # ---------- layout ----------
 
-NAV = [('produtos/', 'Produtos', 'produtos'), ('linhas/', 'Linhas', 'linhas'), ('representantes/', 'Representantes', 'representantes'),
+NAV = [('produtos/', 'Produtos', 'produtos'), ('representantes/', 'Representantes', 'representantes'),
        ('sobre/', 'Sobre nós', 'sobre'), ('esg/', 'ESG', 'esg'), ('blog/', 'Blog', 'blog'), ('contato/', 'Contato', 'contato')]
 
 ATUAL = ' aria-current="page"'
