@@ -778,3 +778,17 @@ body.com-cmp .zap{bottom:96px}
 .rod-base{border-top-color:rgba(255,255,255,.2)}
 .uf.sel{fill:#0B3D1C!important}
 .mapa-tip,.toast,.pular,.cmp-it button{background:var(--vm)}
+
+/* faixas e vitrine no verde profundo (texto branco) */
+.sec-verde,.faixa-verde{background:var(--vm)}
+.sec-verde .olho,.faixa-verde .olho{color:#B9F2AE}
+.sec-verde h2,.sec-verde .lnk,.faixa-verde h2,.faixa-verde p{color:#fff}
+.sec-verde .vt-tabs{background:rgba(255,255,255,.14)}
+.sec-verde .vt-tabs button{color:#fff}.sec-verde .vt-tabs button[aria-selected="true"]{background:#fff;color:var(--vm)}
+.faixa-verde .btn-esc{background:var(--verde);color:var(--tinta)}.faixa-verde .btn-esc:hover{background:var(--verde-h)}
+.faixa-verde .btn-borda{color:#fff;border-color:rgba(255,255,255,.6)}.faixa-verde .btn-borda:hover{background:rgba(255,255,255,.1)}
+
+/* controles da apresentação acima da caixa de busca que sobe sobre a abertura */
+.hero-c{padding-bottom:180px}
+.hero-pe{bottom:96px}
+@media (max-width:700px){.hero-pe{bottom:84px}.hero-c{padding-bottom:150px}}

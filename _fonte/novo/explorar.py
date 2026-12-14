@@ -52,7 +52,7 @@ def explorar(R):
 <div class="xp-cab"><p class="olho">Sistema monobloco</p><h2>Por dentro da I9</h2></div>
 <div class="xp-nav"><div class="xp-setas"><button type="button" class="xp-seta" data-xp="-1" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="xp-seta" data-xp="1" aria-label="Avançar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="xp-lw"><ul class="xp-lista">{passos}</ul></div></div>
-<div class="xp-palco"><model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-explodido.glb" alt="Conjunto ILUMI I9 de 3 tomadas, sistema monobloco, em 3D" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.95" environment-image="neutral" shadow-intensity="0" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="explodir">{hs}</model-viewer>
+<div class="xp-palco"><model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-explodido.glb" alt="Conjunto ILUMI I9 de 3 tomadas, sistema monobloco, em 3D" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.65" environment-image="neutral" shadow-intensity="0.6" shadow-softness="1" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="explodir">{hs}</model-viewer>
 <div class="xp-prog" aria-hidden="true">{"<i></i>" * n}</div><span class="xp-dica">Role para avançar ↓</span></div>
 </div><script type="application/json" id="xp-dados">{dados}</script></section>
 <script type="module" src="{R}assets/explorar.js"></script>'''
@@ -73,38 +73,38 @@ XP_CSS = '''
 .xp-lt h3{color:#fff;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1;margin:0 0 14px}
 .xp-lt p{font-size:17px;line-height:1.55;color:rgba(255,255,255,.88);margin:0 0 18px}
 .xp-lk{display:inline-flex;gap:8px;align-items:center;padding:13px 22px;border-radius:999px;background:#25AE13;color:#04240E;font-weight:700;text-decoration:none}
-.xp-mono{position:relative;background:#0B5A2A;margin-top:96px}
+.xp-mono{position:relative;background:#000;margin-top:96px}
 .xp-fixo{position:sticky;top:var(--hdr-h,62px);height:calc(100vh - var(--hdr-h,62px));display:grid;grid-template-columns:minmax(330px,.9fr) 1.1fr;grid-template-rows:minmax(0,1fr);color:#F5F5F7;overflow:hidden}
-.xp-cab{position:absolute;left:40px;top:40px;z-index:3}.xp-cab .olho{color:#C9F2C0}.xp-cab h2{color:#F5F5F7;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.03em;margin:0}
+.xp-cab{position:absolute;left:40px;top:40px;z-index:3}.xp-cab .olho{color:#9FE592}.xp-cab h2{color:#F5F5F7;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.03em;margin:0}
 .xp-nav{position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:0 0 0 36px;min-height:0;height:100%}
 .xp-setas{display:flex;flex-direction:column;gap:12px}
-.xp-seta{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s,background .2s}
-.xp-seta:hover{background:rgba(255,255,255,.24)}.xp-seta:disabled{opacity:.35;cursor:default}
+.xp-seta{width:36px;height:36px;border-radius:50%;border:0;background:#2A2A2D;color:#F5F5F7;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s,background .2s}
+.xp-seta:hover{background:#3A3A3E}.xp-seta:disabled{opacity:.35;cursor:default}
 .xp-lw{height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 15%,#000 32%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,transparent 15%,#000 32%,#000 82%,transparent 100%)}
 .xp-lista{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .xp-it{display:flex;flex-direction:column;align-items:flex-start}
-.xp-pil{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 24px 0 16px;border:0;border-radius:28px;background:rgba(255,255,255,.12);color:#fff;font:700 16.5px/1 inherit;font-family:inherit;cursor:pointer;transition:background .25s,opacity .3s}
-.xp-pil:hover{background:rgba(255,255,255,.2)}
+.xp-pil{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 24px 0 16px;border:0;border-radius:28px;background:#1D1D1F;color:#F5F5F7;font:700 16.5px/1 inherit;font-family:inherit;cursor:pointer;transition:background .25s,opacity .3s}
+.xp-pil:hover{background:#2A2A2D}
 .xp-mais{position:relative;width:24px;height:24px;border-radius:50%;border:1.6px solid #F5F5F7;flex:none}
 .xp-mais::before,.xp-mais::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;background:#F5F5F7;transform:translate(-50%,-50%)}
 .xp-mais::after{transform:translate(-50%,-50%) rotate(90deg)}
-.xp-card{max-width:430px;max-height:0;overflow:hidden;opacity:0;border-radius:28px;background:rgba(4,36,14,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.xp-card p{margin:0;padding:26px 28px;font-size:16.5px;line-height:1.55;color:rgba(255,255,255,.9)}.xp-card b{color:#fff}
+.xp-card{max-width:430px;max-height:0;overflow:hidden;opacity:0;border-radius:28px;background:#1D1D1F;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.xp-card p{margin:0;padding:26px 28px;font-size:16.5px;line-height:1.55;color:#D2D2D7}.xp-card b{color:#F5F5F7}
 .xp-selo{display:block;width:76px;margin-top:16px;filter:invert(1);opacity:.85}
 .xp-it.on .xp-pil{max-height:0;min-height:0;padding:0;opacity:0;overflow:hidden}
 .xp-it.on .xp-card{max-height:420px;opacity:1}
-.xp-it:not(.on) .xp-pil{opacity:.75}
+.xp-it:not(.on) .xp-pil{opacity:.6}
 .xp-palco{position:relative;min-height:0;height:100%}
-.xp-palco model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;outline:none;background:radial-gradient(70% 60% at 55% 50%,#14743A 0%,#0B5A2A 72%)}
+.xp-palco model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;outline:none;background:radial-gradient(70% 60% at 55% 50%,#232326 0%,#000 75%)}
 .xp-hs{display:none;align-items:center;gap:10px;border:0;background:transparent;padding:0;color:#fff;font:600 13.5px/1 inherit;font-family:inherit;white-space:nowrap;pointer-events:none}
 .xp-pt{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.22);animation:xp-pulsa 1.8s infinite}
-.xp-hs span:last-child{background:rgba(4,36,14,.75);padding:7px 12px;border-radius:999px}
+.xp-hs span:last-child{background:rgba(29,29,31,.85);padding:7px 12px;border-radius:999px}
 .xp-hs.on{display:flex}
 @keyframes xp-pulsa{50%{box-shadow:0 0 0 11px rgba(255,255,255,.08)}}
 .xp-prog{position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:8px}
-.xp-prog i{width:4px;height:18px;border-radius:4px;background:rgba(255,255,255,.25);transition:background .3s,height .3s}
+.xp-prog i{width:4px;height:18px;border-radius:4px;background:#3A3A3E;transition:background .3s,height .3s}
 .xp-prog i.on{background:#F5F5F7;height:30px}
-.xp-dica{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;font-size:13px;color:rgba(255,255,255,.75);transition:opacity .4s}
+.xp-dica{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;font-size:13px;color:#86868B;transition:opacity .4s}
 @media (max-width:860px){
  .xp-box{height:70vh}.xp-lt{left:22px;right:22px;bottom:26px}
  .xp-fixo{grid-template-columns:1fr;grid-template-rows:52vh 1fr}
@@ -132,7 +132,7 @@ if(sec){
   let atual=-1,tExp=0,anim=null,C={x:0,y:0,z:0},pronto=false;
   const s=document.createElement('script');s.type='module';s.src=ROOT+'assets/3d/model-viewer.min.js';document.head.appendChild(s);
   customElements.whenDefined('model-viewer').then(()=>{customElements.get('model-viewer').meshoptDecoderLocation=ROOT+'assets/3d/meshopt_decoder.js'});
-  mv.addEventListener('load',()=>{C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
+  mv.addEventListener('load',()=>{try{mv.model.materials.forEach(m=>{if(/white/i.test(m.name)){m.pbrMetallicRoughness.setBaseColorFactor([0.74,0.75,0.74,1]);m.pbrMetallicRoughness.setRoughnessFactor(0.55)}})}catch(e){}C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
   function explode(alvo){cancelAnimationFrame(anim);const t0=tExp,ini=performance.now(),dur=1000;
     const passo=n=>{let k=Math.min(1,(n-ini)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;tExp=t0+(alvo-t0)*k;try{mv.pause();mv.currentTime=Math.min(tExp,.999)}catch(e){}if(k<1)anim=requestAnimationFrame(passo)};anim=requestAnimationFrame(passo)}
   function vista(nome){const v=V[nome]||V.geral;mv.cameraTarget=(C.x+v[1][0])+'m '+(C.y+v[1][1])+'m '+(C.z+v[1][2])+'m';mv.cameraOrbit=v[0];explode(v[2])}

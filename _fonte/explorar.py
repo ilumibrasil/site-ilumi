@@ -52,7 +52,7 @@ def explorar(R):
 <div class="xp-cab"><p class="olho">Sistema monobloco</p><h2>Por dentro da I9</h2></div>
 <div class="xp-nav"><div class="xp-setas"><button type="button" class="xp-seta" data-xp="-1" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="xp-seta" data-xp="1" aria-label="Avançar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="xp-lw"><ul class="xp-lista">{passos}</ul></div></div>
-<div class="xp-palco"><model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-explodido.glb" alt="Conjunto ILUMI I9 de 3 tomadas, sistema monobloco, em 3D" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.95" environment-image="neutral" shadow-intensity="0" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="explodir">{hs}</model-viewer>
+<div class="xp-palco"><model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-explodido.glb" alt="Conjunto ILUMI I9 de 3 tomadas, sistema monobloco, em 3D" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.65" environment-image="neutral" shadow-intensity="0.6" shadow-softness="1" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="explodir">{hs}</model-viewer>
 <div class="xp-prog" aria-hidden="true">{"<i></i>" * n}</div><span class="xp-dica">Role para avançar ↓</span></div>
 </div><script type="application/json" id="xp-dados">{dados}</script></section>
 <script type="module" src="{R}assets/explorar.js"></script>'''
@@ -131,7 +131,7 @@ if(sec){
   let atual=-1,tExp=0,anim=null,C={x:0,y:0,z:0},pronto=false;
   const s=document.createElement('script');s.type='module';s.src=ROOT+'assets/3d/model-viewer.min.js';document.head.appendChild(s);
   customElements.whenDefined('model-viewer').then(()=>{customElements.get('model-viewer').meshoptDecoderLocation=ROOT+'assets/3d/meshopt_decoder.js'});
-  mv.addEventListener('load',()=>{C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
+  mv.addEventListener('load',()=>{try{mv.model.materials.forEach(m=>{if(/white/i.test(m.name)){m.pbrMetallicRoughness.setBaseColorFactor([0.74,0.75,0.74,1]);m.pbrMetallicRoughness.setRoughnessFactor(0.55)}})}catch(e){}C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
   function explode(alvo){cancelAnimationFrame(anim);const t0=tExp,ini=performance.now(),dur=1000;
     const passo=n=>{let k=Math.min(1,(n-ini)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;tExp=t0+(alvo-t0)*k;try{mv.pause();mv.currentTime=Math.min(tExp,.999)}catch(e){}if(k<1)anim=requestAnimationFrame(passo)};anim=requestAnimationFrame(passo)}
   function vista(nome){const v=V[nome]||V.geral;mv.cameraTarget=(C.x+v[1][0])+'m '+(C.y+v[1][1])+'m '+(C.z+v[1][2])+'m';mv.cameraOrbit=v[0];explode(v[2])}

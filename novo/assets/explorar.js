@@ -15,7 +15,7 @@ if(sec){
   let atual=-1,tExp=0,anim=null,C={x:0,y:0,z:0},pronto=false;
   const s=document.createElement('script');s.type='module';s.src=ROOT+'assets/3d/model-viewer.min.js';document.head.appendChild(s);
   customElements.whenDefined('model-viewer').then(()=>{customElements.get('model-viewer').meshoptDecoderLocation=ROOT+'assets/3d/meshopt_decoder.js'});
-  mv.addEventListener('load',()=>{C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
+  mv.addEventListener('load',()=>{try{mv.model.materials.forEach(m=>{if(/white/i.test(m.name)){m.pbrMetallicRoughness.setBaseColorFactor([0.74,0.75,0.74,1]);m.pbrMetallicRoughness.setRoughnessFactor(0.55)}})}catch(e){}C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
   function explode(alvo){cancelAnimationFrame(anim);const t0=tExp,ini=performance.now(),dur=1000;
     const passo=n=>{let k=Math.min(1,(n-ini)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;tExp=t0+(alvo-t0)*k;try{mv.pause();mv.currentTime=Math.min(tExp,.999)}catch(e){}if(k<1)anim=requestAnimationFrame(passo)};anim=requestAnimationFrame(passo)}
   function vista(nome){const v=V[nome]||V.geral;mv.cameraTarget=(C.x+v[1][0])+'m '+(C.y+v[1][1])+'m '+(C.z+v[1][2])+'m';mv.cameraOrbit=v[0];explode(v[2])}
