@@ -102,13 +102,13 @@ def card(p, R, eager=False):
     bols = ''
     if len(irs) > 1:
         bols = '<span class="cores" aria-label="' + str(len(irs)) + ' cores">' + ''.join(
-            f'<a href="{R}{x["url"]}" class="bol" style="background:{HEX.get(x["cor"], "#ccc")}" title="{E(x["cor"])} · Ref. {E(x["c"])}"><span class="sr">{E(nm)} {E(x["cor"])}</span></a>' for x in irs[:6]) + '</span>'
+            f'<a href="{R}{x["url"]}" class="bol" style="background:{HEX.get(x["cor"], "#ccc")}" title="{E(x["cor"])} · Cód. {E(x["c"])}"><span class="sr">{E(nm)} {E(x["cor"])}</span></a>' for x in irs[:6]) + '</span>'
     selo = f'<img class="selo" src="{R}assets/selo-inmetro.png" alt="Certificado INMETRO" width="64" height="42" loading="lazy">' if rep['cert'] else ''
     meta = ' · '.join(x for x in [('Linha ' + rep['l']) if rep['l'] else rep['f'], rep['k'] if rep['k'] != 'Outros' else ''] if x)
     sp = ''.join(f'<li>{E(x)}</li>' for x in specs_curtas(rep)[:3])
     return (f'<article class="card"><div class="card-img">{img_tag(rep, 500, eager)}{selo}</div>'
             f'<div class="card-c"><p class="card-meta">{E(meta)}</p><h3 class="card-n"><a class="card-link" href="{R}{rep["url"]}">{E(nm)}</a></h3>'
-            f'<p class="card-ref">Ref. {E(rep["c"])}</p>{f"<ul class=card-sp>{sp}</ul>" if sp else ""}'
+            f'<p class="card-ref">Cód. {E(rep["c"])}</p>{f"<ul class=card-sp>{sp}</ul>" if sp else ""}'
             f'<div class="card-pe">{bols}<span class="card-ver" aria-hidden="true">Ver detalhes</span></div></div>'
             f'<button type="button" class="card-cmp" data-cmp="{E(rep["c"])}" aria-pressed="false" title="Comparar"><span class="sr">Comparar {E(nm)}</span>{ico2("cmp", 18)}</button></article>')
 
@@ -239,7 +239,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
 
 def img_tag(p, w=500, eager=False):
     if not p or not p['img']: return '<div class="sem-foto">Foto em breve</div>'
-    return (f'<img src="{E(thumb(p["img"], w))}" data-alt="{E(alt_url(p["img"]))}" alt="{E(p["nome"])} ILUMI Ref. {E(p["c"])}" '
+    return (f'<img src="{E(thumb(p["img"], w))}" data-alt="{E(alt_url(p["img"]))}" alt="{E(p["nome"])} ILUMI Cód. {E(p["c"])}" '
             f'{"" if eager else LAZY}decoding="async" referrerpolicy="no-referrer" onerror="ie(this)">')
 
 # ======================= HOME =======================
@@ -457,14 +457,14 @@ def produto(p):
     galeria = ''
     if fotos:
         galeria = ''.join(f'<button type="button" class="mini" data-foto="{E(thumb(u, 1200))}" data-foto-alt="{E(alt_url(u))}" data-dl="{E(dl_url(u))}" aria-pressed="{str(i == 0).lower()}"><span class="sr">Foto {i + 1}</span><img src="{E(thumb(u, 160))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>' for i, u in enumerate(fotos)) if len(fotos) > 1 else ''
-        pri = f'<img src="{E(thumb(fotos[0], 1200))}" data-alt="{E(alt_url(fotos[0]))}" alt="{E(nm)} – ILUMI Ref. {E(p["c"])}" referrerpolicy="no-referrer" onerror="ie(this)" fetchpriority="high">'
+        pri = f'<img src="{E(thumb(fotos[0], 1200))}" data-alt="{E(alt_url(fotos[0]))}" alt="{E(nm)} – ILUMI Cód. {E(p["c"])}" referrerpolicy="no-referrer" onerror="ie(this)" fetchpriority="high">'
     else:
         pri = '<div class="sem-foto">Foto em breve</div>'
     selo = f'<img class="selo-pp" src="{R}assets/selo-inmetro.png" alt="Certificado INMETRO" width="64" height="42">' if p['cert'] else ''
     cores = ''
     if len(irs) > 1:
         cores = '<div class="pp-cores"><p>Cor: <b>' + E(p['cor']) + '</b></p><div>' + ''.join(
-            f'<a href="{R}{x["url"]}" class="bol-g{" sel" if x is p else ""}" style="background:{HEX.get(x["cor"], "#ccc")}" title="{E(x["cor"])} · Ref. {E(x["c"])}"{" aria-current=page" if x is p else ""}><span class="sr">{E(x["cor"])}</span></a>' for x in irs) + '</div></div>'
+            f'<a href="{R}{x["url"]}" class="bol-g{" sel" if x is p else ""}" style="background:{HEX.get(x["cor"], "#ccc")}" title="{E(x["cor"])} · Cód. {E(x["c"])}"{" aria-current=page" if x is p else ""}><span class="sr">{E(x["cor"])}</span></a>' for x in irs) + '</div></div>'
     resumo = p['d'] or f'{nm} fabricado pela ILUMI.'
     primeira = re.split(r'(?<=[.!?])\s', resumo, maxsplit=1)[0]
     chips = ''.join(f'<li><b>{E(a)}</b>{f"<span>{E(b)}</span>" if b else ""}</li>' for a, b in destaques(p))
@@ -499,20 +499,20 @@ def produto(p):
     if len(rel) < 6: rel += [x for x in PRODS if x['irmaos'] is not irs and x['f'] == p['f'] and x not in rel]
     relh = ''.join(card(g[0], R) for g in grupos_de(rel)[:12])
     trilha = [('Início', ''), ('Produtos', 'produtos/'), (p['f'], CAT_URL[p['f']])] + ([('Linha ' + p['l'], LIN_URL[p['l']])] if p['l'] else []) + [(nm, p['url'])]
-    share_txt = f'{nm} – ILUMI Ref. {p["c"]}'
+    share_txt = f'{nm} – ILUMI Cód. {p["c"]}'
     body = f'''<section class="pp"><div class="wrap">{migalha(trilha, R)}
 <div class="pp-w">
 <div class="pp-gal"><div class="pp-palco" id="foto-pri">{pri}{selo}{f'<button type="button" class="pp-zoom ico-btn" data-zoom aria-label="Ampliar foto">{ico2("zoom")}</button>' if fotos else ''}</div>{f'<div class="minis">{galeria}</div>' if galeria else ''}</div>
 <div class="pp-cab">
 <p class="pp-meta">{f'<a href="{R}{LIN_URL[p["l"]]}">Linha {E(p["l"])}</a> · ' if p['l'] else ''}<a href="{R}{CAT_URL[p['f']]}">{E(p['k'] if p['k'] and p['k'] != 'Outros' else p['f'])}</a></p>
 <h1>{E(nm)}</h1>
-<p class="pp-ref">Ref. <b>{E(p['c'])}</b><button type="button" class="lnk-btn" data-copiar="{E(p['c'])}">Copiar código</button></p>
+<p class="pp-ref">Cód. <b>{E(p['c'])}</b><button type="button" class="lnk-btn" data-copiar="{E(p['c'])}">Copiar código</button></p>
 </div>
 <div class="pp-info">
 <p class="pp-resumo">{E(primeira)}</p>
 {f'<ul class="pp-chips">{chips}</ul>' if chips else ''}
 {cores}
-<div class="pp-acoes"><a class="btn btn-pri" href="{R}representantes/">Onde comprar</a><a class="btn btn-sec" data-wa="Olá! Quero um orçamento do produto ILUMI Ref. {E(p['c'])} – {E(nm)}" href="{R}contato/">Pedir orçamento</a></div>
+<div class="pp-acoes"><a class="btn btn-pri" href="{R}representantes/">Onde comprar</a><a class="btn btn-sec" data-wa="Olá! Quero um orçamento do produto ILUMI Cód. {E(p['c'])} – {E(nm)}" href="{R}contato/">Pedir orçamento</a></div>
 <div class="pp-mini-acoes"><button type="button" class="lnk-btn" data-share data-share-txt="{E(share_txt)}">{ico2('share', 18)}Compartilhar</button><a class="lnk-btn" data-share-wa="{E(share_txt)}" href="https://wa.me/" target="_blank" rel="noopener">{ico('zap')}WhatsApp</a><button type="button" class="lnk-btn" data-cmp="{E(p['c'])}" aria-pressed="false">{ico2('cmp', 18)}<span>Comparar</span></button></div>
 </div></div></div></section>
 <nav class="pp-nav" aria-label="Seções do produto"><div class="wrap"><a href="#visao">Visão geral</a><a href="#specs">Especificações</a><a href="#docs">Documentos</a>{'<a href="#rel">Relacionados</a>' if relh else ''}</div></nav>
@@ -541,8 +541,8 @@ def produto(p):
     props = [{"@type": "PropertyValue", "name": a, "value": b} for a, b in [('Linha', p['l']), ('Corrente', p['amp']), ('Tensão', p['volt'])] if b]
     if p['cert']: props.append({"@type": "PropertyValue", "name": "Certificação", "value": "INMETRO " + (p['cert'].get('num') or '')})
     if props: prod_ld['additionalProperty'] = props
-    title = f'{nm} | Ref. {p["c"]} | ILUMI'
-    desc = meta_desc(f'{nm} ILUMI (Ref. {p["c"]}). ' + (primeira.rstrip('.') + '. ' if p['d'] else '') + ('Certificado INMETRO. ' if p['cert'] else '') + 'Ficha técnica, EAN e onde comprar.')
+    title = f'{nm} | Cód. {p["c"]} | ILUMI'
+    desc = meta_desc(f'{nm} ILUMI (Cód. {p["c"]}). ' + (primeira.rstrip('.') + '. ' if p['d'] else '') + ('Certificado INMETRO. ' if p['cert'] else '') + 'Ficha técnica, EAN e onde comprar.')
     add(page(p['url'], title, desc, body, 'produtos', [prod_ld, crumbs(trilha)], og_img=thumb(fotos[0], 1200) if fotos else ''), '0.7')
 
 # ======================= INSTITUCIONAL =======================
@@ -662,7 +662,7 @@ def documentos():
     for c in CATS:
         ps = [p for p in por_cat(c) if p['cert'] and p['cert'].get('url')]
         if not ps: continue
-        rows = ''.join(f'<li data-t="{E(norm_txt(p["c"] + " " + p["nome"] + " " + (p["cert"].get("num") or "")))}"><a class="dc-p" href="{R}{p["url"]}"><b>{E(p["nome"])}</b><small>Ref. {E(p["c"])}{(" · Nº " + E(p["cert"]["num"])) if p["cert"].get("num") else ""}{(" · válido até " + E(p["cert"]["val"])) if p["cert"].get("val") else ""}</small></a><a class="lnk" href="{E(dl_url(p["cert"]["url"]))}" rel="nofollow">{ico("baixar")}PDF</a></li>' for p in ps)
+        rows = ''.join(f'<li data-t="{E(norm_txt(p["c"] + " " + p["nome"] + " " + (p["cert"].get("num") or "")))}"><a class="dc-p" href="{R}{p["url"]}"><b>{E(p["nome"])}</b><small>Cód. {E(p["c"])}{(" · Nº " + E(p["cert"]["num"])) if p["cert"].get("num") else ""}{(" · válido até " + E(p["cert"]["val"])) if p["cert"].get("val") else ""}</small></a><a class="lnk" href="{E(dl_url(p["cert"]["url"]))}" rel="nofollow">{ico("baixar")}PDF</a></li>' for p in ps)
         linhas_c += f'<details class="dc-g"><summary><b>{E(c)}</b><span>{len(ps)} certificados</span></summary><ul class="dc-l">{rows}</ul></details>'
     ncert = sum(1 for p in PRODS if p['cert'] and p['cert'].get('url'))
     mats = ''.join(f'<a class="doc" href="{E(m.get("f", "#"))}" target="_blank" rel="noopener"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>{E(m["t"].title().replace("De ", "de "))}</b><small>{E(m.get("d", ""))}</small></span>{ico("baixar")}</a>' for m in d.get('marketing', []) if m.get('f') and 'TREIN' not in m.get('t', '').upper())
