@@ -47,9 +47,8 @@ def explorar(R):
     hs = ''.join(f'<button type="button" tabindex="-1" slot="hotspot-{n}" class="xp-hs {" ".join(a.split()[1:])}" data-hs="{a.split()[0]}" data-position="{p}" data-normal="{nn}"><span class="xp-pt"></span><span>{E(t)}</span></button>' for n, (a, p, nn, t) in enumerate(XP_HS))
     dados = json_seguro({'passos': [{'v': v, 'h': h} for k, r, t, v, h in XP_MONO], 'modelos': XP_MODELOS})
     n = len(XP_MONO)
-    return f'''<section class="xp-linhas" aria-label="Escolha a linha"><div class="wrap">
-<div class="xp-seg" role="tablist" aria-label="Linhas">{seg}</div>
-<div class="xp-box" id="xp-painel" role="tabpanel" aria-live="polite">{fotos}{infos}</div></div></section>
+    pn = [l for l in LINHAS_TI if l in FOTO_LINHA]
+    return f'''<section class="sec" style="padding-top:8px;padding-bottom:clamp(40px,5vw,64px)"><div class="wrap"><div class="paineis paineis-g">{paineis(R, pn)}</div></div></section>
 <section class="xp-mono" id="monobloco" style="height:{n * 100}vh" aria-label="Sistema monobloco">
 <div class="xp-fixo">
 <div class="xp-cab"><p class="olho">Sistema monobloco</p><h2>Por dentro da <span class="xp-ln">I9</span></h2></div>

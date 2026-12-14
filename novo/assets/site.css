@@ -914,6 +914,8 @@ body.com-cmp .zap{bottom:96px}
 .palco-cores i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
 .dd-outras{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0 0;font-size:14px}
 .dd-outras .olho{margin:0 6px 0 0}.dd-outras a{color:var(--ink2);text-decoration:none;font-weight:600}.dd-outras a:hover{color:var(--vm)}
+.paineis .painel .fundo{background-position:74% center}
+.paineis .painel[href$="sobrepor/"] .fundo{background-position:50% center}
 
 .xp-mod{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;background:rgba(40,40,44,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:4px;border-radius:999px}
 .xp-mod button{border:0;background:transparent;color:#d2d2d7;font:600 13.5px/1 inherit;font-family:inherit;padding:8px 14px;border-radius:999px;cursor:pointer}

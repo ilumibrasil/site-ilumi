@@ -282,7 +282,7 @@ def home():
 <div class="ccards">{cats}</div>
 </div></section>
 
-<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Linhas</p><h2>Escolha a linha. Depois, veja o sistema monobloco por dentro.</h2></div><a class="lnk" href="{R}linhas/">Todas as linhas {ico2("seta", 16)}</a></div></div>
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Linhas</p><h2>Escolha a sua linha.</h2></div><a class="lnk" href="{R}linhas/">Todas as linhas {ico2("seta", 16)}</a></div></div>
 {explorar(R)}</section>
 
 {f"""<section class="sec sec-verde"><div class="wrap">
