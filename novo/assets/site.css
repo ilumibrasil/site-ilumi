@@ -584,17 +584,11 @@ table{border-collapse:collapse;width:100%}
   .tl-ano::after{left:-28px;top:12px}
   .tl-p{display:none;grid-template-columns:minmax(0,1fr);gap:16px;min-height:0;margin-bottom:16px}
 }
-.mvv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.mvv-i{padding:32px;border-radius:var(--r3);background:var(--soft)}
-.mvv-i:nth-child(1){background:var(--ink)}
-.mvv-i:nth-child(1) h3{color:#fff}
-.mvv-i:nth-child(1) .olho{color:#9FE592}
-.mvv-i h3{font-size:22px;line-height:1.3;letter-spacing:-.01em}
 .vals,.projs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .val,.proj{padding:26px;border:1px solid var(--line);border-radius:var(--r3)}
 .val b,.proj b{display:block;font-size:18px;line-height:1.3;margin-bottom:8px}
 .val p,.proj p:not(.olho){color:var(--muted);font-size:15px}
-@media (max-width:900px){.mvv,.vals,.projs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.vals,.projs{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- 11. Representantes ---------- */
 .reps-pg{padding-top:32px;padding-bottom:80px}
@@ -771,8 +765,8 @@ body.com-cmp .zap{bottom:96px}
 .util nav a{color:rgba(255,255,255,.88)}
 .btn-esc{background:var(--vm);color:#fff}.btn-esc:hover{background:var(--vm-h)}
 .aba[aria-current],.ln-todas a[aria-current],.palco-linhas button[aria-pressed="true"]{background:var(--vm);border-color:var(--vm);color:#fff}
-.esg-card,.mvv-i:nth-child(1),.bloco-esc{background:var(--vm)}
-.esg-card .olho,.mvv-i:nth-child(1) .olho{color:#D6F5CF}
+.esg-card,.bloco-esc{background:var(--vm)}
+.esg-card .olho{color:#D6F5CF}
 .rod{background:var(--vm-esc);color:rgba(255,255,255,.88)}
 .rod-top>div:not(.rod-marca) a{color:rgba(255,255,255,.88)}
 .rod-base{border-top-color:rgba(255,255,255,.2)}
@@ -868,12 +862,6 @@ body.com-cmp .zap{bottom:96px}
 .foto-ov{position:fixed;inset:0;z-index:200;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .foto-ov img{max-width:100%;max-height:100%;border-radius:8px}
 /* ===== PDV / ESG ===== */
-.pdvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.pdv{margin:0}.pdv[hidden]{display:none}
-.pdv-img{display:block;aspect-ratio:1;background:var(--soft);border-radius:var(--r3);overflow:hidden}
-.pdv-img img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply}
-.pdv figcaption{padding:12px 2px 0;display:flex;flex-direction:column;gap:2px}.pdv small{color:var(--muted)}
-@media (max-width:900px){.pdvs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .projs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .proj2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--soft);border-radius:var(--r3);padding:16px}
 .proj2-img{aspect-ratio:4/3;border-radius:var(--r2);overflow:hidden}.proj2-img img{width:100%;height:100%;object-fit:cover}

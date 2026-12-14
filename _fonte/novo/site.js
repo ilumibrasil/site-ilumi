@@ -275,7 +275,7 @@ function filtro(barra,lista,vazio){var b=document.getElementById(barra),l=docume
     var d=document.querySelector('.blog-dest');if(d)d.hidden=!!t;var v=document.querySelector(vazio);if(v)v.hidden=n>0}
   b.addEventListener('click',function(e){var x=e.target.closest('[data-tema]');if(!x)return;var t=x.getAttribute('data-tema');aplica(t);history.replaceState(null,'',t?'#'+t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-'):location.pathname)});
   var h=decodeURIComponent(location.hash.slice(1));if(h){[].some.call(b.querySelectorAll('[data-tema]'),function(x){var t=x.getAttribute('data-tema');if(t&&t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-')===h){aplica(t);return true}})}}
-filtro('blog-temas','blog-lista','.blog-vazio');filtro('pdv-temas','pdv-lista');
+filtro('blog-temas','blog-lista','.blog-vazio');
 /* abas do Fale conosco (#sac e #trabalhe abrem direto) */
 var tabs=[].slice.call(document.querySelectorAll('.seg-b'));
 function abre(b){tabs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
