@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Gera o site estático da ILUMI a partir do Banco de Produtos.
 Uso: python3 gen.py  -> pasta ./saida pronta para subir no servidor."""
-import json, re, os, sys, shutil, unicodedata, html, datetime
+import json, re, os, sys, shutil, unicodedata, html, datetime, hashlib, subprocess
 BASE = os.path.dirname(os.path.abspath(__file__))   # pasta do gerador (_fonte no repositório)
 sys.path.insert(0, BASE)
 from reps import REPS
@@ -48,6 +48,8 @@ SOCIAL = [('Instagram', 'https://instagram.com/ilumibrasil'), ('Facebook', 'http
           ('YouTube', 'https://www.youtube.com/channel/UCVnuwuaRa-NgNoKFUPJpKjA'), ('LinkedIn', 'https://linkedin.com/company/ilumi-materiais-el%C3%A9tricos')]
 # =====================================================================
 
+# versão dos arquivos de estilo e script: muda quando o código muda, e o navegador baixa a versão nova (sem cache velho)
+VER = hashlib.md5(b''.join(open(os.path.join(BASE, *f), 'rb').read() for f in (('assets', 'site.css'), ('assets', 'site.js'), ('explorar.py',)))).hexdigest()[:8]
 OUT = os.environ.get('ILUMI_SAIDA', os.path.join(BASE, 'saida'))
 BASE_URL = os.environ.get('ILUMI_BASE', '/')
 PREVIA = os.environ.get('ILUMI_PREVIA') == '1'  # prévia: páginas com noindex  # caminho do site no servidor: '/' no domínio final, '/site-ilumi/' no GitHub Pages
@@ -226,9 +228,6 @@ def meta_desc(s, n=155):
 
 # ---------- layout ----------
 
-NAV = [('produtos/', 'Produtos', 'produtos'), ('linhas/', 'Linhas', 'linhas'), ('representantes/', 'Representantes', 'representantes'),
-       ('sobre/', 'Sobre nós', 'sobre'), ('esg/', 'ESG', 'esg'), ('blog/', 'Blog', 'blog'), ('contato/', 'Contato', 'contato')]
-
 ATUAL = ' aria-current="page"'
 
 LAZY = 'loading="lazy" '
@@ -337,6 +336,7 @@ shutil.copytree(os.path.join(BASE, 'assets', 'historia'), OUT + '/assets/histori
 shutil.copytree(os.path.join(BASE, 'assets', 'fotos'), OUT + '/assets/fotos')
 shutil.copytree(os.path.join(BASE, 'assets', 'blog'), OUT + '/assets/blog')
 shutil.copytree(os.path.join(BASE, 'assets', 'premios'), OUT + '/assets/premios')
+shutil.copytree(os.path.join(BASE, 'assets', 'fontes'), OUT + '/assets/fontes')
 for _wp, _f in ARQ_WP.items():   # PDFs do WordPress no mesmo endereço de antes, para os links antigos continuarem funcionando
     os.makedirs(os.path.dirname(os.path.join(OUT, _wp)), exist_ok=True); shutil.copy(os.path.join(BASE, 'assets', 'arquivos', _f), os.path.join(OUT, _wp))
 shutil.copytree(os.path.join(BASE, 'assets', '3d'), OUT + '/assets/3d')
@@ -372,6 +372,14 @@ for _velha, _nova in UNE_LINHA.items():
     open(os.path.join(_d, 'index.html'), 'w', encoding='utf-8').write(f'<!doctype html><meta charset="utf-8"><title>Linha {_nova} | ILUMI</title><link rel="canonical" href="{SITE}/{LIN_URL[_nova]}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=../{slug(_nova)}/"><a href="../{slug(_nova)}/">Linha {_nova}</a>')
 open(OUT + '/assets/site.css', 'a', encoding='utf-8').write(XP_CSS)
 open(OUT + '/assets/explorar.js', 'w', encoding='utf-8').write(XP_JS)
+# compacta CSS e JS publicados (os originais legíveis ficam no gerador); sem esbuild, publica sem compactar
+_esb = shutil.which('esbuild') or next((x for x in ('/opt/npm-tools/node_modules/esbuild/bin/esbuild', os.path.join(BASE, 'node_modules', '.bin', 'esbuild')) if os.path.exists(x)), None)
+if _esb and os.environ.get('ILUMI_MINIFICA', '1') == '1':
+    for _f in ('site.css', 'site.js', 'explorar.js', 'ficha.js'):
+        _a = os.path.join(OUT, 'assets', _f)
+        if os.path.exists(_a):
+            _r = subprocess.run([_esb, _a, '--minify', '--target=es2020', '--allow-overwrite', '--outfile=' + _a, '--log-level=warning'], capture_output=True, text=True)
+            if _r.returncode: print('esbuild falhou em', _f, _r.stderr[:300])
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'<url><loc>{E(u)}</loc><lastmod>{HOJE}</lastmod><priority>{pr}</priority></url>\n' for u, pr in SITEMAP) + '</urlset>\n'
 open(OUT + '/sitemap.xml', 'w', encoding='utf-8').write(sm)

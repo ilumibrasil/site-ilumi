@@ -9,10 +9,7 @@ CALC_URL = 'ferramentas/'
 CALC_TOM_URL = 'ferramentas/tomadas-e-interruptores/'
 DOC_URL = 'documentos/'
 CMP_URL = 'comparar/'
-PDV_URL = 'materiais-pdv/'
 ISO_URL = 'https://www.ilumi.com.br/producao-da-ilumi-iso/'
-EBOOK_URL = 'https://www.ilumi.com.br/wp-content/uploads/2023/03/ilumi_ebook_construtoras.pdf.pdf'
-TRABALHE = 'https://www.ilumi.com.br/trabalhe-conosco/'
 # Marcos com fonte oficial (página Quem somos e posts do blog da ILUMI)
 HISTORIA = [
     ('1998', 'O começo numa garagem', 'Carlos, Paulo e Marcelo, com o apoio do pai, Sr. Antonio Bezerra, começam a ILUMI na garagem da casa de Paulo e Jane, no Morro Doce, em São Paulo.', 'assets/historia/1998.jpg'),
@@ -119,7 +116,7 @@ def catalogo(R, escopo, ps, titulo=''):
     gs = grupos_de(ps)
     cards = ''.join(card(g[0], R, eager=i < 4) for i, g in enumerate(gs[:24]))
     n = len(gs)
-    return f'''<section class="cat" id="catalogo" data-escopo="{E(escopo)}" aria-label="{E(titulo or 'Catálogo')}">
+    return f'''<section class="cat" id="catalogo" data-escopo="{E(escopo)}" aria-labelledby="cat-tit"><h2 class="sr" id="cat-tit">{E(titulo or 'Catálogo')}</h2>
 <aside class="filtros" id="filtros" aria-label="Filtros"><div class="filtros-cab"><b>Filtros</b><button type="button" class="lnk-btn" data-limpar>Limpar</button><button type="button" class="ico-btn filtros-x" data-fechar-filtros aria-label="Fechar filtros">{ico('x')}</button></div>
 <div class="filtros-corpo" id="filtros-corpo"></div><div class="filtros-pe"><button type="button" class="btn btn-pri" data-fechar-filtros>Ver <span data-total>{n}</span> modelos</button></div></aside>
 <div class="cat-main">
@@ -190,10 +187,9 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{R}assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="{R}assets/fontes/opensans-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{R}assets/site.css">
+<link rel="stylesheet" href="{R}assets/site.css?v={VER}">
 <script>document.documentElement.className+=' js';function ie(e){{var a=e.getAttribute('data-alt');if(a){{e.removeAttribute('data-alt');e.src=a;return}}var d=document.createElement('div');d.className='sem-foto';d.textContent='Foto em breve';e.replaceWith(d)}}</script>
 {''.join(f'<script type="application/ld+json">{json_seguro(x)}</script>' for x in ld)}
 </head>
@@ -227,7 +223,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
 <a class="zap" data-wa="Olá! Vim pelo site da ILUMI." href="{R}contato/" aria-label="Falar com a ILUMI">{ico('zap', 30)}</a>
 {cookies_banner().replace("@@R@@", R) if "cookies_banner" in globals() else ""}
 <script src="{R}assets/config.js"></script>
-<script src="{R}assets/site.js" defer></script>
+<script src="{R}assets/site.js?v={VER}" defer></script>
 </body>
 </html>'''
     dst = os.path.join(OUT, path, 'index.html') if path.endswith('/') or path == '' else os.path.join(OUT, path)
@@ -619,49 +615,6 @@ def sobre():
     add(page('sobre/', 'Sobre a ILUMI | Fabricante de material elétrico desde 1998',
              'Conheça a ILUMI: fabricante 100% nacional de material elétrico, fundada em 1998 e com fábrica em Leme/SP desde 2003. História, propósito, valores e ISO 9001.',
              body, 'sobre', [ORG, crumbs([('Início', ''), ('Sobre a ILUMI', 'sobre/')])], og_img=SITE + '/' + FOTO_FABRICA), '0.6')
-
-def esg():
-    R = '../'
-    pj = ''.join(f'<div class="proj rv"><p class="olho">{E(b)}</p><b>{E(a)}</b><p>{E(c)}</p></div>' for a, b, c in PROJETOS)
-    body = f'''{topo(R, [('Início', ''), ('ESG', 'esg/')], 'ESG', 'ESG na ILUMI', 'Projetos que apoiamos por meio de leis de incentivo e fundos municipais, e os canais que garantem transparência.')}
-<section class="sec"><div class="wrap"><div class="sec-cab"><div><p class="olho">Social</p><h2>Projetos apoiados</h2></div></div><div class="projs">{pj}</div></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap inst"><div class="inst-t"><p class="olho">Social</p><h2>Relatório de transparência e igualdade salarial</h2><p>Os dados de remuneração entre mulheres e homens e as ações da ILUMI para aumentar a diversidade estão publicados no relatório de transparência.</p><a class="btn btn-sec" href="https://www.ilumi.com.br/relatorio-de-transparencia/" target="_blank" rel="noopener">Ver relatório</a></div>
-<div class="inst-f inst-doc"><img src="{E(IMG_RELATORIO)}" alt="Trecho do relatório de transparência e igualdade salarial da ILUMI" loading="lazy" decoding="async"></div></div></section>
-<section class="sec sec-cinza"><div class="wrap"><div class="tiles">
-<a class="tile" href="https://www.ilumi.com.br/canal-de-etica/" target="_blank" rel="noopener"><span class="tile-ic">{ico('escudo')}</span><b>Canal de ética</b><small>Governança</small></a>
-<a class="tile" href="https://www.ilumi.com.br/relatorio-de-transparencia/" target="_blank" rel="noopener"><span class="tile-ic">{ico2('doc', 24)}</span><b>Relatório de transparência e igualdade salarial</b><small>Social</small></a>
-<a class="tile" href="{ISO_URL}" target="_blank" rel="noopener"><span class="tile-ic">{ico('check')}</span><b>Certificado ISO 9001</b><small>Qualidade</small></a></div></div></section>'''
-    add(page('esg/', 'ESG e projetos sociais | ILUMI', 'Conheça os projetos sociais, esportivos, culturais e de saúde apoiados pela ILUMI, além do canal de ética e do relatório de transparência.',
-             body, 'esg', [crumbs([('Início', ''), ('ESG', 'esg/')])]), '0.6')
-
-def blog():
-    R = '../'
-    posts = ''.join(f'<a class="post rv" href="{u}"><span class="post-img"><img src="{E(im)}" alt="" loading="lazy" decoding="async"></span><span class="post-t"><b>{E(t)}</b><small>{E(x)}</small></span></a>' for t, u, im, x in BLOG)
-    body = f'''{topo(R, [('Início', ''), ('Conteúdos', 'blog/')], 'Conteúdos', 'Blog e conteúdos ILUMI', 'Dicas de instalação elétrica, como escolher o produto certo e novidades da ILUMI.')}
-<section class="sec"><div class="wrap"><div class="posts">{posts}</div></div></section>
-<section class="sec sec-cinza"><div class="wrap"><div class="sec-cab"><div><p class="olho">Ferramentas</p><h2>Mais conteúdos</h2></div></div><div class="tiles">
-<a class="tile" href="{R}{CALC_URL}"><span class="tile-ic">{ico2('calc', 24)}</span><b>Calculadora de amperagem</b><small>Tomada de 10 A ou de 20 A?</small></a>
-<a class="tile" href="{R}{CALC_TOM_URL}"><span class="tile-ic">{ico2('calc', 24)}</span><b>Calculadora de tomadas e interruptores</b><small>Quantidade mínima por cômodo</small></a>
-<a class="tile" href="{R}{DOC_URL}"><span class="tile-ic">{ico2('doc', 24)}</span><b>Central de documentos</b><small>Catálogo, certificados e e-book</small></a></div></div></section>
-<section class="sec"><div class="wrap duo">{news_form()}<a class="esg-card" href="{EBOOK_URL}" target="_blank" rel="noopener"><p class="olho">E-book</p><h3>Guia ILUMI para construtoras</h3><p>Material em PDF para quem especifica e compra em obra.</p><span class="lnk">Baixar PDF {ico2("seta", 16)}</span></a></div></section>'''
-    add(page('blog/', 'Blog e conteúdos ILUMI | Dicas de instalação elétrica e novidades', 'Dicas sobre tomadas, extensões, filtros de linha e instalação elétrica, além de calculadoras, e-book e novidades da ILUMI.',
-             body, 'blog', [crumbs([('Início', ''), ('Conteúdos', 'blog/')])]), '0.5')
-
-def contato():
-    R = '../'
-    body = f'''{topo(R, [('Início', ''), ('Contato', 'contato/')], 'Contato', 'Fale com a ILUMI', 'Orçamentos, dúvidas comerciais, SAC, trocas e devoluções.')}
-<section class="sec"><div class="wrap"><div class="tiles tiles-2">
-<a class="tile" href="{TEL_LINK}"><span class="tile-ic">{ico('fone')}</span><b>{TEL}</b><small>Ligar para a fábrica</small></a>
-<a class="tile" data-wa="Olá! Quero um orçamento ILUMI." href="https://www.ilumi.com.br/sac/"><span class="tile-ic">{ico('zap')}</span><b>Comercial</b><small>Orçamento, pedidos, boletos ou quero ser representante</small></a>
-<a class="tile" href="https://www.ilumi.com.br/sac/" target="_blank" rel="noopener"><span class="tile-ic">{ico2('doc', 24)}</span><b>SAC</b><small>Troca, devolução, reembolso, reclamação ou elogio</small></a>
-<a class="tile" href="{RASTREIO}" target="_blank" rel="noopener"><span class="tile-ic">{ico('caminhao')}</span><b>Rastrear pedido</b><small>Acompanhe a entrega da sua compra</small></a>
-<a class="tile" href="{R}representantes/"><span class="tile-ic">{ico2('mapa', 24)}</span><b>Representantes</b><small>Encontre quem atende a sua região</small></a>
-<a class="tile" href="{TRABALHE}" target="_blank" rel="noopener"><span class="tile-ic">{ico('pessoa')}</span><b>Trabalhe conosco</b><small>Vagas e banco de talentos</small></a></div>
-<div class="endereco"><div><p class="olho">Endereço</p><h2>Rua Fábio Franzo, 230</h2><p>Distrito Industrial Paulo Kinock – Leme/SP – CEP 13612-390</p></div><a class="btn btn-sec" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+F%C3%A1bio+Franzo+230+Leme+SP" target="_blank" rel="noopener">Ver no mapa</a></div>
-</div></section>'''
-    ld = [crumbs([('Início', ''), ('Contato', 'contato/')]), dict(ORG, **{"@type": "Organization", "contactPoint": {"@type": "ContactPoint", "telephone": TEL_LD, "contactType": "customer service", "areaServed": "BR", "availableLanguage": "Portuguese"}})]
-    add(page('contato/', 'Contato | ILUMI Materiais Elétricos', f'Fale com a ILUMI: {TEL}. Orçamentos, SAC, rastreio de pedidos e atendimento comercial. Rua Fábio Franzo, 230, Leme/SP.',
-             body, 'contato', ld), '0.5')
 
 # ======================= FERRAMENTAS =======================
 def calc_abas(R, atual):

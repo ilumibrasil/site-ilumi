@@ -17,7 +17,6 @@ def data_br(d):
 ARQ_WP = {'wp-content/uploads/2026/09/CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf': 'CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf',
           'wp-content/uploads/pdf/ISOTUV.091794200.4239.23MainPT.pdf': 'certificado-iso-9001-ilumi.pdf'}
 CATALOGO_PDF = BASE_URL + 'wp-content/uploads/2026/09/CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf'
-EBOOK_URL = BASE_URL + 'wp-content/uploads/2023/03/ilumi_ebook_construtoras.pdf.pdf'
 ISO_PDF = BASE_URL + 'wp-content/uploads/pdf/ISOTUV.091794200.4239.23MainPT.pdf'
 ISO_URL = BASE_URL + 'qualidade/'
 TRABALHE = BASE_URL + 'trabalhe-conosco/'
@@ -318,14 +317,8 @@ def esg():
     add(page('esg/', 'ESG e projetos sociais | ILUMI', 'Conheça os projetos sociais, esportivos, culturais e de saúde apoiados pela ILUMI, além do canal de ética e do relatório de transparência.',
              body, 'esg', [crumbs([('Início', ''), ('ESG', 'esg/')])]), '0.6')
 
-PREMIOS = [p for p in POSTS if p['tema'] == 'Prêmios']
 # home: os 4 posts de dicas mais recentes, já no blog novo
 BLOG = [(p['titulo'], BASE_URL + post_url(p), BASE_URL + p['capa'] if p.get('capa') else '', p['resumo']) for p in [x for x in POSTS if x['tema'] == 'Dicas'][:4]]
-
-def secao_premios(R):
-    cards = ''.join(post_card(R, p) for p in PREMIOS[:8])
-    return (f'<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Reconhecimento</p><h2>Prêmios</h2></div>'
-            f'<a class="lnk" href="{R}blog/#premios">Ver todos {ico2("seta", 16)}</a></div><div class="pcs">{cards}</div></div></section>')
 
 def cookies_banner():
     return ('<div class="ck" id="ck" role="dialog" aria-live="polite" aria-label="Preferências de cookies" hidden><div class="ck-t"><b>Cookies</b>'

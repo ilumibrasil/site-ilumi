@@ -57,7 +57,7 @@ def explorar(R):
 <div class="xp-palco">{'<div class="xp-mod" role="group" aria-label="Linha do modelo 3D">' + ''.join(f'<button type="button" data-ml="{E(l)}" aria-pressed="{str(i == 0).lower()}">{E(l)}</button>' for i, l in enumerate(XP_MODELOS)) + '<span class="xp-cor" hidden></span></div>'}<model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-estados.glb" alt="Conjunto ILUMI de 3 tomadas, sistema monobloco, em 3D" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.65" environment-image="neutral" shadow-intensity="0.6" shadow-softness="1" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="estados">{hs}</model-viewer>
 <div class="xp-prog" aria-hidden="true">{"<i></i>" * n}</div><span class="xp-dica">Role para avançar ↓</span></div>
 </div><script type="application/json" id="xp-dados">{dados}</script></section>
-<script type="module" src="{R}assets/explorar.js"></script>'''
+<script type="module" src="{R}assets/explorar.js?v={VER}"></script>'''
 
 XP_CSS = '''
 .xp-mod{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;background:rgba(40,40,44,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:4px;border-radius:999px}
