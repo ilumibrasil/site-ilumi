@@ -19,6 +19,8 @@ ORDEM_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira', 'Sobrepor', 'F
 UNE_LINHA = {'Vivaz Preta': 'Vivaz', 'PPA': 'Pinos e Adaptadores'}       # linhas unificadas (a cor vira variação dentro da linha)
 LINHAS_FORA_TI = {'Flex', 'Pinos e Adaptadores', 'Caixas e Quadros', 'Canaletas', 'Iluminação', 'Eletrônica'}
 # produtos sem linha no Banco entram na linha de produto da sua categoria (como era no site antigo)
+# correções de família do Banco (o ideal é corrigir também no cadastro)
+CORRIGE_FAMILIA = {'9801': 'Interruptores e Tomadas', '9802': 'Interruptores e Tomadas'}   # condulete da linha I9
 LINHA_POR_CAT = {'Extensões e Filtros': 'Flex', 'Plugues e Adaptadores': 'Pinos e Adaptadores', 'Quadros e Caixas': 'Caixas e Quadros',
                  'Canaletas e Conexões': 'Canaletas', 'Iluminação e Soquetes': 'Iluminação', 'Sensores e Relés': 'Eletrônica'}                  # linhas que não são de tomadas e interruptores (PPA = pinos e plugues)
 MAIS_VENDIDOS = ['2634', '12300', '34014', '1416', '26331', '14011', '26330', '34002']
@@ -128,6 +130,7 @@ for idx, p in enumerate(d['produtos']):
     o = dict(c=p['c'], raw=p['n'], l=UNE_LINHA.get(p.get('linha', ''), p.get('linha', '')), f=p.get('familia', ''), k=p.get('categoria', ''), d=(p.get('desc') or '').strip(),
              ca=[x.strip(' •-\t') for x in (p.get('carac') or '').split('\n') if x.strip(' •-\t')], a=(p.get('aplic') or '').strip(),
              u=p.get('unidade', ''), ncm=p.get('ncm', ''), idx=idx)
+    o['f'] = CORRIGE_FAMILIA.get(o['c'], o['f'])
     if not o['l']: o['l'] = LINHA_POR_CAT.get(o['f'], '')
     o['nome'] = nome(p)
     o['slug'] = slug(o['nome'] + ' ' + o['c'])[:90]
