@@ -314,3 +314,10 @@ function carrega(v){v=v||{};
   if(v.marketing&&C.RD_STATION&&!feito.r){feito.r=1;var r=document.createElement('script');r.async=true;r.src=C.RD_STATION;document.head.appendChild(r)}}
 try{carrega(JSON.parse(localStorage.getItem('ilumi-cookies')))}catch(e){}
 document.addEventListener('ilumi:cookies',function(e){carrega(e.detail)})})();
+/* destaques da home: linhas de embutir misturadas, ordem nova a cada visita */
+(function(){var t=document.querySelector('[data-misturar]');if(!t)return;var cs=[].slice.call(t.children),G={},L=[];
+cs.forEach(function(c){var l=c.getAttribute('data-dl')||'';if(!G[l]){G[l]=[];L.push(l)}G[l].push(c)});
+function emb(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+L.forEach(function(l){emb(G[l])});emb(L);var out=[],max=Math.max.apply(null,L.map(function(l){return G[l].length}));
+for(var k=0;k<max;k++)L.forEach(function(l){if(G[l][k])out.push(G[l][k])});
+out.forEach(function(c,i){c.hidden=i>=12;t.appendChild(c)})})();

@@ -352,3 +352,20 @@ def redirecionamentos():
     # mesmo mapa no formato _redirects (Cloudflare Pages / Netlify): 301 de verdade no servidor quando o site sair do GitHub Pages
     open(os.path.join(OUT, '_redirects'), 'w', encoding='utf-8').write('# Endereços do site antigo (WordPress) -> site novo. 301 permanente.\n' + '\n'.join(sorted(set(linhas))) + '\n')
     return n
+
+# ======================= DESTAQUES DA HOME =======================
+# Sempre linhas de embutir: um sortimento de conjuntos com foto de cada linha; a home mistura e alterna a cada visita.
+EMBUTIR = ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira']
+def _destaques(n_por_linha=4):
+    out = []
+    for l in EMBUTIR:
+        vistos, sel = set(), []
+        for p in [x for x in PRODS if x['l'] == l and x['k'] == 'Conjunto' and x['img']]:
+            g = nome_base(p)
+            if g in vistos: continue
+            vistos.add(g); sel.append(p['c'])
+        # espalha a escolha pelo catálogo da linha (não só os primeiros)
+        if len(sel) > n_por_linha: sel = [sel[round(i * (len(sel) - 1) / (n_por_linha - 1))] for i in range(n_por_linha)]
+        out.append(sel)
+    return [c for grupo in zip(*[g + [None] * (n_por_linha - len(g)) for g in out]) for c in grupo if c]
+DESTAQUES = _destaques()

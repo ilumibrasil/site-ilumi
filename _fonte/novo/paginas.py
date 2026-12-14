@@ -256,7 +256,7 @@ def home():
     vitrines = [('Destaques', DESTAQUES), ('Mais vendidos', MAIS_VENDIDOS), ('Lançamentos', LANCAMENTOS)]
     vitrines = [(t, [BYC[c] for c in cs if c in BYC]) for t, cs in vitrines if cs]
     tabs = ''.join(f'<button type="button" role="tab" id="vt-{i}" aria-controls="vp-{i}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{E(t)}</button>' for i, (t, _) in enumerate(vitrines))
-    panes = ''.join(f'<div class="trilho" role="tabpanel" id="vp-{i}" aria-labelledby="vt-{i}"{"" if i == 0 else " hidden"}>{"".join(card(p, R) for p in ps)}</div>' for i, (_, ps) in enumerate(vitrines))
+    panes = ''.join(f'<div class="trilho"{" data-misturar" if i == 0 else ""} role="tabpanel" id="vp-{i}" aria-labelledby="vt-{i}"{"" if i == 0 else " hidden"}>{"".join(card(p, R).replace('<article class="card"', f'<article data-dl="{E(p["l"])}" class="card"', 1) for p in ps)}</div>' for i, (_, ps) in enumerate(vitrines))
     blog = ''.join(f'<a class="post rv" href="{u}"><span class="post-img"><img src="{E(im)}" alt="" loading="lazy" decoding="async"></span><span class="post-t"><b>{E(t)}</b><small>{E(x)}</small></span></a>' for t, u, im, x in BLOG)
     nreps = len(REPS_OK); nufs = len({r["u"] for r in REPS_OK}); ncert = sum(1 for p in PRODS if p['cert'])
     body = f'''
