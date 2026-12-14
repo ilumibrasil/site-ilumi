@@ -340,7 +340,7 @@ def paineis(R, lista):
     for i, l in enumerate(lista):
         txt, cores = frase_linha(l)
         n = len(grupos_de(por_lin(l)))
-        pn += (f'<a class="painel{" ativo" if i == 0 else ""}" href="{R}{LIN_URL[l]}"><span class="fundo" style="background-image:url(\'{R}{FOTO_LINHA[l]}\')"></span><span class="grad"></span>'
+        pn += (f'<a class="painel{" ativo" if i == 0 else ""}" href="{R}{LIN_URL[l]}"><span class="fundo" style="background-image:url(\'{R}{FOTO_PAINEL.get(l, FOTO_LINHA[l])}\')"></span><span class="grad"></span>'
                f'<span class="nome-v" aria-hidden="true">{E(l)}</span><span class="txt"><small>{n} modelos</small><b>Linha {E(l)}</b><span class="painel-d">{E(txt)}</span><span class="btn btn-branco btn-p">Ver linha</span></span></a>')
     return pn
 

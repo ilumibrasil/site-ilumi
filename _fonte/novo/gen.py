@@ -24,6 +24,7 @@ CORRIGE_FAMILIA = {'9801': 'Interruptores e Tomadas', '9802': 'Interruptores e T
 LINHA_POR_CAT = {'Extensões e Filtros': 'Flex', 'Plugues e Adaptadores': 'Pinos e Adaptadores', 'Quadros e Caixas': 'Caixas e Quadros',
                  'Canaletas e Conexões': 'Canaletas', 'Iluminação e Soquetes': 'Iluminação', 'Sensores e Relés': 'Eletrônica'}                  # linhas que não são de tomadas e interruptores (PPA = pinos e plugues)
 # Fotos ambientadas das linhas (URL). Sem foto = fundo verde com o produto.
+FOTO_PAINEL = {l: f'assets/linhas/painel-{l.lower()}.jpg' for l in ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira']}   # recorte centrado na peça (faixas da home)
 FOTO_LINHA = {'I9': 'assets/linhas/linha-i9.jpg', 'Slim': 'assets/linhas/linha-slim.jpg', 'Lev': 'assets/linhas/linha-lev.jpg',
               'Vivaz': 'assets/linhas/linha-vivaz.jpg', 'Stylus': 'assets/linhas/linha-stylus.jpg', 'Safira': 'assets/linhas/linha-safira.jpg',
               'Sobrepor': 'assets/linhas/linha-sobrepor.jpg'}
