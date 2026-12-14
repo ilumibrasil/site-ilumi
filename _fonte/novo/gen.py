@@ -24,7 +24,7 @@ CORRIGE_FAMILIA = {'9801': 'Interruptores e Tomadas', '9802': 'Interruptores e T
 LINHA_POR_CAT = {'Extensões e Filtros': 'Flex', 'Plugues e Adaptadores': 'Pinos e Adaptadores', 'Quadros e Caixas': 'Caixas e Quadros',
                  'Canaletas e Conexões': 'Canaletas', 'Iluminação e Soquetes': 'Iluminação', 'Sensores e Relés': 'Eletrônica'}                  # linhas que não são de tomadas e interruptores (PPA = pinos e plugues)
 # Fotos ambientadas das linhas (URL). Sem foto = fundo verde com o produto.
-FOTO_PAINEL = {l: f'assets/linhas/painel-{l.lower()}.jpg' for l in ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira']}   # recorte centrado na peça (faixas da home)
+FOTO_PAINEL = {l: f'assets/linhas/painel-{l.lower()}.jpg' for l in ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira', 'Sobrepor']}   # recorte centrado na peça (faixas da home)
 FOTO_LINHA = {'I9': 'assets/linhas/linha-i9.jpg', 'Slim': 'assets/linhas/linha-slim.jpg', 'Lev': 'assets/linhas/linha-lev.jpg',
               'Vivaz': 'assets/linhas/linha-vivaz.jpg', 'Stylus': 'assets/linhas/linha-stylus.jpg', 'Safira': 'assets/linhas/linha-safira.jpg',
               'Sobrepor': 'assets/linhas/linha-sobrepor.jpg'}
@@ -291,7 +291,7 @@ def representantes():
     abas = ''.join(f'<button role="tab" type="button" id="aba-{k}" aria-controls="lista-reps" tabindex="{0 if k == "varejo" else -1}" data-canal="{k}" aria-selected="{str(k == "varejo").lower()}">{t}<small>{n(k)}</small></button>'
                    for k, t in [('varejo', 'Atacado | Varejo'), ('alimentar', 'Alimentar | U.D.'), ('engenharia', 'Engenharia')])
     nojs = ''.join(f'<li><b>{E(r["n"])}</b> ({r["u"]}): {E(r["r"])} {E(r["t"])}</li>' for r in REPS_OK)
-    body = topo(R, [('Início', ''), ('Representantes', 'representantes/')], 'Onde comprar', 'Encontre um representante', f'Escolha o canal de atendimento e clique no seu estado. São {len(REPS_OK)} representantes em {len({r["u"] for r in REPS_OK})} estados.') + f'''<div class="wrap reps-pg">
+    body = topo(R, [('Início', ''), ('Representantes', 'representantes/')], '', 'Encontre um representante ILUMI na sua região', f'{len(REPS_OK)} representantes em {len({r["u"] for r in REPS_OK})} estados. Escolha o canal de atendimento e clique no seu estado.') + f'''<div class="wrap reps-pg">
 <div><div class="canais" role="tablist" aria-label="Canal de atendimento">{abas}</div></div>
 <div class="rep-box">
 <div class="mapa-w"><svg id="mapa-br" viewBox="-6 -4 472 476" role="group" aria-label="Mapa do Brasil por estado">{paths}</svg><div class="mapa-tip"></div>
@@ -336,6 +336,7 @@ shutil.copytree(os.path.join(BASE, 'assets', 'fabrica'), OUT + '/assets/fabrica'
 shutil.copytree(os.path.join(BASE, 'assets', 'historia'), OUT + '/assets/historia')
 shutil.copytree(os.path.join(BASE, 'assets', 'fotos'), OUT + '/assets/fotos')
 shutil.copytree(os.path.join(BASE, 'assets', 'blog'), OUT + '/assets/blog')
+shutil.copytree(os.path.join(BASE, 'assets', 'premios'), OUT + '/assets/premios')
 for _wp, _f in ARQ_WP.items():   # PDFs do WordPress no mesmo endereço de antes, para os links antigos continuarem funcionando
     os.makedirs(os.path.dirname(os.path.join(OUT, _wp)), exist_ok=True); shutil.copy(os.path.join(BASE, 'assets', 'arquivos', _f), os.path.join(OUT, _wp))
 shutil.copytree(os.path.join(BASE, 'assets', '3d'), OUT + '/assets/3d')

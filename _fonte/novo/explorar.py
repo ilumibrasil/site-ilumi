@@ -119,6 +119,8 @@ XP_CSS = '''
  .xp-palco{grid-row:1}.xp-nav{grid-row:2;padding:16px 16px 24px;align-items:flex-start}
  .xp-cab{left:20px;top:20px}.xp-setas,.xp-prog{display:none}
  .xp-lw{-webkit-mask-image:none;mask-image:none}.xp-card{max-width:none}
+ .xp-mod{top:auto;bottom:12px}.xp-mod button{padding:10px 16px;min-height:40px}
+ .xp-dica{display:none}
 }
 @media (prefers-reduced-motion:reduce){.xp-linhas *,.xp-mono *{transition-duration:.01ms!important;animation:none!important}}
 '''

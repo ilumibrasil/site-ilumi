@@ -54,8 +54,8 @@ def prosa(R, h):
 
 # ---------- redirecionamentos: endereço antigo -> endereço novo ----------
 MAPA_PAG = {'': '', 'produtos': 'produtos/', 'blogposts': 'blog/', 'quem-somos': 'sobre/', 'tami': 'sobre/', 'lugar': 'contato/', 'sac': 'contato/',
-            'certificados': DOC_URL, 'certificados-atualizado': DOC_URL, 'producao-da-ilumi-iso': 'qualidade/', 'politica-da-qualidade': 'qualidade/',
-            'projetos-2': 'esg/', 'linha-materiais-pdv': 'materiais-pdv/', 'politica-de-privacidade-2': 'politica-de-privacidade/',
+            'certificados': DOC_URL, 'certificados-atualizado': DOC_URL, 'producao-da-ilumi-iso': 'qualidade/', 'politica-da-qualidade': 'politica-da-qualidade/',
+            'projetos-2': 'esg/', 'linha-materiais-pdv': DOC_URL, 'politica-de-privacidade-2': 'politica-de-privacidade/',
             'canal-de-etica': 'canal-de-etica/', 'politica-de-cookies': 'politica-de-cookies/', 'relatorio-de-transparencia': 'relatorio-de-transparencia/',
             'trabalhe-conosco': 'trabalhe-conosco/', 'representantes': 'representantes/', 'como-calcular-a-amperagem': CALC_URL,
             'calculadora-de-tomadas-e-interruptores': CALC_TOM_URL, 'pesquisa': 'produtos/'}
@@ -100,7 +100,7 @@ def rota_nova(u):
     if partes[0] == 'produtos' and len(partes) >= 2: return MAPA_PROD.get(partes[1], 'produtos/')
     if partes[0] == 'categoria-produto': return MAPA_PROD.get(partes[-1], 'produtos/')
     if partes[0] == 'produto' and len(partes) == 2: return PROD_ANT.get(partes[1]) or 'produtos/'
-    if partes[0] in ('portfolio-items', 'portfolio_category'): return 'materiais-pdv/'
+    if partes[0] in ('portfolio-items', 'portfolio_category'): return DOC_URL
     if partes[0] == 'representantes': return 'representantes/'
     if partes[0] in ('category', 'tag'): return 'blog/'
     if len(partes) == 1 and partes[0] in POST_ANT: return POST_ANT[partes[0]]
@@ -196,19 +196,24 @@ def institucionais():
 <section class="sec sec-cinza"><div class="wrap"><div class="sec-cab"><div><p class="olho">Compromisso</p><h2>Política da qualidade</h2></div></div><div class="vals">
 <div class="val"><b>Clientes</b><p>Proporcionar a satisfação dos clientes pela qualidade dos nossos produtos.</p></div>
 <div class="val"><b>Pessoas e processos</b><p>Desenvolver colaboradores e processos para aprimorar a eficácia da gestão.</p></div>
-<div class="val"><b>Obrigações</b><p>Atender aos requisitos aplicáveis de clientes, fornecedores e às obrigações legais e estatutárias.</p></div></div></div></section>'''
+<div class="val"><b>Compromissos</b><p>Honrar compromissos assumidos com clientes, fornecedores, legais e estatutários.</p></div></div>
+<p style="margin-top:20px"><a class="lnk" href="{R}politica-da-qualidade/">Ver a política da qualidade completa {ico2("seta", 16)}</a></p></div></section>'''
     add(page('qualidade/', 'Qualidade ISO 9001 e política da qualidade | ILUMI', 'A ILUMI tem a qualidade de seus processos certificada pela ISO 9001:2015 desde dezembro de 2023. Baixe o certificado e conheça a política da qualidade.',
              body, 'sobre', [crumbs([('Início', ''), ('Qualidade', 'qualidade/')])]), '0.5')
-    # Materiais de PDV
-    cats_pdv = [('expositor', 'Expositores'), ('display', 'Displays'), ('banner', 'Banners'), ('totem', 'Totens'), ('outros', 'Outros')]
-    itens = ''.join(f'<figure class="pdv rv" data-tema="{c}"><span class="pdv-img"><img src="{R}{x["img"]}" alt="{E(x["titulo"])}" loading="lazy" decoding="async"></span><figcaption><small>{E(dict(cats_pdv)[x["cat"]][:-1] if x["cat"] != "outros" else "Outros")}</small><b>{E(x["titulo"])}</b></figcaption></figure>' for x in ANT['pdv'] if x['img'])
-    chips = ''.join(f'<button type="button" class="aba" data-tema="{c}">{n}</button>' for c, n in cats_pdv if any(x['cat'] == c for x in ANT['pdv']))
-    body = f'''{topo(R, [('Início', ''), ('Materiais de PDV', 'materiais-pdv/')], 'Para lojas e revendas', 'Materiais de PDV', 'Expositores, displays, banners e totens ILUMI para destacar os produtos no ponto de venda. Peça ao seu representante.')}
-<nav class="abas" aria-label="Tipos de material"><div class="wrap"><div class="abas-t" id="pdv-temas"><button type="button" class="aba" data-tema="" aria-current="page">Todos</button>{chips}</div></div></nav>
-<section class="sec"><div class="wrap"><div class="pdvs" id="pdv-lista">{itens}</div>
-<div class="endereco" style="margin-top:48px"><div><p class="olho">Como pedir</p><h2>Fale com o representante da sua região</h2><p>Os materiais de PDV são enviados para revendas que trabalham com a ILUMI.</p></div><a class="btn btn-pri" href="{R}representantes/">Encontrar representante</a></div></div></section>'''
-    add(page('materiais-pdv/', 'Materiais de PDV | ILUMI', 'Expositores, displays, banners e totens ILUMI para revendas de material elétrico. Peça ao representante da sua região.',
-             body, 'produtos', [crumbs([('Início', ''), ('Materiais de PDV', 'materiais-pdv/')])]), '0.4')
+    # Política da qualidade (texto oficial do quadro da ILUMI, mesma estética)
+    body = f'''{topo(R, [('Início', ''), ('Qualidade', 'qualidade/'), ('Política da qualidade', 'politica-da-qualidade/')], '', 'Política da qualidade', 'O compromisso da ILUMI com clientes, colaboradores, fornecedores e demais partes interessadas.')}
+<section class="pq"><div class="wrap pq-w"><div>
+<h2>Política da <span>qualidade</span></h2>
+<p class="pq-intro">A ILUMI, em compromisso com suas partes interessadas, tem como política:</p>
+<ul><li>Proporcionar a satisfação dos clientes pela qualidade dos nossos produtos;</li>
+<li>Desenvolver colaboradores e processos para aprimorar a eficácia da gestão;</li>
+<li>Honrar compromissos assumidos com clientes, fornecedores, legais e estatutários.</li></ul>
+<p class="pq-per">Você sabe <span>qual é a sua responsabilidade</span> sobre isso?</p></div>
+<div class="pq-sel"><img src="{R}assets/blog/iso-tuv-09-1794200-4239-23-main-en-724x1024-1-eab350.jpg" alt="Certificado ISO 9001:2015 da ILUMI emitido pela TÜV" loading="lazy" decoding="async">
+<p>Sistema de gestão da qualidade certificado ISO 9001:2015.</p><a class="btn btn-esc" href="{R}qualidade/">Conheça a certificação</a></div></div></section>'''
+    add(page('politica-da-qualidade/', 'Política da qualidade | ILUMI', 'Política da qualidade da ILUMI: satisfação dos clientes pela qualidade dos produtos, desenvolvimento de colaboradores e processos e compromissos com clientes, fornecedores, legais e estatutários.',
+             body, 'sobre', [crumbs([('Início', ''), ('Qualidade', 'qualidade/'), ('Política da qualidade', 'politica-da-qualidade/')])]), '0.5')
+    # Materiais de PDV: retirado do site (pedido do Marketing); endereços antigos de PDV levam à Central de documentos
 
 # ======================= FORMULÁRIOS =======================
 REGIOES = ['Sul', 'Sudeste', 'Centro-Oeste', 'Norte', 'Nordeste', 'Alimentar', 'Engenharia']

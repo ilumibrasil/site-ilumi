@@ -142,7 +142,7 @@ def abas_cat(R, atual):
 def topo(R, trilha, olho, titulo, texto, img_p=None, extra=''):
     im = f'<div class="topo-img">{img_tag(img_p, 700, eager=True)}</div>' if img_p else ''
     return (f'<section class="topo"><div class="wrap topo-w"><div class="topo-t">{migalha(trilha, R)}'
-            f'{f"<p class=olho>{olho}</p>" if olho else ""}<h1>{titulo}</h1><p class="lead">{texto}</p>{extra}</div>{im}</div></section>')
+            f'<h1>{titulo}</h1><p class="lead">{texto}</p>{extra}</div>{im}</div></section>')   # cabeçalho enxuto: título + uma linha
 
 # ======================= MOLDURA DA PÁGINA =======================
 def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,follow'):
@@ -155,7 +155,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
     dd_lins = ''
     for l in LINHAS_TI:
         if l in FOTO_LINHA:
-            th = f'<img src="{R}{FOTO_LINHA[l]}" alt="" loading="lazy" decoding="async">'
+            th = f'<img src="{R}{FOTO_PAINEL.get(l, FOTO_LINHA[l])}" alt="" loading="lazy" decoding="async">'
         else:
             hp = foto_de(por_lin(l), lambda p: p['k'] == 'Conjunto')
             th = f'<img class="prod" src="{E(img_url(hp, 300))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if hp else ''
@@ -215,7 +215,7 @@ def page(path, title, desc, body, atual='', ld=None, og_img='', robots='index,fo
 <div class="rod-marca"><img src="{R}assets/logo-ilumi-branco.png" alt="ILUMI" width="120" height="29" loading="lazy"><p>Fabricante brasileira de material elétrico desde 1998, com fábrica em Leme/SP e gestão da qualidade ISO 9001.</p><div class="redes">{redes}</div></div>
 <div><b>Produtos</b>{rodcats}<a href="{R}linhas/">Linhas</a><a href="{R}{CMP_URL}">Comparar produtos</a></div>
 <div><b>Serviços</b><a href="{R}representantes/">Encontrar representante</a><a href="{RASTREIO}" target="_blank" rel="noopener">Rastrear pedido</a><a href="{AREA_REP}" target="_blank" rel="noopener">Área do representante</a><a href="{R}{DOC_URL}">Central de documentos</a><a href="{R}{CALC_URL}">Calculadora de amperagem</a><a href="{R}{CALC_TOM_URL}">Calculadora de tomadas</a></div>
-<div><b>A ILUMI</b><a href="{R}sobre/">Sobre a ILUMI</a><a href="{R}esg/">ESG</a><a href="{R}blog/">Blog</a><a href="{R}qualidade/">Qualidade ISO 9001</a><a href="{R}canal-de-etica/">Canal de ética</a><a href="{R}trabalhe-conosco/">Trabalhe conosco</a><a href="{R}materiais-pdv/">Materiais de PDV</a></div>
+<div><b>A ILUMI</b><a href="{R}sobre/">Sobre a ILUMI</a><a href="{R}esg/">ESG</a><a href="{R}blog/">Blog</a><a href="{R}qualidade/">Qualidade ISO 9001</a><a href="{R}politica-da-qualidade/">Política da qualidade</a><a href="{R}canal-de-etica/">Canal de ética</a><a href="{R}trabalhe-conosco/">Trabalhe conosco</a></div>
 <div><b>Atendimento</b><a href="{TEL_LINK}">{TEL}</a><a href="{R}contato/">Fale conosco</a><a href="{R}politica-de-privacidade/">Política de privacidade</a><a href="{R}politica-de-cookies/">Política de cookies</a><a href="{R}relatorio-de-transparencia/">Relatório de transparência</a><button type="button" class="lnk-rod" data-cookies-abrir>Gerenciar cookies</button></div>
 </div>
 <div class="rod-base"><span>ILUMI Indústria e Comércio Ltda. · CNPJ 04.081.167/0001-85 · Rua Fábio Franzo, 230 – Distrito Industrial Paulo Kinock – Leme/SP – CEP 13612-390</span><span>© {datetime.date.today().year} ILUMI</span></div>
@@ -240,11 +240,59 @@ def img_tag(p, w=500, eager=False):
     return (f'<img src="{E(thumb(p["img"], w))}" data-alt="{E(alt_url(p["img"]))}" alt="{E(p["nome"])} ILUMI Cód. {E(p["c"])}" '
             f'{"" if eager else LAZY}decoding="async" referrerpolicy="no-referrer" onerror="ie(this)">')
 
+# ======================= CULTURA E PRÊMIOS (Sobre) =======================
+# Textos oficiais do painel da sala de reunião (arquivo "parede sala de reunião adm") e do painel de prêmios ("sala de marketing-2").
+_SV = lambda d, w=1.75: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+CULT_ICN = {
+ 'alvo': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="m13.5 10.5 6-6M16.5 4.5h3v3"/>',
+ 'escudo': '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ 'balanca': '<path d="M12 4v16M7 20h10M5 7h14M12 4l0 3"/><path d="m5 7-3 6h6zM19 7l-3 6h6z"/>',
+ 'check': '<circle cx="12" cy="12" r="9"/><path d="m7.5 12.5 3 3 6-7"/>',
+ 'ciclo': '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>',
+ 'setas': '<path d="M12 21V3M8 7l4-4 4 4"/><path d="M12 14H5M8 11l-3 3 3 3"/><path d="M12 12h7M16 9l3 3-3 3"/>',
+ 'inovacao': '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M12 8v4M10 10h4"/>',
+ 'governanca': '<circle cx="9" cy="10" r="3"/><path d="M9 4v1.5M9 14.5V16M3 10h1.5M13.5 10H15M4.8 5.8l1 1M12.2 13.2l1 1M4.8 14.2l1-1M12.2 6.8l1-1"/><path d="m3 20 5-4 3 2 7-6M15 12h3v3"/>',
+ 'cliente': '<circle cx="8" cy="8" r="3"/><path d="M3 18c0-2.8 2.2-5 5-5s5 2.2 5 5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><path d="M17.5 5.5v3M16 7h3"/><path d="M15 14h6v6h-6z"/>',
+ 'eficiencia': '<rect x="3" y="4" width="6" height="8" rx="1"/><rect x="15" y="4" width="6" height="8" rx="1"/><path d="M5 7h2M5 9h2M17 7h2M17 9h2"/><path d="M5 20h14M7 20v-4M12 20v-4M17 20v-4M5 16h14l-7-3z"/>',
+}
+def secao_cultura(R):
+    comp = [('alvo', 'Foco no Cliente', 'Atender bem quem depende do nosso trabalho, dentro e fora.'),
+            ('escudo', 'Segurança', 'Cuidar de si, dos colegas e do ambiente. Vem primeiro!'),
+            ('balanca', 'Ética nas Relações', 'Agir com integridade, respeito e transparência.'),
+            ('check', 'Comprometimento', 'Assumir o trabalho como seu e entregar com qualidade.'),
+            ('ciclo', 'Melhoria Contínua', 'Buscar sempre uma forma melhor de fazer, usando bem os recursos.'),
+            ('setas', 'Adaptabilidade', 'Ajustar-se às mudanças e ainda entregar no prazo.')]
+    pil = [('inovacao', 'Inovação'), ('governanca', 'Governança'), ('cliente', 'Cultura centrada no cliente'), ('eficiencia', 'Eficiência operacional')]
+    return f'''<section class="cult" id="cultura"><div class="wrap cult-w">
+<div class="cult-e">
+<div class="cult-b cult-esc rv"><b>Nosso propósito</b><p>Estar presente na sua casa com produtos e soluções elétricas que facilitam a sua vida.</p></div>
+<div class="cult-b cult-cl rv"><b>Nossa estratégia</b><p>Ser referência em inovação de produtos e soluções elétricas com excelência no atendimento ao cliente, fortalecendo nossa posição no mercado. Trabalhamos para melhorar a vida das pessoas.</p></div>
+<div class="cult-pil rv">{''.join(f'<div><b>{t}</b>{_SV(CULT_ICN[k], 1.5)}</div>' for k, t in pil)}</div>
+<div class="cult-b cult-cl rv"><b class="cult-base">Nossa base</b><p>Uma cultura orientada para a eficiência com pessoas engajadas, focadas em resultado e comprometidas com a evolução contínua.</p></div>
+</div>
+<div class="cult-d"><h2 class="rv">As <b>competências</b> que nos <b>movem</b></h2>
+<div class="comp-g">{''.join(f'<div class="cmp-i rv"><span>{_SV(CULT_ICN[k], 2)}</span><div><b>{t}</b><p>{x}</p></div></div>' for k, t, x in comp)}</div>
+<p class="cult-lema rv"><b>Uma cultura que se vê, se vive e se multiplica.</b><span>Cada atitude <b>conta</b> | Cada escolha <b>transforma</b> | Cada um <b>faz a diferença!</b></span></p></div>
+</div></section>'''
+
+PREMIOS_NOVOS = [('top-of-mind', 'Top of Mind · Revenda Construção', ['1º lugar em extensão elétrica / filtro de linha', '1º lugar em adaptadores de tomadas', '2º lugar em tomadas, plugues e interruptores']),
+                 ('melhor-produto', 'Melhor Produto do Ano (29º)', ['1º lugar: CJ tomada 2P+T 10A 250V~ Stylus', '1º lugar: filtro de linha 1,0 m 5 tomadas 250V', '3º lugar: pino 3 saídas tipo T 3 saídas 10A 250V']),
+                 ('matcon', 'Prêmio Marketing Strategy Matcon', ['Categoria: estratégia de marketing, vendas e inovação de produtos e serviços']),
+                 ('anamaco', 'Anamaco', ['3º lugar em pulverização']),
+                 ('abreme', 'ABREME', ['Bronze no segmento dispositivos elétricos residenciais'])]
+def secao_premios_novos(R):
+    itens = ''.join(f'<li class="prm rv"><span class="prm-img"><img src="{R}assets/premios/{k}.jpg" alt="{E(t)}" loading="lazy" decoding="async"></span><b>{E(t)}</b>{"".join(f"<small>{E(x)}</small>" for x in xs)}</li>' for k, t, xs in PREMIOS_NOVOS)
+    return (f'<section class="prms" id="premios"><div class="wrap"><h2 class="rv">Desde 2013 entre os melhores!</h2><ul class="prm-g">{itens}</ul>'
+            f'<p class="prm-mais"><a href="{R}blog/#premios">Outros prêmios e reconhecimentos no blog {ico2("seta", 16)}</a></p></div></section>')
+
 # ======================= HOME =======================
 def home():
     R = './'
     slides = [l for l in LINHAS if l in FOTO_LINHA]
-    sl = ''.join(f'<figure class="hs{" on" if i == 0 else ""}" data-i="{i}"><img src="{R}{FOTO_LINHA[l]}" alt="Linha {E(l)} ILUMI aplicada na parede" {"fetchpriority=high" if i == 0 else LAZY}decoding="async"></figure>' for i, l in enumerate(slides))
+    # no celular a foto troca pelo recorte vertical centrado na peça (a peça não fica atrás do texto)
+    pic = lambda l, extra: (f'<picture>' + (f'<source media="(max-width:700px)" srcset="{R}{FOTO_PAINEL[l]}">' if l in FOTO_PAINEL else '') +
+                            f'<img src="{R}{FOTO_LINHA[l]}" srcset="{R}{FOTO_LINHA[l][:-4]}-1440.jpg 1440w, {R}{FOTO_LINHA[l]} 2880w" sizes="100vw" alt="Linha {E(l)} ILUMI aplicada na parede" {extra}decoding="async"></picture>')
+    sl = ''.join(f'<figure class="hs{" on" if i == 0 else ""}" data-i="{i}">{pic(l, "fetchpriority=high " if i == 0 else LAZY)}</figure>' for i, l in enumerate(slides))
     leg = ''.join(f'<a class="hs-leg{" on" if i == 0 else ""}" data-i="{i}" href="{R}{LIN_URL[l]}">Linha {E(l)} {ico2("seta", 16)}</a>' for i, l in enumerate(slides))
     dots = ''.join(f'<button type="button" class="hs-dot" data-ir="{i}" aria-label="Mostrar linha {E(l)}"{" aria-current=true" if i == 0 else ""}></button>' for i, l in enumerate(slides))
     cats = ''
@@ -298,7 +346,7 @@ def home():
 
 <section class="sec sec-cinza"><div class="wrap">
 <div class="sec-cab rv"><div><p class="olho">Ferramentas</p><h2>Tudo para especificar e comprar</h2></div></div>
-<div class="tiles">
+<div class="tiles tiles-3">
 <a class="tile rv" href="{R}representantes/"><span class="tile-ic">{ico2('mapa', 24)}</span><b>Encontre um representante</b><small>{nreps} representantes em {nufs} estados</small></a>
 <a class="tile rv" href="{R}{DOC_URL}"><span class="tile-ic">{ico2('doc', 24)}</span><b>Central de documentos</b><small>Catálogo, certificados INMETRO e ISO 9001</small></a>
 <a class="tile rv" href="{R}{CALC_TOM_URL}"><span class="tile-ic">{ico2('calc', 24)}</span><b>Calculadora de tomadas</b><small>Quantidade mínima por cômodo</small></a>
@@ -354,7 +402,7 @@ def produtos_index():
                  f'<small>{len(grupos_de(por_cat(c)))} modelos</small></span></a>')
     body = (topo(R, [('Início', ''), ('Produtos', 'produtos/')], 'Catálogo', 'Produtos ILUMI',
                  f'{len(GRUPOS)} modelos e {TOT} códigos de material elétrico, com ficha técnica, código de barras e certificado INMETRO quando aplicável.')
-            + abas_cat(R, '') + f'<div class="wrap"><div class="ccards ccards-p">{cats}</div>{catalogo(R, "todos", PRODS, "Todos os produtos")}'
+            + abas_cat(R, '') + f'<div class="wrap"><div class="ccards ccards-p ccards-4">{cats}</div>{catalogo(R, "todos", PRODS, "Todos os produtos")}'
             + '<div class="intro-seo"><h2>Material elétrico direto do fabricante</h2><p>A ILUMI fabrica em Leme/SP tomadas e interruptores de embutir e de sobrepor, plugues e adaptadores no padrão brasileiro (NBR 14136), extensões elétricas, filtros de linha, soquetes, canaletas, quadros e caixas de passagem. Cada produto tem página própria com código ILUMI, EAN, NCM, medidas da embalagem e, quando aplicável, o certificado INMETRO.</p></div></div>')
     add(page('produtos/', f'Produtos ILUMI | {TOT} itens de material elétrico com ficha técnica',
              f'Catálogo ILUMI com {TOT} produtos: tomadas, interruptores, extensões, filtros de linha, plugues, adaptadores, soquetes, canaletas e quadros. Filtre por linha, corrente e tensão.',
@@ -410,7 +458,8 @@ def linha(l):
     i = LT.index(l); ant, prox = LT[i - 1], LT[(i + 1) % len(LT)]
     cor = COR.get(l, '#25AE13')
     if l in FOTO_LINHA:
-        heroi = f'<div class="lh-foto"><img src="{R}{FOTO_LINHA[l]}" alt="Linha {E(l)} ILUMI aplicada na parede" fetchpriority="high" decoding="async"></div>'
+        heroi = (f'<div class="lh-foto"><picture>' + (f'<source media="(max-width:700px)" srcset="{R}{FOTO_PAINEL[l]}">' if l in FOTO_PAINEL else '') +
+                 f'<img src="{R}{FOTO_LINHA[l]}" srcset="{R}{FOTO_LINHA[l][:-4]}-1440.jpg 1440w, {R}{FOTO_LINHA[l]} 2880w" sizes="100vw" alt="Linha {E(l)} ILUMI aplicada na parede" fetchpriority="high" decoding="async"></picture></div>')
     else:
         heroi = f'<div class="lh-foto lh-prod"><span>{img_tag(hp, 900, eager=True)}</span></div>'
     sw = ''.join(f'<span class="sw"><i style="background:{HEX.get(c, "#ccc")}"></i>{E(c)}</span>' for c in cores)
@@ -423,9 +472,9 @@ def linha(l):
         pk = [p for p in ps if p['k'] == k]
         fp = foto_de(pk)
         comp += f'<a class="comp rv" href="#catalogo" data-filtro="k={E(k)}"><span class="comp-img">{img_tag(fp, 400)}</span><b>{E(k)}</b><small>{len(grupos_de(pk))} modelos</small></a>'
-    palco = (f'<section class="sec"><div class="wrap s3d"><div class="s3d-t"><p class="olho">Em 3D</p><h2>Gire e aproxime a linha {E(l)}.</h2><p>Use o mouse ou o dedo para conferir o acabamento de perto.</p></div>'
+    palco = (f'<div class="c3d-palco rv"><p class="c3d-dica">{ico("cubo")}Em 3D: gire e aproxime a linha {E(l)}</p>'
              f'<div class="palco" id="palco" data-3d="{E(u3.split('|')[0].split('=')[-1] if u3 else '')}">' + (('<div class="palco-cores" role="group" aria-label="Cor do modelo 3D">' + ''.join(f'<button type="button" data-3d="{E(c.split("=")[1])}" aria-pressed="{str(i == 0).lower()}"><i style="background:{HEX.get(c.split("=")[0], "#ccc")}"></i>{E(c.split("=")[0])}</button>' for i, c in enumerate(u3.split('|'))) + '</div>') if u3 and '|' in u3 else '') + f'<button class="palco-capa" type="button" aria-label="Abrir modelo 3D">{img_tag(hp, 900) if hp else ""}</button>'
-             f'<span class="palco-dica" aria-hidden="true">{ico("gira")}Arraste para girar</span></div></div></section>') if u3 else ''
+             f'<span class="palco-dica" aria-hidden="true">{ico("gira")}Arraste para girar</span></div></div>') if u3 else ''
     body = f'''<section class="lh" style="--lc:{cor}">{heroi}<div class="lh-veu"></div>
 <div class="wrap lh-c">{migalha(trilha_l, R)}
 <p class="olho">Linha</p><h1 class="lh-nome">{E(l)}</h1><p class="lead">{E(txt)}. {len(gs)} modelos{(" em " + (", ".join(cores[:-1]) + " e " + cores[-1] if len(cores) > 1 else cores[0])).lower() if cores else ""}.</p>
@@ -433,10 +482,9 @@ def linha(l):
 {"" if l not in LINHAS_TI else f"""<nav class="lin-nav" aria-label="Outras linhas"><div class="wrap lin-nav-w"><a class="ln-ant" href="{R}{LIN_URL[ant]}">{ico2('prev', 18)}<span><small>Anterior</small>Linha {E(ant)}</span></a>
 <div class="ln-todas">{"".join(f'<a href="{R}{LIN_URL[x]}"{ATUAL if x == l else ""}>{E(x)}</a>' for x in LT)}</div>
 <a class="ln-prox" href="{R}{LIN_URL[prox]}"><span><small>Próxima</small>Linha {E(prox)}</span>{ico2('next', 18)}</a></div></nav>"""}
-<section class="sec"><div class="wrap">
+<section class="sec sec-c3d"><div class="wrap{' c3d' if palco else ''}"><div class="c3d-comp">
 <div class="sec-cab rv"><div><p class="olho">Composição</p><h2>O que compõe a linha {E(l)}</h2></div>{f'<div class="sws">{sw}</div>' if sw else ''}</div>
-<div class="comps">{comp}</div></div></section>
-{palco}
+<div class="comps">{comp}</div></div>{palco}</div></section>
 <div class="wrap">{catalogo(R, "lin:" + l, ps, "Linha " + l)}
 <div class="intro-seo"><h2>Linha {E(l)} ILUMI</h2><p>A linha {E(l)} reúne {len(ps)} itens ILUMI. Cada peça tem página com código, EAN, medidas e certificado quando aplicável.</p></div></div>'''
     ld = [crumbs(trilha_l),
@@ -513,7 +561,7 @@ def produto(p):
 <p class="pp-resumo">{E(primeira)}</p>
 {f'<ul class="pp-chips">{chips}</ul>' if chips else ''}
 {cores}
-<div class="pp-acoes"><a class="btn btn-pri" href="{R}representantes/">Onde comprar</a><a class="btn btn-sec" data-wa="Olá! Quero um orçamento do produto ILUMI Cód. {E(p['c'])} – {E(nm)}" href="{R}contato/">Pedir orçamento</a></div>
+<div class="pp-acoes"><a class="btn btn-pri" href="{R}representantes/">Encontrar representante</a><a class="btn btn-sec" data-wa="Olá! Quero um orçamento do produto ILUMI Cód. {E(p['c'])} – {E(nm)}" href="{R}contato/">Pedir orçamento</a></div>
 <div class="pp-mini-acoes"><button type="button" class="lnk-btn" data-share data-share-txt="{E(share_txt)}">{ico2('share', 18)}Compartilhar</button><a class="lnk-btn" data-share-wa="{E(share_txt)}" href="https://wa.me/" target="_blank" rel="noopener">{ico('zap')}WhatsApp</a><button type="button" class="lnk-btn" data-cmp="{E(p['c'])}" aria-pressed="false">{ico2('cmp', 18)}<span>Comparar</span></button></div>
 </div></div></div></section>
 <nav class="pp-nav" aria-label="Seções do produto"><div class="wrap"><a href="#visao">Visão geral</a><a href="#specs">Especificações</a><a href="#docs">Documentos</a>{'<a href="#rel">Relacionados</a>' if relh else ''}</div></nav>
@@ -529,7 +577,7 @@ def produto(p):
 </div></section>
 <section class="sec pp-sec" id="docs"><div class="wrap"><div class="sec-cab"><div><p class="olho">Downloads</p><h2>Documentos</h2></div></div><div class="docs">{docs}</div></div></section>
 {f'<section class="sec pp-sec" id="rel" style="padding-top:0"><div class="wrap"><div class="sec-cab"><div><p class="olho">Veja também</p><h2>Produtos relacionados</h2></div><a class="lnk" href="{R}{CAT_URL[p["f"]]}">Ver categoria {ico2("seta", 16)}</a></div><div class="trilho-w"><div class="trilho">{relh}</div><div class="trilho-nav"><button type="button" class="ico-btn" data-trilho="-1" aria-label="Anteriores">{ico2("prev")}</button><button type="button" class="ico-btn" data-trilho="1" aria-label="Próximos">{ico2("next")}</button></div></div></div></section>' if relh else ''}
-<section class="faixa-verde"><div class="wrap faixa-w"><div><h2>Onde comprar este produto</h2><p>Encontre o representante ILUMI que atende a sua região.</p></div><div class="faixa-acoes"><a class="btn btn-esc" href="{R}representantes/">Encontrar representante</a></div></div></section>
+<section class="faixa-verde"><div class="wrap faixa-w"><div><h2>Encontre um representante ILUMI</h2><p>Encontre o representante ILUMI que atende a sua região.</p></div><div class="faixa-acoes"><a class="btn btn-esc" href="{R}representantes/">Encontrar representante</a></div></div></section>
 <dialog class="zoom" id="zoom" aria-label="Fotos do produto"><button type="button" class="ico-btn zoom-x" data-zoom-fechar aria-label="Fechar">{ico('x')}</button><div class="zoom-palco"><img alt="{E(nm)}" id="zoom-img"></div>{'<button type="button" class="ico-btn zoom-p" data-zoom-ir="-1" aria-label="Foto anterior">' + ico2('prev') + '</button><button type="button" class="ico-btn zoom-n" data-zoom-ir="1" aria-label="Próxima foto">' + ico2('next') + '</button>' if len(fotos) > 1 else ''}</dialog>
 <script type="application/json" id="fotos-pp">{json_seguro([thumb(u, 1600).replace('@@R@@', '') for u in fotos])}</script>'''
     prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": nm, "sku": p['c'], "mpn": p['c'],
@@ -543,15 +591,12 @@ def produto(p):
     if p['cert']: props.append({"@type": "PropertyValue", "name": "Certificação", "value": "INMETRO " + (p['cert'].get('num') or '')})
     if props: prod_ld['additionalProperty'] = props
     title = f'{nm} | Cód. {p["c"]} | ILUMI'
-    desc = meta_desc(f'{nm} ILUMI (Cód. {p["c"]}). ' + (primeira.rstrip('.') + '. ' if p['d'] else '') + ('Certificado INMETRO. ' if p['cert'] else '') + 'Ficha técnica, EAN e onde comprar.')
+    desc = meta_desc(f'{nm} ILUMI (Cód. {p["c"]}). ' + (primeira.rstrip('.') + '. ' if p['d'] else '') + ('Certificado INMETRO. ' if p['cert'] else '') + 'Ficha técnica, EAN e representante na sua região.')
     add(page(p['url'], title, desc, body, 'produtos', [prod_ld, crumbs(trilha)], og_img=thumb(fotos[0], 1200) if fotos else ''), '0.7')
 
 # ======================= INSTITUCIONAL =======================
 def sobre():
     R = '../'
-    val = [('Excelência nos produtos e processos', 'Buscamos o mais alto padrão de qualidade.'), ('Respeito pelo indivíduo e pelas diversidades', 'Valorizamos as diferenças.'),
-           ('Desenvolvimento de pessoas e clientes', 'Capacitação contínua de colaboradores, fornecedores e clientes.'), ('Gente servindo gente', 'Cultura de empresa de serviços dentro de uma indústria.'),
-           ('Crescimento sustentável', 'Preservação ambiental e desenvolvimento social.'), ('Paz e bem', 'Ambiente alegre e respeitoso.')]
     tl = ''
     for i, (ano, t, x, img) in enumerate(HISTORIA):
         x = x.format(tot=TOT)
@@ -568,12 +613,8 @@ def sobre():
 <div class="galeria">{''.join(f'<figure class="rv"><img src="{R}{f}" alt="Fábrica da ILUMI em Leme/SP vista do alto" loading="lazy" decoding="async"></figure>' for f in FOTOS_FABRICA)}</div></div></section>
 <section class="sec sec-cinza" id="historia"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Linha do tempo</p><h2>Nossa história</h2></div></div>
 <ol class="tl" id="tl" style="--n:{len(HISTORIA)}">{tl}</ol></div></section>
-<section class="sec"><div class="wrap"><div class="mvv">
-<div class="mvv-i rv"><p class="olho">Propósito</p><h3>Estar presente nas casas com produtos e soluções que facilitem a vida das pessoas.</h3></div>
-<div class="mvv-i rv"><p class="olho">Visão</p><h3>Ser referência no atendimento aos clientes e no desenvolvimento de produtos e soluções que facilitem a vida das pessoas.</h3></div>
-<div class="mvv-i rv"><p class="olho">Missão</p><h3>Estar presente em todos os lares brasileiros.</h3></div></div></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Cultura</p><h2>Nossos valores</h2></div></div><div class="vals">{''.join(f'<div class="val rv"><b>{a}</b><p>{b}</p></div>' for a, b in val)}</div></div></section>
-{secao_premios(R) if "secao_premios" in globals() else ""}
+{secao_cultura(R)}
+{secao_premios_novos(R)}
 <section class="faixa-verde"><div class="wrap faixa-w"><div><h2>Qualidade certificada ISO 9001</h2><p>Política da qualidade: satisfação dos clientes pela qualidade dos produtos, desenvolvimento de colaboradores e processos e compromisso com clientes, fornecedores e obrigações legais.</p></div><div class="faixa-acoes"><a class="btn btn-esc" href="{ISO_URL}" target="_blank" rel="noopener">Ver certificado ISO 9001</a></div></div></section>'''
     add(page('sobre/', 'Sobre a ILUMI | Fabricante de material elétrico desde 1998',
              'Conheça a ILUMI: fabricante 100% nacional de material elétrico, fundada em 1998 e com fábrica em Leme/SP desde 2003. História, propósito, valores e ISO 9001.',
@@ -671,8 +712,7 @@ def documentos():
 <section class="sec"><div class="wrap"><div class="sec-cab"><div><p class="olho">Geral</p><h2>Catálogos e materiais</h2></div></div>
 <div class="docs">{mats or ''}<a class="doc" href="{CATALOGO_PDF}" target="_blank" rel="noopener"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>Catálogo de produtos 2026 (versão web)</b><small>PDF compactado</small></span>{ico("baixar")}</a>
 <a class="doc" href="{ISO_URL}" target="_blank" rel="noopener"><span class="doc-ic">{ico("escudo")}</span><span><b>Certificado ISO 9001</b><small>Sistema de gestão da qualidade</small></span>{ico2("seta", 18)}</a>
-
-<a class="doc" href="{R}{PDV_URL}"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>Materiais de PDV</b><small>Para lojas e revendas</small></span>{ico2("seta", 18)}</a></div></div></section>
+</div></div></section>
 <section class="sec sec-cinza"><div class="wrap"><div class="sec-cab"><div><p class="olho">INMETRO</p><h2>Certificados por produto</h2></div>
 <div class="campo-busca">{ico('busca')}<label for="dc-q" class="sr">Buscar certificado por código ou nome</label><input id="dc-q" type="search" placeholder="Código, nome ou nº do certificado"></div></div>
 <div class="dcs" id="dcs">{linhas_c}</div><p class="cat-vazio" id="dc-vazio" hidden>Nenhum certificado encontrado.</p></div></section>'''
