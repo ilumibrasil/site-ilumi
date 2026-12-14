@@ -4,8 +4,7 @@
 # (nome oficial, descrição, características, aplicação, ficha e certificados) ou de páginas oficiais da ILUMI.
 
 DESTAQUES = ['2634', '12300', '34014', '1416', '26331', '14011', '26330', '34002']  # escolha editorial (vitrine da home)
-MAIS_VENDIDOS = ['12270', '1442', '17982', '34002', '1439', '14031', '1791', '1792', '14070']   # os mesmos da home do site antigo; o Comercial pode trocar
-LANCAMENTOS = ['169998', '1791', '34002', '1699980', '2633', '16815', '34017']   # os mesmos da home do site antigo (2 códigos antigos saíram do catálogo)
+LANCAMENTOS = []   # calculado no institucional.py: os últimos códigos adicionados ao Banco
 CALC_URL = 'ferramentas/'
 CALC_TOM_URL = 'ferramentas/tomadas-e-interruptores/'
 DOC_URL = 'documentos/'
@@ -253,7 +252,7 @@ def home():
         hp = foto_de(por_cat(c), lambda p: p['k'] == 'Conjunto')
         cats += (f'<a class="ccard rv" href="{R}{CAT_URL[c]}"><span class="ccard-img">{img_tag(hp, 500)}</span><span class="ccard-t"><b>{E(c)}</b>'
                  f'<small>{len(grupos_de(por_cat(c)))} modelos</small></span><span class="ccard-seta">{ico2("seta", 18)}</span></a>')
-    vitrines = [('Destaques', DESTAQUES), ('Mais vendidos', MAIS_VENDIDOS), ('Lançamentos', LANCAMENTOS)]
+    vitrines = [('Destaques', DESTAQUES), ('Lançamentos', LANCAMENTOS)]
     vitrines = [(t, [BYC[c] for c in cs if c in BYC]) for t, cs in vitrines if cs]
     tabs = ''.join(f'<button type="button" role="tab" id="vt-{i}" aria-controls="vp-{i}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{E(t)}</button>' for i, (t, _) in enumerate(vitrines))
     panes = ''.join(f'<div class="trilho"{" data-misturar" if i == 0 else ""} role="tabpanel" id="vp-{i}" aria-labelledby="vt-{i}"{"" if i == 0 else " hidden"}>{"".join(card(p, R).replace('<article class="card"', f'<article data-dl="{E(p["l"])}" class="card"', 1) for p in ps)}</div>' for i, (_, ps) in enumerate(vitrines))

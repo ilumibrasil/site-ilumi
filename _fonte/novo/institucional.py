@@ -369,3 +369,30 @@ def _destaques(n_por_linha=4):
         out.append(sel)
     return [c for grupo in zip(*[g + [None] * (n_por_linha - len(g)) for g in out]) for c in grupo if c]
 DESTAQUES = _destaques()
+
+# ======================= LANÇAMENTOS DA HOME =======================
+# Automático: os últimos códigos que entraram no Banco de Produtos. O gerador guarda em lancamentos.json
+# a data em que viu cada código pela primeira vez; código novo no Banco = lançamento na próxima geração.
+def _lancamentos(maximo=12, minimo=6):
+    arq = os.path.join(BASE, 'lancamentos.json')
+    try: vistos = json.load(open(arq, encoding='utf-8'))
+    except Exception: vistos = {}
+    hoje = __import__('datetime').date.today().isoformat()
+    novos = [p['c'] for p in PRODS if p['c'] not in vistos]
+    if novos and vistos:
+        for c in novos: vistos[c] = hoje
+        json.dump(dict(sorted(vistos.items())), open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    elif not vistos:   # primeira vez: só registra, sem lançamento
+        json.dump({p['c']: hoje for p in PRODS}, open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        return []
+    # pega as datas mais recentes até ter o mínimo de produtos (com foto e no site)
+    sel = []
+    for dt in sorted({vistos[p['c']] for p in PRODS if p['c'] in vistos}, reverse=True):
+        sel += [p for p in PRODS if vistos.get(p['c']) == dt and p['img']]
+        if len(sel) >= minimo: break
+    # alterna entre os tipos (ex.: abraçadeiras e conectores) para todos aparecerem
+    grupos = {}
+    for p in sel: grupos.setdefault(p['k'] or p['f'], []).append(p['c'])
+    out = [c for fila in __import__('itertools').zip_longest(*grupos.values()) for c in fila if c]
+    return out[:maximo]
+LANCAMENTOS = _lancamentos()

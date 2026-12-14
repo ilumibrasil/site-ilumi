@@ -23,7 +23,6 @@ LINHAS_FORA_TI = {'Flex', 'Pinos e Adaptadores', 'Caixas e Quadros', 'Canaletas'
 CORRIGE_FAMILIA = {'9801': 'Interruptores e Tomadas', '9802': 'Interruptores e Tomadas'}   # condulete da linha I9
 LINHA_POR_CAT = {'Extensões e Filtros': 'Flex', 'Plugues e Adaptadores': 'Pinos e Adaptadores', 'Quadros e Caixas': 'Caixas e Quadros',
                  'Canaletas e Conexões': 'Canaletas', 'Iluminação e Soquetes': 'Iluminação', 'Sensores e Relés': 'Eletrônica'}                  # linhas que não são de tomadas e interruptores (PPA = pinos e plugues)
-MAIS_VENDIDOS = ['2634', '12300', '34014', '1416', '26331', '14011', '26330', '34002']
 # Fotos ambientadas das linhas (URL). Sem foto = fundo verde com o produto.
 FOTO_LINHA = {'I9': 'assets/linhas/linha-i9.jpg', 'Slim': 'assets/linhas/linha-slim.jpg', 'Lev': 'assets/linhas/linha-lev.jpg',
               'Vivaz': 'assets/linhas/linha-vivaz.jpg', 'Stylus': 'assets/linhas/linha-stylus.jpg', 'Safira': 'assets/linhas/linha-safira.jpg',
