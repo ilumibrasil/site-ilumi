@@ -1003,6 +1003,12 @@ body.com-cmp .zap{bottom:96px}
   .hs-leg{min-height:40px;display:inline-flex;align-items:center}
   label.op{min-height:40px}
 }
+/* menu do celular: o desfoque do cabeçalho prende elementos "fixed" dentro dele (Safari/Chrome), e o menu ficava cortado */
+@media (max-width:1080px){
+  body.menu-aberto .hdr{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+  .nav{height:calc(100vh - var(--nav-top,108px));height:calc(100dvh - var(--nav-top,108px));bottom:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+}
+body.menu-aberto .zap{opacity:0;pointer-events:none}
 
 .xp-mod{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;background:rgba(40,40,44,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:4px;border-radius:999px}
 .xp-mod button{border:0;background:transparent;color:#d2d2d7;font:600 13.5px/1 inherit;font-family:inherit;padding:8px 14px;border-radius:999px;cursor:pointer}
