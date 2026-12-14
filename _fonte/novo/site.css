@@ -766,7 +766,7 @@ body.com-cmp .zap{bottom:96px}
 }
 
 /* ===== Verde ILUMI no lugar do preto ===== */
-:root{--vm:#12873F;--vm-h:#107A39;--vm-esc:#0E6E33}  /* verde da marca em superfícies (texto branco ≥ 4,5:1) */
+:root{--vm:#0B5A2A;--vm-h:#084A22;--vm-esc:#0B5A2A}  /* verde da marca em superfícies (texto branco ≥ 4,5:1) */
 .util{background:var(--vm-esc);color:rgba(255,255,255,.85)}
 .util nav a{color:rgba(255,255,255,.88)}
 .btn-esc{background:var(--vm);color:#fff}.btn-esc:hover{background:var(--vm-h)}
