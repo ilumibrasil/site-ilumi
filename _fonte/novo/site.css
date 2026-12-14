@@ -916,3 +916,6 @@ body.com-cmp .zap{bottom:96px}
 .dd-outras .olho{margin:0 6px 0 0}.dd-outras a{color:var(--ink2);text-decoration:none;font-weight:600}.dd-outras a:hover{color:var(--vm)}
 .paineis .painel .fundo{background-position:74% center}
 .paineis .painel[href$="sobrepor/"] .fundo{background-position:50% center}
+/* linha do tempo: fotos em moldura suave, selos e logos inteiros sobre fundo claro */
+.tl-p img.tl-foto{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:var(--r3);box-shadow:0 24px 48px -28px rgba(5,46,21,.45)}
+.tl-p img.tl-selo{aspect-ratio:4/3;width:100%;object-fit:contain;padding:clamp(18px,3vw,36px);border-radius:var(--r3);background:radial-gradient(120% 90% at 30% 20%,#fff 0%,#eef4f0 60%,#e3ece6 100%);filter:drop-shadow(0 18px 24px rgba(5,46,21,.18))}

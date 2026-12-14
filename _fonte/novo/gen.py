@@ -32,7 +32,7 @@ FRASE_LINHA = {'I9': 'Linhas retas, visual minimalista', 'Slim': 'Leveza em cada
                'Vivaz': 'Cantos suaves para todo ambiente', 'Stylus': 'Praticidade em monobloco', 'Safira': 'Clássica e versátil',
                'Sobrepor': 'Instale sem quebrar a parede'}
 FOTO_FABRICA = 'assets/fabrica/fabrica-ilumi-leme-fachada.jpg'   # foto aérea (drone) da fábrica em Leme/SP
-FOTOS_FABRICA = ['assets/fabrica/fabrica-ilumi-leme-panorama.jpg', 'assets/fabrica/fabrica-ilumi-leme-patio.jpg', 'assets/fabrica/fabrica-ilumi-leme-vista-aerea.jpg']
+FOTOS_FABRICA = ['assets/fabrica/fabrica-ilumi-leme-fachada.jpg', 'assets/fabrica/fabrica-ilumi-leme-patio.jpg', 'assets/fabrica/fabrica-ilumi-leme-vista-aerea.jpg']   # uma foto de cada ângulo
 IMG_RELATORIO = 'https://www.ilumi.com.br/wp-content/uploads/2024/03/imagem-scaled.jpg'  # gráfico do relatório de transparência e igualdade salarial
 CATALOGO_PDF = 'https://www.ilumi.com.br/wp-content/uploads/2026/09/CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf'
 LOGO = 'https://www.ilumi.com.br/wp-content/uploads/2023/04/logo-ilumi-branco.png'

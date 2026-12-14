@@ -3,8 +3,9 @@
 # Executado por gen.py depois de paginas.py (usa page(), topo(), E(), ico() etc.).
 import json as _json, html as _html
 ANT = _json.load(open(os.path.join(BASE, 'antigo.json'), encoding='utf-8'))
-POSTS = ANT['posts']
-TEMAS = ['Dicas', 'Notícias', 'Eventos', 'Prêmios', 'Decoração', 'E-books']
+POSTS = [p for p in ANT['posts'] if p['tema'] != 'E-books']
+POSTS_FORA = {p['antigo'] for p in ANT['posts'] if p['tema'] == 'E-books'}   # e-books antigos retirados: o endereço leva ao blog
+TEMAS = ['Dicas', 'Notícias', 'Eventos', 'Prêmios', 'Decoração']
 TEMA_DESC = {'Dicas': 'Instalação elétrica, produtos e escolhas certas', 'Notícias': 'Novidades da ILUMI', 'Eventos': 'Feiras, convenções e ações',
              'Prêmios': 'Reconhecimentos do mercado', 'Decoração': 'Ideias de iluminação e ambientes', 'E-books': 'Materiais para download'}
 MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
@@ -14,7 +15,6 @@ def data_br(d):
 
 # arquivos que antes ficavam no WordPress e agora vão junto com o site, no mesmo endereço
 ARQ_WP = {'wp-content/uploads/2026/09/CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf': 'CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf',
-          'wp-content/uploads/2023/03/ilumi_ebook_construtoras.pdf.pdf': 'ilumi_ebook_construtoras.pdf.pdf',
           'wp-content/uploads/pdf/ISOTUV.091794200.4239.23MainPT.pdf': 'certificado-iso-9001-ilumi.pdf'}
 CATALOGO_PDF = BASE_URL + 'wp-content/uploads/2026/09/CATALOGO-DE-PRODUTOS-2026-2_compressed-1-1.pdf'
 EBOOK_URL = BASE_URL + 'wp-content/uploads/2023/03/ilumi_ebook_construtoras.pdf.pdf'
@@ -104,6 +104,7 @@ def rota_nova(u):
     if partes[0] == 'representantes': return 'representantes/'
     if partes[0] in ('category', 'tag'): return 'blog/'
     if len(partes) == 1 and partes[0] in POST_ANT: return POST_ANT[partes[0]]
+    if len(partes) == 1 and partes[0] in POSTS_FORA: return 'blog/'
     if len(partes) == 1 and partes[0] in ANOS: return 'sobre/#historia'
     return None
 
@@ -120,8 +121,8 @@ def blog():
 <section class="sec sec-cinza"><div class="wrap"><div class="sec-cab"><div><p class="olho">Ferramentas</p><h2>Mais conteúdos</h2></div></div><div class="tiles">
 <a class="tile" href="{R}{CALC_URL}"><span class="tile-ic">{ico2('calc', 24)}</span><b>Calculadora de amperagem</b><small>Tomada de 10 A ou de 20 A?</small></a>
 <a class="tile" href="{R}{CALC_TOM_URL}"><span class="tile-ic">{ico2('calc', 24)}</span><b>Calculadora de tomadas e interruptores</b><small>Quantidade mínima por cômodo</small></a>
-<a class="tile" href="{R}{DOC_URL}"><span class="tile-ic">{ico2('doc', 24)}</span><b>Central de documentos</b><small>Catálogo, certificados e e-book</small></a></div></div></section>
-<section class="sec"><div class="wrap duo">{news_form()}<a class="esg-card" href="{EBOOK_URL}" target="_blank" rel="noopener"><p class="olho">E-book</p><h3>Guia ILUMI para construtoras</h3><p>Material em PDF para quem especifica e compra em obra.</p><span class="lnk">Baixar PDF {ico2("seta", 16)}</span></a></div></section>'''
+<a class="tile" href="{R}{DOC_URL}"><span class="tile-ic">{ico2('doc', 24)}</span><b>Central de documentos</b><small>Catálogo, certificados e manuais</small></a></div></div></section>
+<section class="sec"><div class="wrap">{news_form()}</div></section>'''
     add(page('blog/', 'Blog ILUMI | Dicas de instalação elétrica, novidades e eventos', 'Dicas de instalação elétrica, tomadas, extensões, filtros de linha e iluminação, além de novidades, eventos e prêmios da ILUMI.',
              body, 'blog', [crumbs([('Início', ''), ('Blog', 'blog/')])]), '0.6')
     for i, p in enumerate(POSTS): post(p)
