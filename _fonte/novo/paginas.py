@@ -16,13 +16,22 @@ EBOOK_URL = 'https://www.ilumi.com.br/wp-content/uploads/2023/03/ilumi_ebook_con
 TRABALHE = 'https://www.ilumi.com.br/trabalhe-conosco/'
 # Marcos com fonte oficial (página Quem somos e posts do blog da ILUMI)
 HISTORIA = [
-    ('1998', 'O começo numa garagem', 'A ILUMI nasce em uma garagem no bairro Morro Doce, em São Paulo.', None),
-    ('2003', 'Fábrica em Leme/SP', 'A operação muda para Leme, no interior paulista, onde a fábrica está até hoje.', 'assets/fabrica/fabrica-ilumi-leme-panorama.jpg'),
-    ('2023', '25 anos', 'A ILUMI completa 25 anos como empresa 100% nacional de material elétrico.', None),
-    ('2024', '2º Encontro de Clientes', 'Clientes de todo o país reunidos no 2º Encontro de Clientes ILUMI.', 'https://www.ilumi.com.br/wp-content/uploads/2024/01/Capa-blog-2o-encontro-de-clientes-.jpg'),
+    ('1998', 'O começo numa garagem', 'Carlos, Paulo e Marcelo, com o apoio do pai, Sr. Antonio Bezerra, começam a ILUMI na garagem da casa de Paulo e Jane, no Morro Doce, em São Paulo.', 'assets/historia/1998.jpg'),
+    ('2003', 'Chegada a Leme/SP', 'A ILUMI chega à cidade de Leme, no interior paulista, com 100 colaboradores.', 'assets/historia/2003.jpg'),
+    ('2007', 'Sede própria', 'Mudança para o Distrito Industrial de Leme, em sede própria.', 'assets/fabrica/fabrica-ilumi-leme-panorama.jpg'),
+    ('2013', 'Recorde de produção', 'A produção salta de 2 milhões de peças, em 2008, para 7 milhões.', 'assets/historia/2013.jpg'),
+    ('2014', 'ILUMI na Copa', 'Mais de 150 clientes assistem aos jogos da Copa nos estádios com a ILUMI.', 'assets/historia/2014.jpg'),
+    ('2015', 'Parceria com Renata Fan', 'A apresentadora Renata Fan passa a ser parceira da marca.', 'assets/historia/2015.jpg'),
+    ('2016', 'Sistema monobloco', 'Desenvolvimento do sistema monobloco, a instalação mais rápida do mercado de materiais elétricos.', 'assets/historia/2016.jpg'),
+    ('2019', 'UniLUMI', 'Nasce a UniLUMI, para o conhecimento e o desenvolvimento de colaboradores e clientes.', 'assets/historia/2019.jpg'),
+    ('2021', 'Patente do monobloco', 'O sistema monobloco recebe a patente.', 'assets/historia/2021.jpg'),
+    ('2022', 'Great Place to Work', 'A ILUMI é certificada pelo GPTW como uma ótima empresa para trabalhar.', 'assets/historia/2022.jpg'),
+    ('2023', 'ISO 9001', 'Desde dezembro de 2023, a qualidade dos processos da ILUMI é atestada pela certificação ISO 9001:2015. No mesmo ano a empresa completa 25 anos.', 'assets/historia/2023.jpg'),
+    ('2024', 'Linha I9', 'Lançamento da linha I9, com o sistema monobloco. No mesmo ano, o 2º Encontro de Clientes reúne clientes de todo o país.', 'assets/historia/2024.jpg'),
     ('2025', 'Patrocínio ao tênis', 'A ILUMI é patrocinadora oficial do torneio ITF W35 2025.', 'https://www.ilumi.com.br/wp-content/uploads/2025/04/1.png'),
     ('2026', 'Catálogo 2026', 'O catálogo reúne {tot} produtos ativos, com ficha técnica e certificação INMETRO quando aplicável.', None),
 ]
+
 
 def dl_url(u):
     i = drive_id(u)
@@ -545,7 +554,7 @@ def sobre():
     for i, (ano, t, x, img) in enumerate(HISTORIA):
         x = x.format(tot=TOT)
         tl += (f'<li class="tl-i{" on" if i == 0 else ""}" data-i="{i}"><button type="button" class="tl-ano" aria-expanded="{str(i == 0).lower()}" aria-controls="tl-p{i}">{ano}</button>'
-               f'<div class="tl-p" id="tl-p{i}"><h3>{E(t)}</h3><p>{E(x)}</p>{f"<img src={chr(34)}{E(img if img.startswith(chr(104)) else R + img)}{chr(34)} alt={chr(34)}{E(t)}{chr(34)} loading=lazy decoding=async>" if img else ""}</div></li>')
+               f'<div class="tl-p" id="tl-p{i}"><h3>{E(t)}</h3><p>{E(x)}</p>{f"<img src={chr(34)}{E(img if img.startswith(chr(104)) else R + img)}{chr(34)} alt={chr(34)}{E(t)}{chr(34)}{(chr(32)+"class=circ") if "historia/" in img else ""} loading=lazy decoding=async>" if img else ""}</div></li>')
     nreps = len(REPS_OK); nufs = len({r["u"] for r in REPS_OK}); ncert = sum(1 for p in PRODS if p['cert'])
     body = f'''{topo(R, [('Início', ''), ('Sobre a ILUMI', 'sobre/')], 'Sobre a ILUMI', 'De uma garagem em São Paulo para casas de todo o Brasil.', 'Somos uma empresa 100% nacional, focada em inovação, qualidade e soluções em material elétrico.')}
 <section class="sec"><div class="wrap inst">
@@ -556,7 +565,7 @@ def sobre():
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Fábrica</p><h2>Nossa fábrica em Leme/SP</h2></div></div>
 <div class="galeria">{''.join(f'<figure class="rv"><img src="{R}{f}" alt="Fábrica da ILUMI em Leme/SP vista do alto" loading="lazy" decoding="async"></figure>' for f in FOTOS_FABRICA)}</div></div></section>
 <section class="sec sec-cinza"><div class="wrap"><div class="sec-cab rv"><div><p class="olho">Linha do tempo</p><h2>Nossa história</h2></div></div>
-<ol class="tl" id="tl">{tl}</ol></div></section>
+<ol class="tl" id="tl" style="--n:{len(HISTORIA)}">{tl}</ol></div></section>
 <section class="sec"><div class="wrap"><div class="mvv">
 <div class="mvv-i rv"><p class="olho">Propósito</p><h3>Estar presente nas casas com produtos e soluções que facilitem a vida das pessoas.</h3></div>
 <div class="mvv-i rv"><p class="olho">Visão</p><h3>Ser referência no atendimento aos clientes e no desenvolvimento de produtos e soluções que facilitem a vida das pessoas.</h3></div>

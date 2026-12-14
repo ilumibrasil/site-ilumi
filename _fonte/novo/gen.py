@@ -319,6 +319,7 @@ os.makedirs(OUT + '/assets')
 for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png', 'selo-inmetro.png', 'favicon.png'): shutil.copy(os.path.join(BASE, 'assets', f), OUT + '/assets/' + f)
 shutil.copytree(os.path.join(BASE, 'assets', 'linhas'), OUT + '/assets/linhas')
 shutil.copytree(os.path.join(BASE, 'assets', 'fabrica'), OUT + '/assets/fabrica')
+shutil.copytree(os.path.join(BASE, 'assets', 'historia'), OUT + '/assets/historia')
 shutil.copytree(os.path.join(BASE, 'assets', 'fotos'), OUT + '/assets/fotos')
 shutil.copytree(os.path.join(BASE, 'assets', '3d'), OUT + '/assets/3d')
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */

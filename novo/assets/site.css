@@ -801,6 +801,12 @@ body.com-cmp .zap{bottom:96px}
 @media (max-width:800px){.galeria{grid-template-columns:1fr}}
 .inst-doc{background:#fff;border:1px solid var(--line)}.inst-doc img{object-fit:contain}
 
+/* linha do tempo longa (14 marcos) */
+@media (min-width:801px){.tl{grid-template-columns:repeat(var(--n,6),minmax(0,1fr));column-gap:4px}.tl-ano{font-size:clamp(15px,1.45vw,22px);letter-spacing:-.02em}}
+.tl-p img.circ{aspect-ratio:1;width:min(100%,340px);justify-self:center;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--vm),0 24px 48px -24px rgba(5,46,21,.45)}
+@media (min-width:801px){.tl-p:has(img){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;column-gap:56px}
+.tl-p:has(img) img{grid-column:1;grid-row:1/3;align-self:center}.tl-p:has(img) h3{grid-column:2;align-self:end;margin:0}.tl-p:has(img) p{grid-column:2;align-self:start}}
+
 /* ===== Escolha a linha + sistema monobloco ===== */
 .xp-linhas{padding:8px 0 0}
 .xp-mono .olho{margin-bottom:8px}
