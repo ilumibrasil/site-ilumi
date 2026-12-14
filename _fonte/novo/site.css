@@ -764,3 +764,17 @@ body.com-cmp .zap{bottom:96px}
   .js .rv{opacity:1;transform:none}
   a{text-decoration:none}
 }
+
+/* ===== Verde ILUMI no lugar do preto ===== */
+:root{--vm:#12873F;--vm-h:#107A39;--vm-esc:#0E6E33}  /* verde da marca em superfícies (texto branco ≥ 4,5:1) */
+.util{background:var(--vm-esc);color:rgba(255,255,255,.85)}
+.util nav a{color:rgba(255,255,255,.88)}
+.btn-esc{background:var(--vm);color:#fff}.btn-esc:hover{background:var(--vm-h)}
+.aba[aria-current],.ln-todas a[aria-current],.palco-linhas button[aria-pressed="true"]{background:var(--vm);border-color:var(--vm);color:#fff}
+.esg-card,.mvv-i:nth-child(1),.bloco-esc{background:var(--vm)}
+.esg-card .olho,.mvv-i:nth-child(1) .olho{color:#D6F5CF}
+.rod{background:var(--vm-esc);color:rgba(255,255,255,.88)}
+.rod-top>div:not(.rod-marca) a{color:rgba(255,255,255,.88)}
+.rod-base{border-top-color:rgba(255,255,255,.2)}
+.uf.sel{fill:#0B3D1C!important}
+.mapa-tip,.toast,.pular,.cmp-it button{background:var(--vm)}
