@@ -321,12 +321,16 @@ PROJETOS = [('Escola de Atletismo & Parkour', 'Lei de Incentivo PIE · Leme/SP',
 
 
 exec(open(os.path.join(BASE, 'explorar.py'), encoding='utf-8').read())
+# dados da ficha técnica em PDF (mesmo formato do Banco de Produtos)
+FICHA_IMG = {r['c']: r['url'].strip() for r in d['imagens'] if str(r.get('url', '')).startswith('http')}
+FICHA_CERT = {r['c']: r for r in d['certificados']}
+FICHA_BASE = {'tema': {'destaque': (d.get('tema') or {}).get('destaque', '#149546')}, 'linhas': d.get('linhas') or {}}
 exec(open(os.path.join(BASE, 'paginas.py'), encoding='utf-8').read())
 exec(open(os.path.join(BASE, 'institucional.py'), encoding='utf-8').read())
 # ======================= GERAR =======================
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets')
-for f in ('site.css', 'site.js', 'logo-ilumi.png', 'logo-ilumi-branco.png', 'selo-inmetro.png', 'favicon.png'): shutil.copy(os.path.join(BASE, 'assets', f), OUT + '/assets/' + f)
+for f in ('site.css', 'site.js', 'ficha.js', 'logo-ilumi.png', 'logo-ilumi-branco.png', 'selo-inmetro.png', 'favicon.png'): shutil.copy(os.path.join(BASE, 'assets', f), OUT + '/assets/' + f)
 shutil.copytree(os.path.join(BASE, 'assets', 'linhas'), OUT + '/assets/linhas')
 shutil.copytree(os.path.join(BASE, 'assets', 'fabrica'), OUT + '/assets/fabrica')
 shutil.copytree(os.path.join(BASE, 'assets', 'historia'), OUT + '/assets/historia')
@@ -335,6 +339,7 @@ shutil.copytree(os.path.join(BASE, 'assets', 'blog'), OUT + '/assets/blog')
 for _wp, _f in ARQ_WP.items():   # PDFs do WordPress no mesmo endereço de antes, para os links antigos continuarem funcionando
     os.makedirs(os.path.dirname(os.path.join(OUT, _wp)), exist_ok=True); shutil.copy(os.path.join(BASE, 'assets', 'arquivos', _f), os.path.join(OUT, _wp))
 shutil.copytree(os.path.join(BASE, 'assets', '3d'), OUT + '/assets/3d')
+shutil.copytree(os.path.join(BASE, 'assets', 'vendor'), OUT + '/assets/vendor')
 open(OUT + '/assets/config.js', 'w', encoding='utf-8').write('''/* Configurações que podem ser trocadas sem gerar o site de novo */
 window.ILUMI_CONFIG = {
   WHATSAPP: "",          /* número com DDI e DDD, só dígitos. Ex.: "5519999999999". Vazio = botões levam para Contato */
@@ -347,7 +352,7 @@ window.ILUMI_CONFIG = {
   TEL: "@TEL@",
   TEL_LINK: "@TEL_LINK@"
 };
-'''.replace('@TEL_LINK@', TEL_LINK).replace('@TEL@', TEL))
+'''.replace('@TEL_LINK@', TEL_LINK).replace('@TEL@', TEL) + 'window.ILUMI_FICHA_BASE = ' + json.dumps(FICHA_BASE, ensure_ascii=False) + ';\n')
 home(); produtos_index(); linhas_index(); representantes(); sobre(); esg(); blog(); contato(); ferramentas(); calc_tomadas(); documentos(); comparar(); institucionais()
 for c in CATS: categoria(c)
 for l in LINHAS: linha(l)

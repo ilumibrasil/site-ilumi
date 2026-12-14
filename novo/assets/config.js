@@ -10,3 +10,4 @@ window.ILUMI_CONFIG = {
   TEL: "(19) 3572-2299",
   TEL_LINK: "tel:+551935722299"
 };
+window.ILUMI_FICHA_BASE = {"tema": {"destaque": "#25AE13"}, "linhas": {"I9": "#149546", "Lev": "#E0601F", "PPA": "#C98F00", "Safira": "#0E9AA0", "Slim": "#6E4BC8", "Sobrepor": "#5B6B7C", "Stylus": "#2F6BD6", "Vivaz": "#D6457A", "Vivaz Preta": "#23262B"}};

@@ -487,7 +487,10 @@ def produto(p):
         info = ' · '.join(x for x in [f'Nº {c["num"]}' if c.get('num') else '', c.get('norma', ''), f'válido até {c["val"]}' if c.get('val') else ''] if x)
         docs += f'<a class="doc" href="{E(dl_url(c["url"]))}" rel="nofollow"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>Certificado INMETRO</b><small>{E(info) or "PDF"}</small></span>{ico("baixar")}</a>'
     if fotos: docs += f'<a class="doc" id="dl-foto" href="{E(dl_url(fotos[0]))}" rel="nofollow"><span class="doc-ic">{ico("baixar")}</span><span><b>Imagem do produto</b><small>Arquivo original em alta resolução</small></span>{ico("baixar")}</a>'
-    docs += f'<button type="button" class="doc" data-imprimir><span class="doc-ic">{ico2("print", 22)}</span><span><b>Ficha técnica</b><small>Imprimir ou salvar em PDF</small></span>{ico2("seta", 18)}</button>'
+    _raw = d['produtos'][p['idx']]
+    _fr = {'p': {k: _raw.get(k) for k in ('c', 'n', 'linha', 'familia', 'categoria', 'desc', 'carac', 'aplic', 'sp', 'ncm')},
+           'i': FICHA_IMG.get(p['c']), 'mais': (d.get('imgMais') or {}).get(p['c']) or [], 'ce': FICHA_CERT.get(p['c'])}
+    docs += f'<button type="button" class="doc" data-ficha><span class="doc-ic">{ico2("doc", 22)}</span><span><b>Ficha técnica</b><small>Baixar PDF</small></span>{ico("baixar")}</button><script type="application/json" id="ficha-dados">{json_seguro(_fr)}</script>'
     docs += f'<a class="doc" href="{CATALOGO_PDF}" target="_blank" rel="noopener"><span class="doc-ic">{ico2("doc", 22)}</span><span><b>Catálogo de produtos 2026</b><small>PDF completo</small></span>{ico("baixar")}</a>'
     cert = ''
     if p['cert']:

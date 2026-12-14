@@ -162,6 +162,9 @@ $$('[data-share]').forEach(function(b){b.addEventListener('click',function(){var
   if(navigator.share)navigator.share(d).catch(function(){});else(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(function(){toast('Link copiado')},function(){toast(location.href)})})});
 $$('[data-share-wa]').forEach(function(a){a.href='https://wa.me/?text='+encodeURIComponent(a.getAttribute('data-share-wa')+' '+location.href)});
 $$('[data-imprimir]').forEach(function(b){b.addEventListener('click',function(){print()})});
+/* ficha técnica em PDF: o mesmo gerador do Banco de Produtos, carregado só no clique */
+$$('[data-ficha]').forEach(function(b){b.addEventListener('click',function(){var dd=$('#ficha-dados');if(!dd)return;var r=JSON.parse(dd.textContent);
+  function vai(){window.ILUMI_FICHA(r,b)}if(window.ILUMI_FICHA)return vai();var s=document.createElement('script');s.src=ROOT+'assets/ficha.js';s.onload=vai;document.head.appendChild(s)})});
 var ppn=$$('.pp-nav a');if(ppn.length&&'IntersectionObserver' in window){var secs=ppn.map(function(a){return $(a.getAttribute('href'))}).filter(Boolean);
   var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ppn.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(function(s){io2.observe(s)})}
 
