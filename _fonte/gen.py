@@ -54,7 +54,7 @@ MAIS = d.get('imgMais', {})
 CERT = {c['c']: c for c in d['certificados']}
 COR = d['linhas']
 L3D = {k: v.split()[0] for k, v in d['linha3d'].items()}
-L3D['I9'] = 'assets/3d/i9-monobloco-3t.glb'  # 3D nativo no site (model-viewer); as demais linhas ainda usam o visualizador externo
+# 3D de todas as linhas sempre pelo link cadastrado no Banco de Produtos (linha3d)
 
 def slug(s):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower()
