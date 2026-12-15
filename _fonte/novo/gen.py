@@ -65,7 +65,8 @@ IMG = {i['c']: i['url'] for i in d['imagens'] if i.get('url')}
 MAIS = d.get('imgMais', {})
 CERT = {c['c']: c for c in d['certificados']}
 COR = d['linhas']
-L3D = {k: v.split()[0] for k, v in d['linha3d'].items()}
+# 3D: definidos aqui no site (não seguem o Banco). Do Banco vêm só produtos, certificados e imagens.
+L3D = {"I9": "https://3d.ilumi.com.br/i9-monobloco-3t", "Slim": "https://3d.ilumi.com.br/slim-monobloco-3t", "Lev": "https://3d.ilumi.com.br/lev-monobloco-3t", "Safira": "https://3d.ilumi.com.br/safira-monobloco-3t", "Vivaz": "https://3d.ilumi.com.br/vivaz-monobloco-3t-br", "Vivaz Preta": "https://3d.ilumi.com.br/vivaz-monobloco-3t-pr"}
 L3D['I9'] = 'assets/3d/i9-monobloco-estados.glb'
 L3D['Slim'] = 'assets/3d/slim-monobloco-estados.glb'
 L3D['Lev'] = 'Branco=assets/3d/lev-branca-monobloco-estados.glb|Preto=assets/3d/lev-preta-monobloco-estados.glb'   # cores: Nome=arquivo|Nome=arquivo. Todos no mesmo padrão da I9: em pé, frente em +Z, centralizados (apple3d/montar_glb.py)  # 3D nativo no site (model-viewer); as demais linhas ainda usam o visualizador externo
