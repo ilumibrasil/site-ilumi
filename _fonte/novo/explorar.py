@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 # Experiência "Escolha a linha + sistema monobloco" (executado dentro do gen.py).
 # Textos do sistema monobloco: cadastro oficial dos conjuntos monobloco (descrição, características e aplicação).
-import collections as _cx
+import collections as _cx, json as _js, os as _os
 
 XP_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira']
 # modelos 3D do monobloco 3T por linha (com animação de estados); cor: arquivo. Linhas sem modelo ficam com a I9.
 XP_MODELOS = {'I9': {'Branco': 'i9-monobloco-estados.glb'}, 'Slim': {'Branco': 'slim-monobloco-estados.glb'},
               'Lev': {'Branco': 'lev-branca-monobloco-estados.glb', 'Preto': 'lev-preta-monobloco-estados.glb'}}
 XP_MONO = [
-    ('intro', 'O sistema monobloco', '<b>O sistema monobloco.</b> Role para conhecer cada detalhe do conjunto <span class="xp-ln">I9</span> de 3 tomadas.', 'giro', ''),
+    ('intro', 'O sistema monobloco', '<b>O sistema monobloco.</b> Clique nas opções para conhecer cada detalhe do conjunto <span class="xp-ln">I9</span> de 3 tomadas.', 'giro', ''),
     ('unica', 'Peça única', '<b>Peça única.</b> As tomadas formam uma só peça, o monobloco, já encaixada no suporte.', 'isolar', 'h-mono'),
     ('dentro', 'Por dentro', '<b>Por dentro.</b> Com a capa translúcida dá para ver os contatos e os barramentos metálicos que levam a energia a cada uma das tomadas.', 'dentro', 'h-barr'),
     ('montado', 'Já vem montado', '<b>Já vem montado.</b> Placa e mecanismo chegam montados, prontos para instalar. Ideal para obras novas e reformas que pedem instalação rápida, sem montagem de peças.', 'explodir', 'h-exp'),
@@ -45,17 +45,19 @@ def explorar(R):
     infos = ''.join(f'<div class="xp-lt{" on" if i == 0 else ""}" data-l="{E(l)}"><h3>Linha {E(l)}</h3><p>{E(_xp_fatos(l))}</p><a class="xp-lk" href="{R}{LIN_URL[l]}">Ver produtos da linha <span aria-hidden="true">→</span></a></div>' for i, l in enumerate(lin))
     passos = ''.join(f'<li class="xp-it" data-i="{i}"><button type="button" class="xp-pil" aria-expanded="false" aria-controls="xp-c-{k}"><span class="xp-mais" aria-hidden="true"></span>{E(rot)}</button><div class="xp-card" id="xp-c-{k}"><p>{txt.replace("{R}", R)}</p></div></li>' for i, (k, rot, txt, v, h) in enumerate(XP_MONO))
     hs = ''.join(f'<button type="button" tabindex="-1" slot="hotspot-{n}" class="xp-hs {" ".join(a.split()[1:])}" data-hs="{a.split()[0]}" data-position="{p}" data-normal="{nn}"><span class="xp-pt"></span><span>{E(t)}</span></button>' for n, (a, p, nn, t) in enumerate(XP_HS))
-    dados = json_seguro({'passos': [{'v': v, 'h': h} for k, r, t, v, h in XP_MONO], 'modelos': XP_MODELOS})
+    # posição de cada marcação por modelo, medida nas peças de cada GLB em cada estado da animação (xp_hotspots.json)
+    hsm = _js.load(open(_os.path.join(BASE, 'xp_hotspots.json'), encoding='utf-8'))
+    dados = json_seguro({'passos': [{'v': v, 'h': h} for k, r, t, v, h in XP_MONO], 'modelos': XP_MODELOS, 'hs': hsm})
     n = len(XP_MONO)
     pn = [l for l in LINHAS_TI if l in FOTO_LINHA]
     return f'''<section class="sec" style="padding-top:8px;padding-bottom:clamp(40px,5vw,64px)"><div class="wrap"><div class="paineis paineis-g">{paineis(R, pn)}</div></div></section>
-<section class="xp-mono" id="monobloco" style="height:{n * 100}vh" aria-label="Sistema monobloco">
+<section class="xp-mono" id="monobloco" aria-label="Sistema monobloco">
 <div class="xp-fixo">
 <div class="xp-cab"><p class="olho">Sistema monobloco</p><h2>Por dentro da <span class="xp-ln">I9</span></h2></div>
 <div class="xp-nav"><div class="xp-setas"><button type="button" class="xp-seta" data-xp="-1" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="xp-seta" data-xp="1" aria-label="Avançar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="xp-lw"><ul class="xp-lista">{passos}</ul></div></div>
-<div class="xp-palco">{'<div class="xp-mod" role="group" aria-label="Linha do modelo 3D">' + ''.join(f'<button type="button" data-ml="{E(l)}" aria-pressed="{str(i == 0).lower()}">{E(l)}</button>' for i, l in enumerate(XP_MODELOS)) + '<span class="xp-cor" hidden></span></div>'}<model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-estados.glb" alt="Conjunto ILUMI de 3 tomadas, sistema monobloco, em 3D" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.65" environment-image="neutral" shadow-intensity="0.6" shadow-softness="1" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="estados">{hs}</model-viewer>
-<div class="xp-prog" aria-hidden="true">{"<i></i>" * n}</div><span class="xp-dica">Role para avançar ↓</span></div>
+<div class="xp-palco">{'<div class="xp-mod" role="group" aria-label="Linha do modelo 3D">' + ''.join(f'<button type="button" data-ml="{E(l)}" aria-pressed="{str(i == 0).lower()}">{E(l)}</button>' for i, l in enumerate(XP_MODELOS)) + '<span class="xp-cor" hidden></span></div>'}<model-viewer id="xp-mv" src="{R}assets/3d/i9-monobloco-estados.glb" alt="Conjunto ILUMI de 3 tomadas, sistema monobloco, em 3D" camera-controls touch-action="pan-y" interaction-prompt="none" tone-mapping="neutral" exposure="0.65" environment-image="neutral" shadow-intensity="0.6" shadow-softness="1" camera-orbit="-28deg 78deg 0.34m" camera-target="auto auto auto" min-camera-orbit="auto 20deg 0.06m" max-camera-orbit="auto 160deg 0.6m" interpolation-decay="110" field-of-view="28deg" min-field-of-view="10deg" max-field-of-view="40deg" animation-name="estados">{hs}</model-viewer>
+<div class="xp-prog" aria-hidden="true">{"<i></i>" * n}</div><span class="xp-dica">Arraste para girar · role ou use dois dedos para aproximar</span></div>
 </div><script type="application/json" id="xp-dados">{dados}</script></section>
 <script type="module" src="{R}assets/explorar.js?v={VER}"></script>'''
 
@@ -82,7 +84,7 @@ XP_CSS = '''
 .xp-lt p{font-size:17px;line-height:1.55;color:rgba(255,255,255,.88);margin:0 0 18px}
 .xp-lk{display:inline-flex;gap:8px;align-items:center;padding:13px 22px;border-radius:999px;background:#25AE13;color:#04240E;font-weight:700;text-decoration:none}
 .xp-mono{position:relative;background:#000;margin-top:96px}
-.xp-fixo{position:sticky;top:var(--hdr-h,62px);height:calc(100vh - var(--hdr-h,62px));display:grid;grid-template-columns:minmax(330px,.9fr) 1.1fr;grid-template-rows:minmax(0,1fr);color:#F5F5F7;overflow:hidden}
+.xp-fixo{position:relative;height:min(calc(100vh - var(--hdr-h,62px)),860px);min-height:600px;display:grid;grid-template-columns:minmax(330px,.9fr) 1.1fr;grid-template-rows:minmax(0,1fr);color:#F5F5F7;overflow:hidden}
 .xp-cab{position:absolute;left:40px;top:40px;z-index:3}.xp-cab .olho{color:#9FE592}.xp-cab h2{color:#F5F5F7;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.03em;margin:0}
 .xp-nav{position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:0 0 0 36px;min-height:0;height:100%}
 .xp-setas{display:flex;flex-direction:column;gap:12px}
@@ -115,12 +117,15 @@ XP_CSS = '''
 .xp-dica{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;font-size:13px;color:#86868B;transition:opacity .4s}
 @media (max-width:860px){
  .xp-box{height:70vh}.xp-lt{left:22px;right:22px;bottom:26px}
- .xp-fixo{grid-template-columns:1fr;grid-template-rows:52vh 1fr}
+ .xp-fixo{grid-template-columns:minmax(0,1fr);grid-template-rows:min(92vw,460px) auto;height:auto;min-height:0}
+ .xp-lista{transform:none!important}.xp-lw{height:auto}
  .xp-palco{grid-row:1}.xp-nav{grid-row:2;padding:16px 16px 24px;align-items:flex-start}
  .xp-cab{left:20px;top:20px}.xp-setas,.xp-prog{display:none}
  .xp-lw{-webkit-mask-image:none;mask-image:none}.xp-card{max-width:none}
- .xp-mod{top:auto;bottom:12px}.xp-mod button{padding:10px 16px;min-height:40px}
+ .xp-mod{top:10px}.xp-mod button{padding:10px 14px;min-height:40px}
+ .xp-hs{font-size:12px;gap:6px}.xp-hs span:last-child{padding:5px 9px}.xp-pt{width:11px;height:11px}
  .xp-dica{display:none}
+ .xp-cab{display:none}
 }
 @media (prefers-reduced-motion:reduce){.xp-linhas *,.xp-mono *{transition-duration:.01ms!important;animation:none!important}}
 '''
@@ -144,6 +149,8 @@ if(sec){
   let capa=null,capaCor=[.74,.75,.74],alfa=1,tx=null,atual=-1,tA=0,anim=null,C={x:0,y:0,z:0},pronto=false,giro=null;
   const s=document.createElement('script');s.type='module';s.src=ROOT+'assets/3d/model-viewer.min.js';document.head.appendChild(s);
   customElements.whenDefined('model-viewer').then(()=>{customElements.get('model-viewer').meshoptDecoderLocation=ROOT+'assets/3d/meshopt_decoder.js'});
+  /* marcações acompanham as peças de cada modelo (posições medidas por estado da animação) */
+  mv.addEventListener('load',()=>{const f=(mv.src||'').split('/').pop().split('?')[0],P=(DD.hs||{})[f];if(P)P.forEach((p,n)=>{if(p)try{mv.updateHotspot({name:'hotspot-'+n,position:p[0],normal:p[1]})}catch(e){}})});
   mv.addEventListener('load',()=>{mv.model.materials.forEach(m=>{try{if(/white/i.test(m.name)){m.pbrMetallicRoughness.setBaseColorFactor([0.74,0.75,0.74,1]);m.pbrMetallicRoughness.setRoughnessFactor(0.55)}}catch(e){}});capa=mv.model.materials.filter(m=>{if(m.name!=='monobloco-capa')return false;try{m.getAlphaMode();return true}catch(e){return false}}).map(m=>{const b=m.pbrMetallicRoughness.baseColorFactor,c=(b[0]+b[1]+b[2])<.6?[b[0],b[1],b[2]]:[.74,.75,.74];m.pbrMetallicRoughness.setBaseColorFactor([...c,1]);m.pbrMetallicRoughness.setRoughnessFactor(.55);m.setAlphaMode('OPAQUE');return [m,c]});if(!capa.length)capa=null;alfa=1;cancelAnimationFrame(anim);ver++;tA=0;C=mv.getBoundingBoxCenter();mv.play();mv.pause();mv.currentTime=0;pronto=true;mostra(Math.max(atual,0),true)});
   const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,seta=t=>{try{mv.pause();mv.currentTime=Math.min(t,5.999)}catch(e){}};
   function tween(a,b,dur){return new Promise(ok=>{if(a===b)return ok();const ini=performance.now();const passo=n=>{const k=Math.min(1,(n-ini)/dur);tA=a+(b-a)*ease(k);seta(tA);if(k<1)anim=requestAnimationFrame(passo);else ok()};anim=requestAnimationFrame(passo)})}
@@ -164,9 +171,11 @@ if(sec){
     if(alvo===0)return;const base=alvo-1;tA=base;seta(base);await tween(base,alvo,1100)})()}
   function xray(on){if(!capa)return;cancelAnimationFrame(tx);const a0=alfa,a1=on?.16:1,ini=performance.now();if(on)capa.forEach(([m])=>m.setAlphaMode('BLEND'));
     const f=n=>{const k=Math.min(1,(n-ini)/900);alfa=a0+(a1-a0)*ease(k);try{capa.forEach(([m,c])=>m.pbrMetallicRoughness.setBaseColorFactor([...c,alfa]))}catch(e){}if(k<1)tx=requestAnimationFrame(f);else if(!on)capa.forEach(([m])=>m.setAlphaMode('OPAQUE'))};tx=requestAnimationFrame(f)}
+  /* no celular o palco é quase quadrado: aproxima a câmera para a peça ocupar a tela */
+  const perto=o=>{if(innerWidth>860)return o;const a=o.split(' ');return a[0]+' '+a[1]+' '+(parseFloat(a[2])*.78).toFixed(3)+'m'};
   function vista(nome){const v=V[nome]||V.giro;cancelAnimationFrame(giro);mv.autoRotate=v[3]==='auto';xray(v[3]==='xray');
-    mv.cameraTarget=(C.x+v[1][0])+'m '+(C.y+v[1][1])+'m '+(C.z+v[1][2])+'m';mv.cameraOrbit=v[0];estado(v[2]);
-    if(v[3]==='spin'){const ini=performance.now(),o=v[0].split(' ');const g=n=>{const k=Math.min(1,(n-ini)/2600);mv.cameraOrbit=(-28+360*ease(k))+'deg '+o[1]+' '+o[2];if(k<1)giro=requestAnimationFrame(g)};giro=requestAnimationFrame(g)}}
+    mv.cameraTarget=(C.x+v[1][0])+'m '+(C.y+v[1][1])+'m '+(C.z+v[1][2])+'m';mv.cameraOrbit=perto(v[0]);estado(v[2]);
+    if(v[3]==='spin'){const ini=performance.now(),o=v[0].split(' ');const g=n=>{const k=Math.min(1,(n-ini)/2600);mv.cameraOrbit=perto((-28+360*ease(k))+'deg '+o[1]+' '+o[2]);if(k<1)giro=requestAnimationFrame(g)};giro=requestAnimationFrame(g)}}
   function mostra(i,forca){if(i===atual&&!forca)return;atual=i;
     its.forEach((x,j)=>{x.classList.toggle('on',j===i);x.querySelector('.xp-pil').setAttribute('aria-expanded',String(j===i))});
     bar.forEach((b,j)=>b.classList.toggle('on',j===i));
@@ -174,13 +183,12 @@ if(sec){
     if(pronto)vista(D[i].v);
     const pos=()=>{lista.style.transform='translateY('+((innerWidth>860?lista.parentNode.clientHeight*0.48:0)-its[i].offsetTop)+'px)'};pos();clearTimeout(mostra.t);mostra.t=setTimeout(pos,650);
     sec.querySelector('[data-xp="-1"]').disabled=i<=0;sec.querySelector('[data-xp="1"]').disabled=i>=its.length-1;
-    sec.querySelector('.xp-dica').style.opacity=i>=its.length-1?0:1}
-  function passoDaRolagem(){const r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight;return Math.floor(Math.min(Math.max(((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h'))||62)-r.top)/total,0),.9999)*its.length)}
-  let pend=false;addEventListener('scroll',()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;mostra(passoDaRolagem())})},{passive:true});
-  function irPara(i){i=Math.max(0,Math.min(its.length-1,i));const total=sec.offsetHeight-innerHeight;
-    scrollTo({top:sec.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h'))||62)+total*(i+.5)/its.length,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+    }
+  /* navegação só pelo clique (opções e setas); a rolagem da página fica livre */
+  function irPara(i){mostra(Math.max(0,Math.min(its.length-1,i)))}
   its.forEach((x,i)=>x.querySelector('.xp-pil').addEventListener('click',()=>irPara(i)));
   sec.querySelectorAll('[data-xp]').forEach(b=>b.addEventListener('click',()=>irPara(atual+ +b.dataset.xp)));
-  mostra(passoDaRolagem(),true);
+  sec.addEventListener('keydown',e=>{if(e.target.closest('model-viewer'))return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();irPara(atual+1)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();irPara(atual-1)}});
+  mostra(0,true);
 }
 '''
