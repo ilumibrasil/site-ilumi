@@ -108,7 +108,9 @@ XP_CSS = '''
 .xp-palco model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;outline:none;background:radial-gradient(70% 60% at 55% 50%,#232326 0%,#000 75%)}
 .xp-hs{display:none;align-items:center;gap:10px;border:0;background:transparent;padding:0;color:#fff;font:600 13.5px/1 inherit;font-family:inherit;white-space:nowrap;pointer-events:none}
 .xp-pt{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.22);animation:xp-pulsa 1.8s infinite}
-.xp-hs span:last-child{background:rgba(29,29,31,.85);padding:7px 12px;border-radius:999px}
+/* o model-viewer centraliza a marcação no ponto: só o ponto ocupa espaço, o rótulo fica ao lado (senão o ponto cai fora da peça) */
+.xp-hs{position:relative;width:14px;height:14px}
+.xp-hs span:last-child{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:rgba(29,29,31,.85);padding:7px 12px;border-radius:999px}
 .xp-hs.on{display:flex}
 @keyframes xp-pulsa{50%{box-shadow:0 0 0 11px rgba(255,255,255,.08)}}
 .xp-prog{position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:8px}
@@ -123,7 +125,7 @@ XP_CSS = '''
  .xp-cab{left:20px;top:20px}.xp-setas,.xp-prog{display:none}
  .xp-lw{-webkit-mask-image:none;mask-image:none}.xp-card{max-width:none}
  .xp-mod{top:10px}.xp-mod button{padding:10px 14px;min-height:40px}
- .xp-hs{font-size:12px;gap:6px}.xp-hs span:last-child{padding:5px 9px}.xp-pt{width:11px;height:11px}
+ .xp-hs{font-size:12px;width:11px;height:11px}.xp-hs span:last-child{padding:5px 9px;left:calc(100% + 7px)}.xp-pt{width:11px;height:11px}
  .xp-dica{display:none}
  .xp-cab{display:none}
 }
