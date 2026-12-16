@@ -11,6 +11,8 @@ TEL = '(19) 3572-2299'                     # telefone exibido
 TEL_LINK = 'tel:+551935722299'
 TEL_LD = '+55-19-3572-2299'
 SITE = 'https://www.ilumi.com.br'
+# produtos obsoletos (pedido do Marketing em 16/12/2026): não aparecem no site; o endereço antigo leva ao catálogo
+OBSOLETOS = set('19094 62041 19120 19121 1913 19140 19141 19142 19143 1917 1918 1919 19200 19201 19210 19211 1922 19280 1933 1990 2263 16812 16973 1783 1784 1785 1787 1788 1789 1060K 9134 12121ECT 12260ECT IL0052 IL0053 1948 1953 1954 22400 2248 2249 2250 2251 268D 345B 444A 445B 18093 180941 1713PCT 620652 5604 2480 85027S'.split())
 FORA_DO_SITE = ['CONECTOR DE ALAVANCA']   # produtos ativos que não aparecem no site (trecho do nome)          # domínio final (canonical, sitemap)
 # Ordem igual à do catálogo impresso: ajuste aqui e gere de novo.
 ORDEM_CATEGORIAS = ['Interruptores e Tomadas', 'Plugues e Adaptadores', 'Extensões e Filtros', 'Iluminação e Soquetes',
@@ -129,6 +131,7 @@ PRODS = []
 for idx, p in enumerate(d['produtos']):
     if p.get('situacao') != 'Ativo': continue
     if any(t in p['n'].upper() for t in FORA_DO_SITE): continue
+    if p['c'] in OBSOLETOS: continue
     sp = {i: v for i, v in p.get('sp', [])}
     o = dict(c=p['c'], raw=p['n'], l=UNE_LINHA.get(p.get('linha', ''), p.get('linha', '')), f=p.get('familia', ''), k=p.get('categoria', ''), d=(p.get('desc') or '').strip(),
              ca=[x.strip(' •-\t') for x in (p.get('carac') or '').split('\n') if x.strip(' •-\t')], a=(p.get('aplic') or '').strip(),
