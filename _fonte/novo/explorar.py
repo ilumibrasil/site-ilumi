@@ -6,7 +6,11 @@ import collections as _cx, json as _js, os as _os
 XP_LINHAS = ['I9', 'Slim', 'Lev', 'Vivaz', 'Stylus', 'Safira']
 # modelos 3D do monobloco 3T por linha (com animação de estados); cor: arquivo. Linhas sem modelo ficam com a I9.
 XP_MODELOS = {'I9': {'Branco': 'i9-monobloco-estados.glb'}, 'Slim': {'Branco': 'slim-monobloco-estados.glb'},
-              'Lev': {'Branco': 'lev-branca-monobloco-estados.glb', 'Preto': 'lev-preta-monobloco-estados.glb'}}
+              'Lev': {'Branco': 'lev-branca-monobloco-estados.glb', 'Preto': 'lev-preta-monobloco-estados.glb'},
+              'Vivaz': {'Branco': 'vivaz-branca-monobloco-estados.glb', 'Preto': 'vivaz-preta-monobloco-estados.glb'},
+              'Stylus': {'Branco': 'stylus-monobloco-estados.glb'}, 'Safira': {'Branco': 'safira-monobloco-estados.glb'}}
+# peças que o modelo não tem separadas (esconde a marcação): sup = suporte, par = parafusos
+XP_SEM = {'Lev': 'sup', 'Slim': 'par', 'Stylus': 'sup', 'Safira': 'sup par'}
 XP_MONO = [
     ('intro', 'O sistema monobloco', '<b>O sistema monobloco.</b> Clique nas opções para conhecer cada detalhe do conjunto <span class="xp-ln">I9</span> de 3 tomadas.', 'giro', ''),
     ('unica', 'Peça única', '<b>Peça única.</b> As tomadas formam uma só peça, o monobloco, já encaixada no suporte.', 'isolar', 'h-mono'),
@@ -47,7 +51,7 @@ def explorar(R):
     hs = ''.join(f'<button type="button" tabindex="-1" slot="hotspot-{n}" class="xp-hs {" ".join(a.split()[1:])}" data-hs="{a.split()[0]}" data-position="{p}" data-normal="{nn}"><span class="xp-pt"></span><span>{E(t)}</span></button>' for n, (a, p, nn, t) in enumerate(XP_HS))
     # posição de cada marcação por modelo, medida nas peças de cada GLB em cada estado da animação (xp_hotspots.json)
     hsm = _js.load(open(_os.path.join(BASE, 'xp_hotspots.json'), encoding='utf-8'))
-    dados = json_seguro({'passos': [{'v': v, 'h': h} for k, r, t, v, h in XP_MONO], 'modelos': XP_MODELOS, 'hs': hsm})
+    dados = json_seguro({'passos': [{'v': v, 'h': h} for k, r, t, v, h in XP_MONO], 'modelos': XP_MODELOS, 'sem': XP_SEM, 'hs': hsm})
     n = len(XP_MONO)
     pn = [l for l in LINHAS_TI if l in FOTO_LINHA]
     return f'''<section class="sec" style="padding-top:8px;padding-bottom:clamp(40px,5vw,64px)"><div class="wrap"><div class="paineis paineis-g">{paineis(R, pn)}</div></div></section>
@@ -158,13 +162,13 @@ if(sec){
   function tween(a,b,dur){return new Promise(ok=>{if(a===b)return ok();const ini=performance.now();const passo=n=>{const k=Math.min(1,(n-ini)/dur);tA=a+(b-a)*ease(k);seta(tA);if(k<1)anim=requestAnimationFrame(passo);else ok()};anim=requestAnimationFrame(passo)})}
   /* vai ao estado pedido passando pela peça montada: 0/2/4/6 = montado, 1 = explodido, 3 = isolado, 5 = puxado para trás */
   let fila=Promise.resolve(),ver=0;
-  /* troca do modelo 3D (I9, Slim, Lev branca/preta) */
+  /* troca do modelo 3D (linhas e cores em XP_MODELOS) */
   const mbt=[...sec.querySelectorAll('.xp-mod [data-ml]')],corBox=sec.querySelector('.xp-cor');let mAtual='I9';
   function modelo(l,cor,soSeTiver){if(!M[l]){if(soSeTiver)return;l='I9'}const ms=M[l],cores=Object.keys(ms);cor=cor&&ms[cor]?cor:cores[0];mAtual=l;
     mbt.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ml===l)));
     corBox.hidden=cores.length<2;corBox.innerHTML=cores.length<2?'':cores.map(c=>'<button type="button" data-mc="'+c+'" aria-pressed="'+(c===cor)+'">'+c+'</button>').join('');
     sec.querySelectorAll('.xp-ln').forEach(e=>e.textContent=l);
-    mv.dataset.sem=(l==='Lev'?'sup ':'')+(l==='Slim'?'par':'');mv.setAttribute('exposure',cor==='Preto'?'0.95':'0.65');
+    mv.dataset.sem=(DD.sem||{})[l]||'';mv.setAttribute('exposure',cor==='Preto'?'0.95':'0.65');
     if(!mv.src.endsWith(ms[cor])){pronto=false;mv.src=ROOT+'assets/3d/'+ms[cor]}}
   window.xpModelo=modelo;
   sec.addEventListener('click',e=>{const b=e.target.closest('[data-ml]');if(b)return modelo(b.dataset.ml);const c=e.target.closest('[data-mc]');if(c)modelo(mAtual,c.dataset.mc)});

@@ -54,7 +54,7 @@ O gerador só usa produtos, imagens, certificados e linhas; os usuários não ap
   Os PSDs em camadas estão na pasta do Marketing: `FOTOS DE PRODUTOS/_BANNERS SITE/parede-falsa/parede-verde/`.
 - **Fotos de produtos** vêm do Google Drive pelo Banco de Produtos (link de cada código).
 - **Modelos 3D** (`assets/3d/*.glb`): exportar a peça com as partes separadas (placa, tampa, suporte, parafuso, monobloco)
-  e montar as animações com `ferramentas/montar_glb.py`; depois compactar com `gltfpack -cc -kn -km`.
+  e montar as animações com `ferramentas/montar_glb.py` (se a peça vier numa malha só, separe antes por material com `ferramentas/separar_pecas.py`); depois compactar com `gltfpack -cc -kn -km`.
 - **Fonte**: Open Sans (licença OFL) hospedada no próprio site (`assets/fontes/`), sem chamada ao Google.
 
 ## 5. Publicar
