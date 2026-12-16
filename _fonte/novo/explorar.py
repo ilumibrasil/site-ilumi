@@ -128,7 +128,7 @@ XP_CSS = '''
  .xp-palco{grid-row:1}.xp-nav{grid-row:2;padding:16px 16px 24px;align-items:flex-start}
  .xp-cab{left:20px;top:20px}.xp-setas,.xp-prog{display:none}
  .xp-lw{-webkit-mask-image:none;mask-image:none}.xp-card{max-width:none}
- .xp-mod{top:10px}.xp-mod button{padding:10px 14px;min-height:40px}
+ .xp-mod{top:10px;left:10px;right:10px;transform:none;flex-wrap:wrap;justify-content:center;border-radius:22px;row-gap:4px;max-width:420px;margin:0 auto}.xp-mod button{padding:10px 11px;min-height:40px;font-size:13px}.xp-cor{flex-basis:100%;justify-content:center;margin:0;padding:4px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.18)}
  .xp-hs{font-size:12px;width:11px;height:11px}.xp-hs span:last-child{padding:5px 9px;left:calc(100% + 7px)}.xp-pt{width:11px;height:11px}
  .xp-dica{display:none}
  .xp-cab{display:none}
