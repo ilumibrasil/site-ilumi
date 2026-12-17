@@ -349,6 +349,20 @@ def redirecionamentos():
         n += 1
     # mesmo mapa no formato _redirects (Cloudflare Pages / Netlify): 301 de verdade no servidor quando o site sair do GitHub Pages
     open(os.path.join(OUT, '_redirects'), 'w', encoding='utf-8').write('# Endereços do site antigo (WordPress) -> site novo. 301 permanente.\n' + '\n'.join(sorted(set(linhas))) + '\n')
+    # mesmo mapa para hospedagem Apache/cPanel (.htaccess), com https + www e cache dos arquivos estáticos
+    ht = ['# Redirecionamentos 301 do site antigo (WordPress) para o site novo ILUMI. Gerado pelo gen.py.',
+          '# Hospedagem Apache/cPanel. Em Cloudflare Pages/Netlify vale o arquivo _redirects (mesmo conteúdo).',
+          'Options -Indexes', 'ErrorDocument 404 /404.html', 'DirectoryIndex index.html', '', '<IfModule mod_rewrite.c>', 'RewriteEngine On',
+          'RewriteCond %{HTTPS} off [OR]', 'RewriteCond %{HTTP_HOST} !^www\\. [NC]', 'RewriteCond %{HTTP_HOST} ^(?:www\\.)?(.+)$ [NC]',
+          'RewriteRule ^ https://www.%1%{REQUEST_URI} [R=301,L,NE]']
+    for l in sorted(set(linhas)):
+        o, d_, _ = l.split()
+        ht.append('RewriteRule ^' + re.escape(o.strip('/')).replace('\\-', '-') + '/?$ ' + d_ + ' [R=301,L,NE]')
+    ht += ['</IfModule>', '', '<IfModule mod_expires.c>', 'ExpiresActive On', 'ExpiresByType text/css "access plus 1 year"',
+           'ExpiresByType application/javascript "access plus 1 year"', 'ExpiresByType image/jpeg "access plus 1 month"',
+           'ExpiresByType font/woff "access plus 1 year"', 'ExpiresByType model/gltf-binary "access plus 1 month"', '</IfModule>',
+           'AddType model/gltf-binary .glb', 'AddType font/woff .woff', '']
+    open(os.path.join(OUT, '.htaccess'), 'w', encoding='utf-8').write('\n'.join(ht))
     return n
 
 # ======================= DESTAQUES DA HOME =======================

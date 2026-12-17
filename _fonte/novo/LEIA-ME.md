@@ -62,7 +62,10 @@ O gerador só usa produtos, imagens, certificados e linhas; os usuários não ap
 1. Gerar com `ILUMI_BASE=/`.
 2. Subir o conteúdo de `saida/` para a hospedagem.
 3. **Recomendado: Cloudflare Pages.** Ele lê o arquivo `_redirects` e faz 301 de verdade dos endereços antigos, o que preserva o ranqueamento no Google.
+   **Hospedagem Apache/cPanel:** use o `.htaccess` gerado junto (mesmos 301, mais https + www e cache). Atenção: é arquivo oculto, confira que ele subiu.
+   Outro servidor (nginx, IIS): converter o `_redirects` (uma linha por endereço: `antigo novo 301`).
 4. No Google Search Console: enviar `https://www.ilumi.com.br/sitemap.xml`.
+5. O guia completo da troca (DNS, testes, Search Console e plano de volta) está em `GUIA-DA-TROCA.pdf`, enviado junto.
 
 ## 6. Checklist rápido depois de gerar
 
