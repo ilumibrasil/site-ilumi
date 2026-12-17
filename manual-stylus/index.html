@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de instalação STYLUS+</title>
+<meta name="claude:search" content="Manual digital e interativo de instalação da linha STYLUS+ da ILUMI, feito para eletricistas consultarem no celular. Traz três modalidades (caixa 4x2, caixa 4x4 e conjunto monobloco na 4x4) em etapas com ilustração técnica, barra de progresso e botões grandes de anterior e próxima. Inclui o visualizador 3D oficial e uma seção sobre o anel nivelador, no visual branco e verde do site ILUMI.">
+<meta name="theme-color" content="#073112">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Início do manual">
+    <img src="assets/img/logo-ilumi.svg" alt="ILUMI" width="92" height="23">
+    <span class="line">STYLUS<b>+</b></span>
+  </a>
+  <nav class="topnav" aria-label="Atalhos">
+    <a href="#tresd">3D</a>
+    <a href="#anel">Anel<span class="wide"> nivelador</span></a>
+  </nav>
+</header>
+
+<main id="app">
+  <!-- INÍCIO ---------------------------------------------------------- -->
+  <section id="v-inicio" class="view" data-view="inicio">
+    <div class="hero">
+      <div class="hero-txt">
+        <p class="kicker">Linha STYLUS+</p>
+        <h1>Manual de instalação</h1>
+        <p class="sub">Guia prático de instalação e montagem.</p>
+        <p class="concept">Instalação simples. Orientação visual. Resultado preciso.</p>
+      </div>
+      <figure class="hero-img">
+        <img src="assets/img/stylus-explodida.svg" alt="Ilustração da STYLUS+: placa, módulo com tomada e anéis niveladores" width="380" height="398">
+      </figure>
+    </div>
+
+    <h2 class="sec-t">Escolha a instalação</h2>
+    <div class="modes" id="modes"></div>
+
+    <div class="quick">
+      <a class="quick-c" href="#tresd">
+        <span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg></span>
+        <span><b>Explore a STYLUS+ em 3D</b><small>Gire e aproxime as peças</small></span>
+      </a>
+      <a class="quick-c" href="#anel">
+        <span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="7" ry="3.2"/><path d="M5 8v6c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2V8"/><ellipse cx="12" cy="8" rx="2.6" ry="1.1"/></svg></span>
+        <span><b>Anel nivelador</b><small>O que é e onde fica</small></span>
+      </a>
+    </div>
+
+    <div class="gal-wrap" id="galWrap">
+      <h2 class="sec-t">Linha STYLUS+</h2>
+      <div class="gal" id="gal"></div>
+    </div>
+
+    <aside class="safety">
+      <b>Importante</b> Desligue a energia elétrica antes da instalação. Instalação por profissional qualificado, conforme NBR 5410.
+    </aside>
+  </section>
+
+  <!-- TUTORIAL -------------------------------------------------------- -->
+  <section id="v-tutorial" class="view" data-view="tutorial" hidden>
+    <div class="tut-head">
+      <button class="ic-btn" id="tBack" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="tut-id">
+        <span class="tut-num" id="tNum"></span>
+        <span class="tut-title" id="tTitle"></span>
+      </div>
+      <button class="ic-btn" id="tRestart" aria-label="Reiniciar instalação"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
+    </div>
+    <div class="prog" role="progressbar" aria-label="Progresso da instalação" id="prog"><i id="progBar"></i></div>
+    <ol class="dots" id="dots" aria-label="Etapas"></ol>
+
+    <article class="step" id="step" aria-live="polite"></article>
+
+    <div class="switch">
+      <span>Outra modalidade:</span>
+      <div id="switchModes"></div>
+    </div>
+
+    <nav class="stepnav" aria-label="Navegação das etapas">
+      <button class="btn ghost" id="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Anterior</button>
+      <span class="count" id="count"></span>
+      <button class="btn primary" id="next">Próxima etapa<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </nav>
+  </section>
+
+  <!-- 3D -------------------------------------------------------------- -->
+  <section id="v-tresd" class="view" data-view="tresd" hidden>
+    <div class="page-head">
+      <a class="ic-btn" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1>Explore a STYLUS+ em 3D</h1>
+    </div>
+    <p class="lead">Arraste para girar. Use dois dedos (ou a roda do mouse) para aproximar. Troque de peça pelas setas na barra inferior do visualizador.</p>
+    <div class="viewer" data-viewer></div>
+    <h2 class="sec-t sm">Vistas disponíveis no visualizador</h2>
+    <ul class="chips" id="vistas"></ul>
+  </section>
+
+  <!-- ANEL NIVELADOR ---------------------------------------------------- -->
+  <section id="v-anel" class="view" data-view="anel" hidden>
+    <div class="page-head">
+      <a class="ic-btn" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1>Anel nivelador</h1>
+    </div>
+    <p class="lead">A STYLUS+ acompanha anel nivelador.</p>
+
+    <div class="anel-grid">
+      <figure class="panel zoomable" data-zoom="assets/img/anel-nivelador.svg" data-alt="Anéis niveladores da STYLUS+">
+        <img src="assets/img/anel-nivelador.svg" alt="Anéis niveladores da STYLUS+" width="305" height="174">
+        <figcaption>Anel nivelador <small>Ilustração da embalagem</small></figcaption>
+      </figure>
+      <figure class="panel zoomable stage" data-zoom="assets/img/stylus-explodida.svg" data-alt="Posição do anel nivelador no conjunto">
+        <div class="pic">
+          <img src="assets/img/stylus-explodida.svg" alt="Conjunto STYLUS+ com o anel nivelador destacado" width="380" height="398">
+          <span class="mark" style="left:75%;top:27%"><i></i></span>
+          <span class="mark" style="left:75%;top:79%"><i></i></span>
+        </div>
+        <figcaption>Posição no conjunto <small>Ilustração da embalagem</small></figcaption>
+      </figure>
+    </div>
+
+    <div class="pending">
+      <span class="pill">Em preparação</span>
+      <p><b>Função e modo de uso</b> serão descritos a partir dos arquivos técnicos oficiais de instalação.</p>
+    </div>
+
+    <h2 class="sec-t sm">Veja em 3D</h2>
+    <p class="lead small">No visualizador, avance com a seta até <b>Anel Nivelador</b> ou <b>Kit 4 Anel Nivelador</b>.</p>
+    <div class="viewer" data-viewer></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="assets/img/logo-ilumi.svg" alt="ILUMI" width="72" height="18">
+  <p>ILUMI IND. COM. LTDA · Leme/SP · sac@ilumi.com.br · (19) 3572-2299</p>
+  <p>Garantia de 5 anos contra defeitos de fabricação, a contar da data de emissão da nota fiscal.</p>
+</footer>
+
+<!-- Ampliação de imagens -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <div class="lb-bar">
+    <button class="ic-btn" id="lbOut" aria-label="Diminuir"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button class="ic-btn" id="lbIn" aria-label="Aumentar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="ic-btn" id="lbClose" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
